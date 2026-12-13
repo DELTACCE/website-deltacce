@@ -583,7 +583,11 @@ export default function AdminContentSection({ role }) {
                     role={role}
                     onUpdated={(updated) => {
                       if (updated) {
-                        setDetailModal({ open: true, record: updated });
+                        // Partial row from the media function: merge, don't replace.
+                        setDetailModal((prev) => ({
+                          open: true,
+                          record: { ...prev.record, ...updated },
+                        }));
                       }
                       loadRows();
                     }}
