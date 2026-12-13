@@ -15,7 +15,7 @@ export default function DataraTeam() {
       {/* Page Hero */}
       <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
-          <SectionHeading
+          <SectionHeading as="h1"
             dark
             eyebrow="Organising Committee"
             title="The Team Behind DATARA ’27"

@@ -16,19 +16,6 @@ export default function ContactForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <div
-        role="note"
-        className="rounded-xl border border-[#F26D1F]/40 bg-[#F5E11B]/25 px-4 py-3 text-xs sm:text-sm font-medium text-[#14091E]"
-      >
-        <span className="font-extrabold uppercase tracking-wider text-[#5B1E84]">
-          Backend Integration Pending:
-        </span>{' '}
-        Online form submission is not yet connected. Please email{' '}
-        <a href="mailto:delta@cce.edu.in" className="font-bold underline">
-          delta@cce.edu.in
-        </a>{' '}
-        or contact the coordinators directly.
-      </div>
       {/* Hidden honeypot field for spam protection */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>

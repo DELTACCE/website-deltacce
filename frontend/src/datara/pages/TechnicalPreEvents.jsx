@@ -8,7 +8,7 @@ export default function TechnicalPreEvents() {
   return (
     <DataraLayout>
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-10">
-        <SectionHeading
+        <SectionHeading as="h1"
           eyebrow="15 December 2026 onwards"
           title="Technical Pre-events"
           subtitle="Technical competitions, collaborative challenges and innovation-driven pre-events leading up to DATARA '27 Main Day."

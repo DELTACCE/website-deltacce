@@ -126,7 +126,7 @@ function DesktopNavItem({ item, active }) {
     <NavLink
       to={item.path}
       end={item.path === '/'}
-      className="group relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
+      className="group relative inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-1.5 py-2.5 text-xs font-medium tracking-wide transition-colors duration-200 hover:bg-white/55 lg:px-2.5 xl:px-4 xl:text-sm"
       style={{
         color: active ? COLORS.active : COLORS.inactive,
         borderColor: active ? 'rgba(255,85,0,0.22)' : 'transparent',
@@ -152,7 +152,7 @@ function MoreButton({ open, active, onToggle }) {
       aria-expanded={open}
       aria-haspopup="menu"
       onClick={onToggle}
-      className="group relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
+      className="group relative inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-1.5 py-2.5 text-xs font-medium tracking-wide transition-colors duration-200 hover:bg-white/55 lg:px-2.5 xl:px-4 xl:text-sm"
       style={{
         color: active ? COLORS.active : COLORS.inactive,
         borderColor: active ? 'rgba(255,85,0,0.22)' : 'transparent',

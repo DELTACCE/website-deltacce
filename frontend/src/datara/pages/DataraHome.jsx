@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Sparkles, Mountain } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
-import Countdown from '../components/Countdown';
-import EventCard from '../components/EventCard';
+import { CountdownContainer, EventCardsContainer } from '../integration';
 import PrimaryButton from '../components/PrimaryButton';
 import SecondaryButton from '../components/SecondaryButton';
 import SectionHeading from '../components/SectionHeading';
@@ -15,38 +14,7 @@ import {
   IMPORTANT_DATES,
 } from '../data/events';
 
-function computeCountdown(targetIso, endIso) {
-  const now = Date.now();
-  const target = new Date(targetIso).getTime();
-  const end = new Date(endIso).getTime();
-
-  if (now >= target && now <= end) {
-    return { phase: 'during', parts: { days: 0, hours: 0, minutes: 0, seconds: 0 } };
-  }
-  if (now > end) {
-    return { phase: 'after', parts: { days: 0, hours: 0, minutes: 0, seconds: 0 } };
-  }
-
-  const diff = Math.max(0, target - now);
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-  return { phase: 'before', parts: { days, hours, minutes, seconds } };
-}
-
 export default function DataraHome() {
-  const [countdown, setCountdown] = useState(() =>
-    computeCountdown(DATARA_META.mainDayIso, DATARA_META.mainDayEndIso)
-  );
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown(computeCountdown(DATARA_META.mainDayIso, DATARA_META.mainDayEndIso));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <DataraLayout>
       {/* 1. HERO — Brochure Page 1 Right: Royal Violet Halftone + Sticker Display */}
@@ -151,7 +119,7 @@ export default function DataraHome() {
               <p className="text-sm sm:text-base font-medium text-[#14091E]/85">
                 16 January 2027 · Christ College of Engineering (Autonomous), Irinjalakuda.
               </p>
-              <Countdown parts={countdown.parts} phase={countdown.phase} />
+              <CountdownContainer />
             </div>
 
             {/* Right: 6-Row Brochure Milestone Timeline */}
@@ -270,9 +238,7 @@ export default function DataraHome() {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURED_EVENTS.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
+            <EventCardsContainer cards={FEATURED_EVENTS} />
           </div>
         </div>
       </section>

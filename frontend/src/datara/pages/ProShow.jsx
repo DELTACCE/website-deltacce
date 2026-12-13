@@ -2,7 +2,7 @@ import React from 'react';
 import { Music } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
-import StatusBadge from '../components/StatusBadge';
+import { EventCalendarLinks, EventStatusBadge } from '../integration';
 import EmptyState from '../components/EmptyState';
 
 export default function ProShow() {
@@ -10,13 +10,13 @@ export default function ProShow() {
     <DataraLayout>
       <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
         <div className="flex flex-wrap items-center gap-3">
-          <StatusBadge status="Upcoming" />
+          <EventStatusBadge slug="proshow" />
           <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
             16 January 2027 · 2:00 PM – 3:30 PM (IST)
           </span>
         </div>
 
-        <SectionHeading
+        <SectionHeading as="h1"
           title="Pro Show"
           subtitle="Live musical performance celebrating creativity, entertainment and the vibrant spirit of DATARA '27."
         />
@@ -36,6 +36,7 @@ export default function ProShow() {
           </div>
         </div>
 
+        <EventCalendarLinks slug="proshow" />
         <EmptyState
           icon={Music}
           title="Artist Lineup & Access Details: To Be Announced"

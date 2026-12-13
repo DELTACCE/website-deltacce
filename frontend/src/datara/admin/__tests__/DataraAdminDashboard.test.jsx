@@ -1,4 +1,3 @@
-/* global globalThis */
 import React from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
@@ -10,16 +9,6 @@ import { supabase } from '../../../lib/supabaseClient';
 import DataraRoutes from '../../routes/DataraRoutes';
 import DataraNavbar from '../../components/DataraNavbar';
 
-jest.mock(
-  'react-router/dom',
-  () => {
-    const util = require('util');
-    if (!globalThis.TextEncoder) globalThis.TextEncoder = util.TextEncoder;
-    if (!globalThis.TextDecoder) globalThis.TextDecoder = util.TextDecoder;
-    return require('react-router/dist/development/dom-export.js');
-  },
-  { virtual: true }
-);
 
 jest.mock('../../../lib/supabaseClient', () => ({
   supabase: {
@@ -108,6 +97,17 @@ function renderAtDataraRoute(initialEntry) {
 }
 
 describe('DATARA Admin Dashboard UI', () => {
+  // DataraRoutes loads the login page and workspace with React.lazy. In a full
+  // run the first dynamic import is transformed by Jest while other suites
+  // compete for CPU, which can exceed findBy's default 1s wait. Load both
+  // modules once up front so each test resolves them from the module cache.
+  beforeAll(async () => {
+    await Promise.all([
+      import('../pages/DataraAdminLogin'),
+      import('../DataraAdminWorkspace'),
+    ]);
+  }, 60000);
+
   beforeEach(() => {
     jest.clearAllMocks();
     window.localStorage.removeItem('datara_admin_theme');
@@ -152,8 +152,9 @@ describe('DATARA Admin Dashboard UI', () => {
 
     renderAtDataraRoute('/datara/admin');
 
+    // Same assertion; the longer wait only absorbs lazy-route load time on a busy machine.
     expect(
-      await screen.findByRole('heading', { name: /Administrator Sign In/i })
+      await screen.findByRole('heading', { name: /Administrator Sign In/i }, { timeout: 5000 })
     ).toBeInTheDocument();
   });
 
@@ -408,6 +409,116 @@ describe('DATARA Admin Dashboard UI', () => {
     });
 
     expect(await screen.findByText('Public Media')).toBeInTheDocument();
+  });
+
+  test('media manager keeps the selected event title and dropdown label after upload returns a partial record', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: '22222222-2222-4222-8222-222222222222',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+
+    const eventId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
+    dataraAdminApi.listAdminEvents.mockResolvedValue({
+      data: [{ id: eventId, title: 'Main Day Flagship', status: 'draft' }],
+      error: null,
+    });
+
+    // The Edge Function returns only id, status and the slot's bucket/path.
+    dataraMediaApi.uploadDataraMedia.mockResolvedValue({
+      data: {
+        ok: true,
+        record: {
+          id: eventId,
+          status: 'draft',
+          poster_bucket: 'datara-private-staging',
+          poster_path: 'events/main-day/poster.png',
+        },
+      },
+      error: null,
+    });
+
+    renderAtDataraRoute('/datara/admin/media');
+
+    const heading = await screen.findByRole('heading', { level: 4, name: 'Main Day Flagship' });
+    expect(heading).toBeInTheDocument();
+
+    const fileInput = screen.getAllByLabelText(/Upload to Staging/i)[0];
+    const file = new File(['png'], 'poster.png', { type: 'image/png' });
+    fireEvent.change(fileInput, { target: { files: [file] } });
+
+    await waitFor(() => {
+      expect(dataraMediaApi.uploadDataraMedia).toHaveBeenCalledWith(
+        expect.objectContaining({ entityId: eventId, slot: 'poster' })
+      );
+    });
+
+    // Media state updated from the returned record...
+    expect(await screen.findByText('Private Staging')).toBeInTheDocument();
+    // ...while the existing event details are preserved.
+    expect(
+      screen.getByRole('heading', { level: 4, name: 'Main Day Flagship' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('option', { name: 'Main Day Flagship (draft)' })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: new RegExp(eventId) })).not.toBeInTheDocument();
+  });
+
+  test('content detail dialog keeps existing fields after an upload returns a partial record', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: '22222222-2222-4222-8222-222222222222',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+
+    const eventId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
+    dataraAdminApi.listAdminEvents.mockResolvedValue({
+      data: [{ id: eventId, title: 'Main Day Flagship', slug: 'main-day-flagship', status: 'draft' }],
+      error: null,
+    });
+    dataraMediaApi.uploadDataraMedia.mockResolvedValue({
+      data: {
+        ok: true,
+        record: {
+          id: eventId,
+          status: 'draft',
+          poster_bucket: 'datara-private-staging',
+          poster_path: 'events/main-day/poster.png',
+        },
+      },
+      error: null,
+    });
+
+    renderAtDataraRoute('/datara/admin/content/events');
+
+    await screen.findByText('Main Day Flagship');
+    fireEvent.click(screen.getByRole('button', { name: /^View$/i }));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('main-day-flagship')).toBeInTheDocument();
+
+    const file = new File(['png'], 'poster.png', { type: 'image/png' });
+    fireEvent.change(within(dialog).getAllByLabelText(/Upload to Staging/i)[0], {
+      target: { files: [file] },
+    });
+
+    expect(await within(dialog).findByText('Private Staging')).toBeInTheDocument();
+    expect(within(dialog).getByText('Main Day Flagship')).toBeInTheDocument();
+    expect(within(dialog).getByText('main-day-flagship')).toBeInTheDocument();
   });
 
   test('editor receives access restricted notice if visiting /datara/admin/enquiries directly', async () => {

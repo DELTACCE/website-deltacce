@@ -10,6 +10,9 @@ export default function SectionHeading({
   align = 'left',
   dark = false,
   className = '',
+  // Use as="h1" when this heading is the title of the page, so every page
+  // has exactly one h1. Other headings on a page keep the default h2.
+  as: HeadingTag = 'h2',
 }) {
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
 
@@ -24,13 +27,13 @@ export default function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2
-        className={`datara-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight ${
+      <HeadingTag
+        className={`datara-display text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight break-words ${
           dark ? 'text-white' : 'text-[#14091E]'
         }`}
       >
         {title}
-      </h2>
+      </HeadingTag>
       {subtitle && (
         <p
           className={`mt-3 text-base sm:text-lg leading-relaxed ${

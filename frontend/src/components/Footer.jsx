@@ -5,7 +5,7 @@ import { Instagram, Linkedin, Mail, MapPin } from 'lucide-react';
 export default function Footer() {
   return (
     <footer className="bg-indigo/90 dark:bg-[#071936] text-paper pt-16 pb-8 px-6 border-t border-teal/30 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
         {/* Brand narrative block */}
         <div className="md:col-span-2 flex flex-col justify-between">
           <div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
-import StatusBadge from '../components/StatusBadge';
+import { EventCalendarLinks, EventStatusBadge } from '../integration';
 import EmptyState from '../components/EmptyState';
 import { FEATURED_EVENTS } from '../data/events';
 
@@ -12,13 +12,13 @@ export default function DepartmentDay() {
     <DataraLayout>
       <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
         <div className="flex flex-wrap items-center gap-3">
-          <StatusBadge status={event?.status || 'Upcoming'} />
+          <EventStatusBadge slug="department-day" />
           <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
             16 January 2027 · 10:00 AM – 1:00 PM
           </span>
         </div>
 
-        <SectionHeading
+        <SectionHeading as="h1"
           title="Department Day"
           subtitle={event?.summary}
         />
@@ -38,6 +38,7 @@ export default function DepartmentDay() {
           </div>
         </div>
 
+        <EventCalendarLinks slug="department-day" />
         <EmptyState
           title="Programme, Speakers & Guests: To Be Announced"
           description="The detailed Department Day agenda and guest list will be published here once confirmed by the organisers."

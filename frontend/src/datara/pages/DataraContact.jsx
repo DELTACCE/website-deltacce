@@ -1,64 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
-import ContactForm from '../components/ContactForm';
-import SponsorshipForm from '../components/SponsorshipForm';
+import { ContactFormContainer, SponsorshipFormContainer } from '../integration';
 import { DATARA_META } from '../data/events';
 import { FACULTY_COORDINATORS, STUDENT_COORDINATORS } from '../data/team';
-import { INITIAL_CONTACT_VALUES, INITIAL_SPONSORSHIP_VALUES } from '../data/forms';
 
 export default function DataraContact() {
-  const [contactValues, setContactValues] = useState(INITIAL_CONTACT_VALUES);
-  const [contactErrors, setContactErrors] = useState({});
-  const [contactStatus, setContactStatus] = useState('idle');
-
-  const [sponsorValues, setSponsorValues] = useState(INITIAL_SPONSORSHIP_VALUES);
-  const [sponsorErrors, setSponsorErrors] = useState({});
-  const [sponsorStatus, setSponsorStatus] = useState('idle');
-
-  const handleContactChange = (e) => {
-    const { name, value } = e.target;
-    setContactValues((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleContactSubmit = (e) => {
-    e.preventDefault();
-    const errs = {};
-    if (!contactValues.name.trim()) errs.name = 'Name is required.';
-    if (!contactValues.email.trim()) errs.email = 'Email is required.';
-    if (!contactValues.subject.trim()) errs.subject = 'Subject is required.';
-    if (!contactValues.message.trim()) errs.message = 'Message is required.';
-    setContactErrors(errs);
-    if (Object.keys(errs).length === 0) {
-      setContactStatus('pending_backend');
-    }
-  };
-
-  const handleSponsorChange = (e) => {
-    const { name, value } = e.target;
-    setSponsorValues((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSponsorSubmit = (e) => {
-    e.preventDefault();
-    const errs = {};
-    if (!sponsorValues.name.trim()) errs.name = 'Contact name is required.';
-    if (!sponsorValues.organisation.trim()) errs.organisation = 'Organisation is required.';
-    if (!sponsorValues.email.trim()) errs.email = 'Email is required.';
-    if (!sponsorValues.message.trim()) errs.message = 'Partnership details are required.';
-    setSponsorErrors(errs);
-    if (Object.keys(errs).length === 0) {
-      setSponsorStatus('pending_backend');
-    }
-  };
-
   return (
     <DataraLayout>
       {/* Hero */}
       <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
-          <SectionHeading
+          <SectionHeading as="h1"
             dark
             eyebrow="Get in Touch"
             title="Contact & Sponsorships"
@@ -163,26 +117,14 @@ export default function DataraContact() {
               <h2 className="datara-display text-2xl font-extrabold text-[#5B1E84] mb-5">
                 General Enquiry
               </h2>
-              <ContactForm
-                values={contactValues}
-                errors={contactErrors}
-                status={contactStatus}
-                onChange={handleContactChange}
-                onSubmit={handleContactSubmit}
-              />
+              <ContactFormContainer />
             </div>
 
             <div className="datara-card bg-white p-7">
               <h2 className="datara-display text-2xl font-extrabold text-[#E61C7A] mb-5">
                 Sponsorship &amp; Partnership Enquiry
               </h2>
-              <SponsorshipForm
-                values={sponsorValues}
-                errors={sponsorErrors}
-                status={sponsorStatus}
-                onChange={handleSponsorChange}
-                onSubmit={handleSponsorSubmit}
-              />
+              <SponsorshipFormContainer />
             </div>
           </div>
         </div>

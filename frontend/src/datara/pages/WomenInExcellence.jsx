@@ -2,7 +2,7 @@ import React from 'react';
 import { Award } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
-import StatusBadge from '../components/StatusBadge';
+import { EventStatusBadge } from '../integration';
 
 export default function WomenInExcellence() {
   const placeholderCategories = [1, 2, 3, 4, 5];
@@ -11,13 +11,13 @@ export default function WomenInExcellence() {
     <DataraLayout>
       <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
         <div className="flex flex-wrap items-center gap-3">
-          <StatusBadge status="Upcoming" />
+          <EventStatusBadge slug="women-in-excellence" />
           <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
             During Department Day · 16 January 2027
           </span>
         </div>
 
-        <SectionHeading
+        <SectionHeading as="h1"
           title="Women in Excellence"
           subtitle="Award ceremony during Department Day honouring inspiring women across five award categories."
         />

@@ -160,8 +160,13 @@ export default function AdminMediaSection({ role }) {
                 role={role}
                 onUpdated={(updatedRow) => {
                   if (updatedRow) {
+                    // The media function returns only id, status and the slot's
+                    // bucket/path columns, so merge into the existing record
+                    // instead of replacing it (keeps title, name and other fields).
                     setRecords((prev) =>
-                      prev.map((item) => (item.id === updatedRow.id ? updatedRow : item))
+                      prev.map((item) =>
+                        item.id === updatedRow.id ? { ...item, ...updatedRow } : item
+                      )
                     );
                   } else {
                     loadModuleRecords();
