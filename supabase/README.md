@@ -101,6 +101,20 @@ cmd /c "docker exec -i supabase_db_deltacce-pre-events psql -U postgres -d postg
 
 Re-running `supabase/seed_datara.sql` is idempotent and updates only the deterministic seed UUIDs (`00000000-0000-4027-8000-000000000xxx`) without duplicating records or overwriting non-seed data.
 
+### Optional: Event Builder Test Showcase (Local Draft Only)
+
+To seed one non-public `draft` General Event (`DATARA General Event Showcase`, slug `datara-general-event-showcase`) covering all 26 Event Builder section types, all 4 card layouts, all 5 card actions, a 10-section individual card detail page, and 37 staged fixtures in `datara-private-staging` only:
+
+```powershell
+node supabase/seed_datara_showcase_event.js
+```
+
+Remove the showcase fixture cleanly when finished testing:
+
+```powershell
+node supabase/seed_datara_showcase_event.js --cleanup
+```
+
 ---
 
 ## 5. Upload the Gallery Fixture to Local `datara-public-media`
@@ -351,7 +365,15 @@ npx.cmd supabase migration list --remote
 npx.cmd supabase db push --dry-run --remote
 ```
 
-Verify only the intended DATARA migrations (`20261211155930_datara_initial_schema.sql` and `20261212063245_datara_submit_enquiry_rpc.sql`) are pending and no DELTA tables or policies are modified.
+Verify only the intended DATARA migrations are pending and no DELTA tables or policies are modified:
+
+- `20261211155930_datara_initial_schema.sql` (12 core tables, 9 public views, RLS, storage buckets)
+- `20261212063245_datara_submit_enquiry_rpc.sql` (atomic rate-limited `datara_submit_enquiry` RPC)
+- `20261213120500_datara_proshow_event_banners_and_details.sql` (event banner columns & details)
+- `20261213194500_datara_technical_pre_events.sql` (`datara_technical_pre_events` & `datara_public_technical_pre_events`)
+- `20261214213500_datara_event_builder.sql` (`datara_event_pages`, revisions, sections, items, item sections, `datara_public_event_pages`)
+- `20261214233000_datara_builder_custom_media.sql` (`datara_builder_custom_media` & snapshot hydration)
+- `20261215233500_datara_scope_builder_dirty_triggers.sql` (metadata-safe Builder dirty trigger scoping)
 
 ### 4. Apply Hosted Database Migrations (`[PENDING]`)
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const DATARA_NAV_LINKS = [
   { label: 'Home', to: '/datara', end: true },
@@ -8,7 +8,6 @@ const DATARA_NAV_LINKS = [
   { label: 'Events', to: '/datara/events' },
   { label: 'Schedule', to: '/datara/schedule' },
   { label: 'Team', to: '/datara/team' },
-  { label: 'Registration', to: '/datara/registration' },
   { label: 'Contact', to: '/datara/contact' },
 ];
 
@@ -61,17 +60,6 @@ export default function DataraNavbar() {
           ))}
         </nav>
 
-        {/* Desktop Primary CTA */}
-        <div className="hidden lg:flex items-center gap-2.5">
-          <Link
-            to="/datara/registration"
-            className="datara-mono-label inline-flex items-center gap-1.5 border-2 border-[#14091E] bg-[#F5E11B] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#14091E] shadow-[3px_3px_0_#14091E] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
-          >
-            Register
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
         {/* Mobile Menu Toggle */}
         <button
           type="button"
@@ -109,14 +97,6 @@ export default function DataraNavbar() {
               {item.label}
             </NavLink>
           ))}
-          <Link
-            to="/datara/registration"
-            onClick={() => setMobileOpen(false)}
-            className="datara-mono-label mt-3 flex items-center justify-center gap-1.5 border-2 border-[#14091E] bg-[#F5E11B] px-4 py-2.5 text-sm font-extrabold uppercase tracking-wider text-[#14091E] shadow-[3px_3px_0_#14091E]"
-          >
-            Register Now
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </nav>
       )}
     </header>

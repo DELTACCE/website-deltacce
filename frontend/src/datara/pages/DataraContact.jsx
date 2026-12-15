@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { ExternalLink, Mail, MapPin } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
 import { ContactFormContainer, SponsorshipFormContainer } from '../integration';
@@ -76,15 +76,8 @@ export default function DataraContact() {
               </h2>
               <ul className="space-y-2 text-sm">
                 {FACULTY_COORDINATORS.map((p) => (
-                  <li key={p.name} className="flex items-center justify-between gap-2 border-b border-[#14091E]/10 pb-2 last:border-b-0 last:pb-0">
+                  <li key={p.name} className="border-b border-[#14091E]/10 pb-2 last:border-b-0 last:pb-0">
                     <span className="font-bold text-[#14091E]">{p.name}</span>
-                    <a
-                      href={`tel:${p.phone.replace(/\s+/g, '')}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#E61C7A] hover:underline"
-                    >
-                      <Phone className="h-3.5 w-3.5" />
-                      {p.phone}
-                    </a>
                   </li>
                 ))}
               </ul>
@@ -96,15 +89,8 @@ export default function DataraContact() {
               </h2>
               <ul className="space-y-2 text-sm">
                 {STUDENT_COORDINATORS.map((p) => (
-                  <li key={p.name} className="flex items-center justify-between gap-2 border-b border-[#14091E]/10 pb-2 last:border-b-0 last:pb-0">
+                  <li key={p.name} className="border-b border-[#14091E]/10 pb-2 last:border-b-0 last:pb-0">
                     <span className="font-bold text-[#14091E]">{p.name}</span>
-                    <a
-                      href={`tel:${p.phone.replace(/\s+/g, '')}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#E61C7A] hover:underline"
-                    >
-                      <Phone className="h-3.5 w-3.5" />
-                      {p.phone}
-                    </a>
                   </li>
                 ))}
               </ul>

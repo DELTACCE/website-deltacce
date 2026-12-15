@@ -9,5 +9,6 @@ export { default as EventStatusBadge } from './EventStatusBadge';
 export { default as AddToCalendar } from './AddToCalendar';
 export { default as EventCalendarLinks } from './EventCalendarLinks';
 export { default as EventCardsContainer } from './EventCardsContainer';
+export { default as PublishedEventGate } from './PublishedEventGate';
 export { default as Lightbox } from './Lightbox';
 export { ContactFormContainer, SponsorshipFormContainer } from './EnquiryForms';

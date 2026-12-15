@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Building2, Users, GraduationCap } from 'lucide-react';
+import { Building2, Users, GraduationCap } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
 import PrimaryButton from '../components/PrimaryButton';
@@ -62,7 +62,7 @@ export default function DataraTeam() {
 
             <div className="grid gap-6 sm:grid-cols-2">
               {FACULTY_COORDINATORS.map((member) => (
-                <div key={member.name} className="datara-card bg-white p-6 flex items-center justify-between gap-4">
+                <div key={member.name} className="datara-card bg-white p-6">
                   <div>
                     <span className="datara-mono-label inline-block border border-[#14091E] bg-[#F5E11B] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#14091E] mb-2">
                       {member.role}
@@ -71,13 +71,6 @@ export default function DataraTeam() {
                       {member.name}
                     </h3>
                   </div>
-                  <a
-                    href={`tel:${member.phone.replace(/\s+/g, '')}`}
-                    className="datara-mono-label inline-flex items-center gap-2 border-2 border-[#14091E] bg-[#5B1E84] px-4 py-2 text-xs font-extrabold text-white shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] transition-colors shrink-0"
-                  >
-                    <Phone className="h-3.5 w-3.5" />
-                    {member.phone}
-                  </a>
                 </div>
               ))}
             </div>
@@ -96,7 +89,7 @@ export default function DataraTeam() {
 
             <div className="grid gap-6 sm:grid-cols-2">
               {STUDENT_COORDINATORS.map((member) => (
-                <div key={member.name} className="datara-card bg-white p-6 flex items-center justify-between gap-4">
+                <div key={member.name} className="datara-card bg-white p-6">
                   <div>
                     <span className="datara-mono-label inline-block border border-[#14091E] bg-[#9AC21E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#14091E] mb-2">
                       {member.role}
@@ -105,13 +98,6 @@ export default function DataraTeam() {
                       {member.name}
                     </h3>
                   </div>
-                  <a
-                    href={`tel:${member.phone.replace(/\s+/g, '')}`}
-                    className="datara-mono-label inline-flex items-center gap-2 border-2 border-[#14091E] bg-[#F5E11B] px-4 py-2 text-xs font-extrabold text-[#14091E] shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] hover:text-white transition-colors shrink-0"
-                  >
-                    <Phone className="h-3.5 w-3.5" />
-                    {member.phone}
-                  </a>
                 </div>
               ))}
             </div>

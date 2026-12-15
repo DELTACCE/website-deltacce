@@ -152,6 +152,8 @@ export function AdminDialog({
   title,
   subtitle,
   children,
+  footer = null,
+  scrollableBody = true,
   maxWidthClass = 'w-full max-w-2xl',
   dismissOnBackdrop = false,
 }) {
@@ -173,6 +175,44 @@ export function AdminDialog({
     } else {
       dialog.removeAttribute('open');
     }
+  }, [open]);
+
+  // Trap wheel chaining across top-layer dialog header, footer, backdrop, and scroll boundaries
+  // without mutating root html/body overflow (preserving sticky dashboard chrome & scroll position).
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return undefined;
+
+    const canScrollInDirection = (el, deltaY) => {
+      if (!el || deltaY === 0) return false;
+      const { scrollTop, scrollHeight, clientHeight } = el;
+      if (scrollHeight <= clientHeight + 1) return false;
+      if (deltaY < 0) return scrollTop > 0;
+      return scrollTop + clientHeight < scrollHeight - 1;
+    };
+
+    const handleWheel = (event) => {
+      if (event.deltaY === 0) return;
+      let node = event.target instanceof Element ? event.target : null;
+      while (node && node !== dialog) {
+        if (node instanceof HTMLElement) {
+          const { overflowY } = window.getComputedStyle(node);
+          if (
+            (overflowY === 'auto' || overflowY === 'scroll') &&
+            canScrollInDirection(node, event.deltaY)
+          ) {
+            return;
+          }
+        }
+        node = node.parentElement;
+      }
+      event.preventDefault();
+    };
+
+    dialog.addEventListener('wheel', handleWheel, { passive: false });
+    return () => {
+      dialog.removeEventListener('wheel', handleWheel);
+    };
   }, [open]);
 
   if (!open) return null;
@@ -197,25 +237,40 @@ export function AdminDialog({
       onClick={handleBackdropClick}
       className={`datara-admin-dialog rounded-lg ${maxWidthClass}`}
     >
-      <div className="flex flex-col max-h-[calc(100dvh-2rem)]">
-        <header className="datara-admin-dialog-header flex items-start justify-between gap-4 px-5 py-4">
-          <div className="min-w-0">
-            <h2 id={titleId} className="datara-heading da-text text-lg font-extrabold">
-              {title}
-            </h2>
-            {subtitle && <p className="da-muted mt-0.5 text-xs">{subtitle}</p>}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close dialog"
-            className="da-btn-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </header>
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
-      </div>
+      <header className="datara-admin-dialog-header flex shrink-0 items-start justify-between gap-4 px-5 py-4">
+        <div className="min-w-0">
+          <h2 id={titleId} className="datara-heading da-text text-lg font-extrabold break-words">
+            {title}
+          </h2>
+          {subtitle && <p className="da-muted mt-0.5 text-xs break-words">{subtitle}</p>}
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close dialog"
+          className="da-btn-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </header>
+      {scrollableBody ? (
+        <div
+          data-testid="datara-admin-dialog-body"
+          className="datara-admin-dialog-body px-5 py-4"
+        >
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+      {footer && (
+        <footer
+          data-testid="datara-admin-dialog-footer"
+          className="datara-admin-dialog-footer shrink-0 px-5 py-3.5"
+        >
+          {footer}
+        </footer>
+      )}
     </dialog>
   );
 }

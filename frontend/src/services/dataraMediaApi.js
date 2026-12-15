@@ -16,8 +16,8 @@ const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const ALLOWED_ENTITY_SLOTS = {
-  event: new Set(['poster']),
-  events: new Set(['poster']),
+  event: new Set(['poster', 'landscape_banner', 'portrait_banner']),
+  events: new Set(['poster', 'landscape_banner', 'portrait_banner']),
   announcement: new Set(['media', 'attachment']),
   announcements: new Set(['media', 'attachment']),
   partner: new Set(['logo']),
@@ -29,6 +29,21 @@ const ALLOWED_ENTITY_SLOTS = {
   awardees: new Set(['photo']),
   artist: new Set(['photo', 'banner']),
   artists: new Set(['photo', 'banner']),
+  technical_pre_event: new Set(['poster', 'landscape_banner', 'portrait_banner']),
+  technical_pre_events: new Set(['poster', 'landscape_banner', 'portrait_banner']),
+  'technical-pre-events': new Set(['poster', 'landscape_banner', 'portrait_banner']),
+  event_section: new Set(['media', 'landscape_banner', 'portrait_banner']),
+  event_sections: new Set(['media', 'landscape_banner', 'portrait_banner']),
+  'event-sections': new Set(['media', 'landscape_banner', 'portrait_banner']),
+  event_section_item: new Set(['image', 'landscape_banner', 'portrait_banner']),
+  event_section_items: new Set(['image', 'landscape_banner', 'portrait_banner']),
+  'event-section-items': new Set(['image', 'landscape_banner', 'portrait_banner']),
+  event_item_section: new Set(['media']),
+  event_item_sections: new Set(['media']),
+  'event-item-sections': new Set(['media']),
+  builder_custom_media: new Set(['photo', 'banner', 'badge', 'image', 'slide', 'logo']),
+  'builder-custom-media': new Set(['photo', 'banner', 'badge', 'image', 'slide', 'logo']),
+  datara_builder_custom_media: new Set(['photo', 'banner', 'badge', 'image', 'slide', 'logo']),
 };
 
 function isPlainObject(value) {
@@ -154,10 +169,20 @@ async function parseMediaFunctionError(error) {
   const status =
     typeof error?.context?.status === 'number' ? error.context.status : null;
   let parsed = null;
+  let rawText = '';
 
-  if (error?.context && typeof error.context.json === 'function') {
+  if (error?.context) {
     try {
-      parsed = await error.context.json();
+      const target =
+        typeof error.context.clone === 'function'
+          ? error.context.clone()
+          : error.context;
+      if (typeof target?.text === 'function') {
+        rawText = await target.text();
+        parsed = rawText ? JSON.parse(rawText) : null;
+      } else if (typeof target?.json === 'function') {
+        parsed = await target.json();
+      }
     } catch {
       parsed = null;
     }
@@ -165,13 +190,28 @@ async function parseMediaFunctionError(error) {
 
   if (error?.name === 'FunctionsFetchError') {
     return createMediaApiError(
-      'Unable to reach the media management service. Please check your connection.',
+      'Unable to reach the media management service. Ensure Supabase and the Edge Runtime are running.',
       { code: 'NETWORK_ERROR', cause: error }
     );
   }
 
+  const parsedMessage =
+    parsed?.error || parsed?.message || parsed?.msg || parsed?.error_description || '';
+
+  if (status === 502 || status === 503 || status === 504) {
+    const detail = parsedMessage || rawText.trim();
+    return createMediaApiError(
+      `Media service unavailable (HTTP ${status}${detail ? `: ${detail}` : ''}). Ensure the Supabase Edge Runtime is running.`,
+      {
+        code: parsed?.code || 'EDGE_RUNTIME_UNAVAILABLE',
+        status,
+        cause: error,
+      }
+    );
+  }
+
   return createMediaApiError(
-    parsed?.error || error?.message || 'Media operation failed.',
+    parsedMessage || rawText.trim() || error?.message || 'Media operation failed.',
     {
       code: parsed?.code || (status === 403 ? 'FORBIDDEN' : 'MEDIA_ERROR'),
       status,

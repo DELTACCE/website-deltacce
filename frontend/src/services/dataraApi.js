@@ -159,6 +159,16 @@ function normalizeEvent(row, index) {
     row.poster_path,
     row.poster_external_url
   );
+  const landscapeBannerUrl = resolvePublicMediaUrl(
+    row.landscape_banner_bucket,
+    row.landscape_banner_path,
+    row.landscape_banner_external_url
+  );
+  const portraitBannerUrl = resolvePublicMediaUrl(
+    row.portrait_banner_bucket,
+    row.portrait_banner_path,
+    row.portrait_banner_external_url
+  );
   const formattedTime = formatEventTimeRange(row.start_at, row.end_at);
 
   return {
@@ -176,8 +186,15 @@ function normalizeEvent(row, index) {
     shortDescription: row.short_description || '',
     summary: row.short_description || '',
     description: row.description || row.short_description || '',
+    additionalDetails: row.additional_details || null,
     poster: posterUrl,
     posterAlt: row.poster_alt || (row.title ? `${row.title} poster` : null),
+    landscapeBanner: landscapeBannerUrl,
+    landscapeBannerAlt:
+      row.landscape_banner_alt || (row.title ? `${row.title} landscape banner` : null),
+    portraitBanner: portraitBannerUrl,
+    portraitBannerAlt:
+      row.portrait_banner_alt || (row.title ? `${row.title} portrait banner` : null),
     startAt: row.start_at || null,
     endAt: row.end_at || null,
     date: row.date_label || (row.start_at ? formatIstDateLabel(row.start_at) : 'TBD'),
@@ -512,7 +529,7 @@ export async function getPublicEvents(options = {}) {
   let query = client
     .from('datara_public_events')
     .select(
-      'id, slug, title, subtitle, category, short_description, description, poster_bucket, poster_path, poster_external_url, poster_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, display_order, status, published_at'
+      'id, slug, title, subtitle, category, short_description, description, additional_details, poster_bucket, poster_path, poster_external_url, poster_alt, landscape_banner_bucket, landscape_banner_path, landscape_banner_external_url, landscape_banner_alt, portrait_banner_bucket, portrait_banner_path, portrait_banner_external_url, portrait_banner_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, display_order, status, published_at'
     )
     .order('is_featured', { ascending: false })
     .order('display_order', { ascending: true })
@@ -560,7 +577,7 @@ export async function getPublicEventBySlug(slug) {
   const { data, error } = await client
     .from('datara_public_events')
     .select(
-      'id, slug, title, subtitle, category, short_description, description, poster_bucket, poster_path, poster_external_url, poster_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, display_order, status, published_at'
+      'id, slug, title, subtitle, category, short_description, description, additional_details, poster_bucket, poster_path, poster_external_url, poster_alt, landscape_banner_bucket, landscape_banner_path, landscape_banner_external_url, landscape_banner_alt, portrait_banner_bucket, portrait_banner_path, portrait_banner_external_url, portrait_banner_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, display_order, status, published_at'
     )
     .eq('slug', slug.trim())
     .maybeSingle();
@@ -1003,6 +1020,157 @@ export async function getPublicArtists(options = {}) {
   const rows = Array.isArray(data) ? data : [];
   return {
     data: rows.map(normalizeArtist),
+    error: null,
+  };
+}
+
+function normalizeTechnicalPreEvent(row, index) {
+  const posterUrl = resolvePublicMediaUrl(
+    row.poster_bucket,
+    row.poster_path,
+    row.poster_external_url
+  );
+  const landscapeBannerUrl = resolvePublicMediaUrl(
+    row.landscape_banner_bucket,
+    row.landscape_banner_path,
+    row.landscape_banner_external_url
+  );
+  const portraitBannerUrl = resolvePublicMediaUrl(
+    row.portrait_banner_bucket,
+    row.portrait_banner_path,
+    row.portrait_banner_external_url
+  );
+
+  return {
+    id: row.id,
+    parentEventId: row.parent_event_id || null,
+    title: row.title,
+    slug: row.slug,
+    route: `/datara/events/technical-pre-events/${row.slug}`,
+    competitionType: row.competition_type || null,
+    shortDescription: row.short_description || null,
+    description: row.description || null,
+    poster: posterUrl,
+    posterAlt: row.poster_alt || (row.title ? `${row.title} poster` : null),
+    landscapeBanner: landscapeBannerUrl,
+    landscapeBannerAlt:
+      row.landscape_banner_alt || (row.title ? `${row.title} landscape banner` : null),
+    portraitBanner: portraitBannerUrl,
+    portraitBannerAlt:
+      row.portrait_banner_alt || (row.title ? `${row.title} portrait banner` : null),
+    competitionDate: row.competition_date || null,
+    startTime: row.start_time || null,
+    endTime: row.end_time || null,
+    timezone: row.timezone || DATARA_TIMEZONE,
+    venue: row.venue || null,
+    eligibility: row.eligibility || null,
+    maxTeamSize: typeof row.max_team_size === 'number' ? row.max_team_size : null,
+    rulesAndGuidelines: row.rules_and_guidelines || null,
+    participationInstructions: row.participation_instructions || null,
+    highlights: row.highlights || null,
+    prizeInfo: row.prize_info || null,
+    additionalDetails: row.additional_details || null,
+    registrationEnabled: Boolean(row.registration_enabled),
+    registrationUrl: sanitizeSafeUrl(row.registration_url),
+    registrationDeadline: row.registration_deadline || null,
+    registrationInstructions: row.registration_instructions || null,
+    coordinatorName: row.coordinator_name || null,
+    coordinatorEmail: row.coordinator_email || null,
+    coordinatorPhone: row.coordinator_phone || null,
+    displayOrder: row.display_order ?? index,
+  };
+}
+
+const PUBLIC_TECHNICAL_PRE_EVENT_COLUMNS =
+  'id, parent_event_id, title, slug, competition_type, short_description, description, poster_bucket, poster_path, poster_external_url, poster_alt, landscape_banner_bucket, landscape_banner_path, landscape_banner_external_url, landscape_banner_alt, portrait_banner_bucket, portrait_banner_path, portrait_banner_external_url, portrait_banner_alt, competition_date, start_time, end_time, timezone, venue, eligibility, max_team_size, rules_and_guidelines, participation_instructions, highlights, prize_info, additional_details, registration_enabled, registration_url, registration_deadline, registration_instructions, coordinator_name, coordinator_email, coordinator_phone, display_order';
+
+/**
+ * Fetches published technical pre-event competitions from `datara_public_technical_pre_events`.
+ *
+ * @param {Object} [options]
+ * @param {string} [options.parentEventId]
+ * @returns {Promise<{ data: Array<Object>|null, error: Error|null }>}
+ */
+export async function getPublicTechnicalPreEvents(options = {}) {
+  if (!isPlainObject(options)) {
+    return {
+      data: null,
+      error: createClientError('Options must be a plain object.'),
+    };
+  }
+
+  const { parentEventId } = options;
+  if (parentEventId !== undefined && parentEventId !== null) {
+    if (typeof parentEventId !== 'string' || !UUID_REGEX.test(parentEventId.trim())) {
+      return {
+        data: null,
+        error: createClientError('parentEventId must be a valid UUID.'),
+      };
+    }
+  }
+
+  const { client, error: clientError } = getConfiguredClient();
+  if (clientError) return { data: null, error: clientError };
+
+  let query = client
+    .from('datara_public_technical_pre_events')
+    .select(PUBLIC_TECHNICAL_PRE_EVENT_COLUMNS)
+    .order('display_order', { ascending: true })
+    .order('competition_date', { ascending: true })
+    .order('start_time', { ascending: true })
+    .order('title', { ascending: true });
+
+  if (parentEventId) {
+    query = query.eq('parent_event_id', parentEventId.trim());
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    return {
+      data: null,
+      error: normalizeQueryError(error, 'Failed to load DATARA technical pre-events'),
+    };
+  }
+
+  const rows = Array.isArray(data) ? data : [];
+  return {
+    data: rows.map((row, idx) => normalizeTechnicalPreEvent(row, idx)),
+    error: null,
+  };
+}
+
+/**
+ * Fetches one published technical pre-event competition by slug from `datara_public_technical_pre_events`.
+ *
+ * @param {string} slug
+ * @returns {Promise<{ data: Object|null, error: Error|null }>}
+ */
+export async function getPublicTechnicalPreEventBySlug(slug) {
+  if (typeof slug !== 'string' || !SLUG_REGEX.test(slug.trim())) {
+    return {
+      data: null,
+      error: createClientError('Invalid competition slug.'),
+    };
+  }
+
+  const { client, error: clientError } = getConfiguredClient();
+  if (clientError) return { data: null, error: clientError };
+
+  const { data, error } = await client
+    .from('datara_public_technical_pre_events')
+    .select(PUBLIC_TECHNICAL_PRE_EVENT_COLUMNS)
+    .eq('slug', slug.trim())
+    .maybeSingle();
+
+  if (error) {
+    return {
+      data: null,
+      error: normalizeQueryError(error, 'Failed to load DATARA technical competition'),
+    };
+  }
+
+  return {
+    data: data ? normalizeTechnicalPreEvent(data, 0) : null,
     error: null,
   };
 }

@@ -17,10 +17,10 @@ export default function SectionHeading({
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
 
   return (
-    <div className={`max-w-3xl ${alignClass} ${className}`}>
+    <div className={`w-full min-w-0 max-w-3xl ${alignClass} ${className}`}>
       {eyebrow && (
         <span
-          className={`datara-mono-label inline-block border-2 border-[#14091E] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] mb-3 shadow-[3px_3px_0_#14091E] ${
+          className={`datara-mono-label datara-wrap-anywhere inline-block max-w-full border-2 border-[#14091E] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] mb-3 shadow-[3px_3px_0_#14091E] ${
             dark ? 'bg-[#F5E11B] text-[#14091E]' : 'bg-[#E61C7A] text-white'
           }`}
         >
@@ -28,7 +28,7 @@ export default function SectionHeading({
         </span>
       )}
       <HeadingTag
-        className={`datara-display text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight break-words ${
+        className={`datara-display datara-wrap-anywhere text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight ${
           dark ? 'text-white' : 'text-[#14091E]'
         }`}
       >
@@ -36,7 +36,7 @@ export default function SectionHeading({
       </HeadingTag>
       {subtitle && (
         <p
-          className={`mt-3 text-base sm:text-lg leading-relaxed ${
+          className={`datara-wrap-anywhere mt-3 text-base sm:text-lg leading-relaxed ${
             dark ? 'text-white/85' : 'text-[#574864]'
           }`}
         >

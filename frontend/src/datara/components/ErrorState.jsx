@@ -13,7 +13,7 @@ export default function ErrorState({
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-[#D81B81]/30 bg-[#D81B81]/5 px-6 py-10 text-center"
+      className="datara-status-card rounded-2xl border border-[#D81B81]/30 bg-[#D81B81]/5 px-6 py-10 text-center"
     >
       <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#D81B81]/15 text-[#D81B81]">
         <AlertTriangle className="h-5 w-5" aria-hidden="true" />

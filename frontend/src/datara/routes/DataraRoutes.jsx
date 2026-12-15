@@ -1,15 +1,17 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import DataraHome from '../pages/DataraHome';
 import DataraAbout from '../pages/DataraAbout';
 import DataraEvents from '../pages/DataraEvents';
+import DataraEventDetail from '../pages/DataraEventDetail';
+import BuilderCardDetail from '../pages/BuilderCardDetail';
 import DepartmentDay from '../pages/DepartmentDay';
 import WomenInExcellence from '../pages/WomenInExcellence';
 import ProShow from '../pages/ProShow';
 import TechnicalPreEvents from '../pages/TechnicalPreEvents';
+import TechnicalPreEventDetail from '../pages/TechnicalPreEventDetail';
 import DataraSchedule from '../pages/DataraSchedule';
 import DataraTeam from '../pages/DataraTeam';
-import DataraRegistration from '../pages/DataraRegistration';
 import DataraAnnouncements from '../pages/DataraAnnouncements';
 import DataraPartners from '../pages/DataraPartners';
 import DataraGallery from '../pages/DataraGallery';
@@ -51,9 +53,12 @@ export default function DataraRoutes() {
       <Route path="events/women-in-excellence" element={<WomenInExcellence />} />
       <Route path="events/proshow" element={<ProShow />} />
       <Route path="events/pre-events" element={<TechnicalPreEvents />} />
+      <Route path="events/technical-pre-events/:slug" element={<TechnicalPreEventDetail />} />
+      <Route path="events/:eventSlug/:itemSlug" element={<BuilderCardDetail />} />
+      <Route path="events/:slug" element={<DataraEventDetail />} />
       <Route path="schedule" element={<DataraSchedule />} />
       <Route path="team" element={<DataraTeam />} />
-      <Route path="registration" element={<DataraRegistration />} />
+      <Route path="registration" element={<Navigate to="/datara/events" replace />} />
       <Route path="announcements" element={<DataraAnnouncements />} />
       <Route path="partners" element={<DataraPartners />} />
       <Route path="gallery" element={<DataraGallery />} />

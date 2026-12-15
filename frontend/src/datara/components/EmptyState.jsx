@@ -11,7 +11,7 @@ export default function EmptyState({
   action = null,
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#48116D]/25 bg-[#EAE5F0]/45 px-6 py-12 text-center">
+    <div className="datara-status-card rounded-2xl border border-dashed border-[#48116D]/25 bg-[#EAE5F0]/45 px-6 py-12 text-center">
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#48116D]/10 text-[#48116D]">
         <Icon className="h-6 w-6" aria-hidden="true" />
       </div>

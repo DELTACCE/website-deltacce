@@ -113,7 +113,11 @@ export default function MediaSlotManager({
 
     setFeedback(null);
 
-    if (!ALLOWED_DATARA_MEDIA_MIME_TYPES.includes(file.type)) {
+    const normalizedMime = typeof file.type === 'string'
+      ? file.type.split(';')[0].trim().toLowerCase()
+      : '';
+
+    if (!ALLOWED_DATARA_MEDIA_MIME_TYPES.includes(normalizedMime)) {
       setFeedback({
         variant: 'error',
         message: 'Unsupported file type. Allowed formats: JPEG, PNG, WebP, MP4, WebM, PDF.',
@@ -268,7 +272,7 @@ export default function MediaSlotManager({
             <img
               src={previewUrl}
               alt={record?.alt_text || record?.poster_alt || record?.logo_alt || record?.photo_alt || label || slot}
-              className="da-inset max-h-48 w-auto rounded border object-contain"
+              className="da-inset max-h-48 w-auto max-w-full rounded border object-contain"
             />
           )}
           {previewUrl && mediaKind === 'video' && (
@@ -314,7 +318,7 @@ export default function MediaSlotManager({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="relative flex flex-wrap items-center gap-2.5">
         {canUpload && (
           <>
             <input

@@ -9,7 +9,6 @@ import SectionHeading from '../components/SectionHeading';
 import {
   ABOUT_PILLARS,
   DATARA_META,
-  FEATURED_EVENTS,
   HACKNSKY_INFO,
   IMPORTANT_DATES,
 } from '../data/events';
@@ -49,10 +48,6 @@ export default function DataraHome() {
               </div>
 
               <div className="flex flex-wrap gap-4 pt-2">
-                <PrimaryButton to="/datara/registration">
-                  Register &amp; Participate
-                  <ArrowRight className="h-4 w-4" />
-                </PrimaryButton>
                 <SecondaryButton to="/datara/events">
                   Explore Flagship Events
                 </SecondaryButton>
@@ -161,7 +156,82 @@ export default function DataraHome() {
         </div>
       </section>
 
-      {/* 3. ABOUT US & 3 PILLARS — Brochure Page 2 Left */}
+      {/* 3. HACKnSKY SPOTLIGHT — Brochure Page 2 Right */}
+      <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
+          <div className="border-[3px] border-[#14091E] bg-[#3D105E] p-6 sm:p-10 shadow-[8px_8px_0_#F5E11B]">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8 space-y-4">
+                <div className="inline-flex items-center gap-2 border-2 border-[#14091E] bg-[#9AC21E] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#14091E]">
+                  <Mountain className="h-4 w-4" />
+                  04 / {HACKNSKY_INFO.dates} · {HACKNSKY_INFO.tagline}
+                </div>
+                <h2 className="datara-display text-3xl sm:text-5xl font-extrabold text-[#F5E11B]">
+                  {HACKNSKY_INFO.title}
+                </h2>
+                <p className="text-base sm:text-lg text-white/90 max-w-2xl">
+                  {HACKNSKY_INFO.description}
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <span className="datara-mono-label border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1.5 text-xs font-extrabold uppercase text-white">
+                    {HACKNSKY_INFO.prizePool}
+                  </span>
+                  <span className="datara-mono-label border-2 border-[#14091E] bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-[#14091E]">
+                    {HACKNSKY_INFO.meta}
+                  </span>
+                  <span className="datara-mono-label border-2 border-[#14091E] bg-[#F5E11B] px-3 py-1.5 text-xs font-extrabold uppercase text-[#14091E]">
+                    {HACKNSKY_INFO.destinations}
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+                <PrimaryButton
+                  href={HACKNSKY_INFO.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit hacknsky.in
+                  <ExternalLink className="h-4 w-4" />
+                </PrimaryButton>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. FEATURED EVENTS — Brochure Page 2 Right */}
+      <section
+        aria-labelledby="datara-featured-events-heading"
+        className="bg-[#FFFDF7] border-b-[3px] border-[#14091E]"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2
+                id="datara-featured-events-heading"
+                className="datara-display datara-pop-title text-4xl sm:text-5xl font-extrabold lowercase"
+              >
+                featured events
+              </h2>
+              <div className="mt-3 inline-block border-2 border-[#14091E] bg-[#5B1E84] px-4 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#F5E11B] shadow-[3px_3px_0_#14091E]">
+                HIGHLIGHTS OF DATARA ’27.
+              </div>
+            </div>
+            <SecondaryButton to="/datara/events">View All Events</SecondaryButton>
+          </div>
+
+          <div data-testid="datara-featured-events-grid" className="datara-events-grid">
+            <EventCardsContainer
+              featuredOnly
+              emptyTitle="Featured Events To Be Announced"
+              emptyDescription="Featured event highlights will appear here once published."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 5. ABOUT US & 3 PILLARS — Brochure Page 2 Left */}
       <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16 space-y-8">
           <div className="space-y-3">
@@ -218,74 +288,6 @@ export default function DataraHome() {
               Read Full Story &amp; Vision
               <ArrowRight className="h-4 w-4" />
             </PrimaryButton>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. FLAGSHIP EVENTS — Brochure Page 2 Right */}
-      <section className="bg-[#FFFDF7] border-b-[3px] border-[#14091E]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h2 className="datara-display datara-pop-title text-4xl sm:text-5xl font-extrabold lowercase">
-                flagship events
-              </h2>
-              <div className="mt-3 inline-block border-2 border-[#14091E] bg-[#5B1E84] px-4 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#F5E11B] shadow-[3px_3px_0_#14091E]">
-                FOUR EXPERIENCES. ONE CELEBRATION.
-              </div>
-            </div>
-            <SecondaryButton to="/datara/events">View All Events</SecondaryButton>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <EventCardsContainer cards={FEATURED_EVENTS} />
-          </div>
-        </div>
-      </section>
-
-      {/* 5. HACKnSKY SPOTLIGHT — Brochure Page 2 Right */}
-      <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
-          <div className="border-[3px] border-[#14091E] bg-[#3D105E] p-6 sm:p-10 shadow-[8px_8px_0_#F5E11B]">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 border-2 border-[#14091E] bg-[#9AC21E] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#14091E]">
-                  <Mountain className="h-4 w-4" />
-                  04 / {HACKNSKY_INFO.dates} · {HACKNSKY_INFO.tagline}
-                </div>
-                <h2 className="datara-display text-3xl sm:text-5xl font-extrabold text-[#F5E11B]">
-                  {HACKNSKY_INFO.title}
-                </h2>
-                <p className="text-base sm:text-lg text-white/90 max-w-2xl">
-                  {HACKNSKY_INFO.description}
-                </p>
-                <div className="flex flex-wrap gap-3 pt-1">
-                  <span className="datara-mono-label border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1.5 text-xs font-extrabold uppercase text-white">
-                    {HACKNSKY_INFO.prizePool}
-                  </span>
-                  <span className="datara-mono-label border-2 border-[#14091E] bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-[#14091E]">
-                    {HACKNSKY_INFO.meta}
-                  </span>
-                  <span className="datara-mono-label border-2 border-[#14091E] bg-[#F5E11B] px-3 py-1.5 text-xs font-extrabold uppercase text-[#14091E]">
-                    {HACKNSKY_INFO.destinations}
-                  </span>
-                </div>
-              </div>
-
-              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-                <PrimaryButton
-                  href={HACKNSKY_INFO.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit hacknsky.in
-                  <ExternalLink className="h-4 w-4" />
-                </PrimaryButton>
-                <SecondaryButton to="/datara/registration">
-                  Registration Info
-                </SecondaryButton>
-              </div>
-            </div>
           </div>
         </div>
       </section>

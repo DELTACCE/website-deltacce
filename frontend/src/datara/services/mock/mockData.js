@@ -29,7 +29,7 @@ export const MOCK_EVENTS = [
     venue: null,
     registration_url: null,
     status: 'published',
-    featured: false,
+    featured: true,
   },
   {
     id: 'mock-event-department-day',
@@ -45,7 +45,7 @@ export const MOCK_EVENTS = [
     venue: null,
     registration_url: null,
     status: 'published',
-    featured: false,
+    featured: true,
   },
   {
     id: 'mock-event-women-in-excellence',
@@ -63,7 +63,7 @@ export const MOCK_EVENTS = [
     venue: null,
     registration_url: null,
     status: 'published',
-    featured: false,
+    featured: true,
   },
   {
     id: 'mock-event-pro-show',
@@ -79,7 +79,7 @@ export const MOCK_EVENTS = [
     venue: null,
     registration_url: null,
     status: 'published',
-    featured: false,
+    featured: true,
   },
   {
     id: 'mock-event-hacknsky',
@@ -96,7 +96,7 @@ export const MOCK_EVENTS = [
     venue: null,
     registration_url: null, // external HACKnSKY URL is TBD
     status: 'published',
-    featured: false,
+    featured: true,
   },
 ];
 
@@ -216,3 +216,12 @@ export const MOCK_PARTNERS = [];
 // Intentionally empty: no approved photographs exist yet, and unlicensed or
 // placeholder images must not be shown as official DATARA photos.
 export const MOCK_GALLERY = [];
+
+// Intentionally empty: award categories are managed in Supabase (`datara_award_categories`).
+export const MOCK_AWARD_CATEGORIES = [];
+
+// Intentionally empty: artists are managed in Supabase (`datara_artists`).
+export const MOCK_ARTISTS = [];
+
+// Intentionally empty: competitions are managed in Supabase (`datara_technical_pre_events`).
+export const MOCK_TECHNICAL_PRE_EVENTS = [];

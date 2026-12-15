@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Phone } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { DATARA_META } from '../data/events';
 import { FACULTY_COORDINATORS, STUDENT_COORDINATORS } from '../data/team';
 
@@ -60,7 +60,6 @@ export default function DataraFooter() {
               <li><Link to="/datara/events" className="hover:text-[#F5E11B]">Events</Link></li>
               <li><Link to="/datara/schedule" className="hover:text-[#F5E11B]">Schedule</Link></li>
               <li><Link to="/datara/team" className="hover:text-[#F5E11B]">Team</Link></li>
-              <li><Link to="/datara/registration" className="hover:text-[#F5E11B]">Registration</Link></li>
               <li><Link to="/datara/partners" className="hover:text-[#F5E11B]">Partners</Link></li>
               <li><Link to="/datara/contact" className="hover:text-[#F5E11B]">Contact</Link></li>
             </ul>
@@ -74,15 +73,8 @@ export default function DataraFooter() {
               </h4>
               <ul className="space-y-1.5 text-sm">
                 {FACULTY_COORDINATORS.map((person) => (
-                  <li key={person.name} className="flex items-center justify-between gap-2">
+                  <li key={person.name}>
                     <span className="font-semibold">{person.name}</span>
-                    <a
-                      href={`tel:${person.phone.replace(/\s+/g, '')}`}
-                      className="inline-flex items-center gap-1 text-white/90 hover:text-[#F5E11B]"
-                    >
-                      <Phone className="h-3 w-3" />
-                      {person.phone}
-                    </a>
                   </li>
                 ))}
               </ul>
@@ -94,15 +86,8 @@ export default function DataraFooter() {
               </h4>
               <ul className="space-y-1.5 text-sm">
                 {STUDENT_COORDINATORS.map((person) => (
-                  <li key={person.name} className="flex items-center justify-between gap-2">
+                  <li key={person.name}>
                     <span className="font-semibold">{person.name}</span>
-                    <a
-                      href={`tel:${person.phone.replace(/\s+/g, '')}`}
-                      className="inline-flex items-center gap-1 text-white/90 hover:text-[#F5E11B]"
-                    >
-                      <Phone className="h-3 w-3" />
-                      {person.phone}
-                    </a>
                   </li>
                 ))}
               </ul>

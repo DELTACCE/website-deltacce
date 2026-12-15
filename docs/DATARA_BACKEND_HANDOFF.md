@@ -10,20 +10,26 @@ Module scope: Backend, PostgreSQL schema/RLS, Edge Functions, Service Layer, and
 DATARA '27 shares the existing DELTA Supabase project and Supabase Auth user pool while remaining isolated from DELTA application tables, Storage buckets, policies, and admin routes:
 
 - **Database Layer (`supabase/migrations/`):**
-  - `20261211155930_datara_initial_schema.sql` — 12 `datara_*` tables, 9 `datara_public_*` read views (`security_barrier = true`), role verification helpers, audit/actor/timestamp triggers, last-super-admin concurrency lock trigger, scheduled claim RPCs, restrictive grants, RLS policies, and Storage buckets/policies.
+  - `20261211155930_datara_initial_schema.sql` — 12 core `datara_*` tables, 9 `datara_public_*` read views (`security_barrier = true`), role verification helpers, audit/actor/timestamp triggers, last-super-admin concurrency lock trigger, scheduled claim RPCs, restrictive grants, RLS policies, and Storage buckets/policies.
   - `20261212063245_datara_submit_enquiry_rpc.sql` — Atomic transaction-scoped advisory-lock rate-limiting RPC (`public.datara_submit_enquiry`).
-  - Reference canonical SQL: `supabase/datara_schema.sql`.
+  - `20261213120500_datara_proshow_event_banners_and_details.sql` — Additional event details and 16:9 / 9:16 banner columns on `datara_events` and `datara_public_events`.
+  - `20261213194500_datara_technical_pre_events.sql` — `datara_technical_pre_events` competition table, RLS/grants, and `datara_public_technical_pre_events`.
+  - `20261214213500_datara_event_builder.sql` — Reusable Event Builder (`datara_event_pages`, `datara_event_page_revisions`, `datara_event_sections`, `datara_event_section_items`, `datara_event_item_sections`, `datara_public_event_pages`, publish/unpublish RPCs).
+  - `20261214233000_datara_builder_custom_media.sql` — Normalized `datara_builder_custom_media` table and `datara_hydrate_snapshot_custom_media` snapshot hydration.
+  - `20261215233500_datara_scope_builder_dirty_triggers.sql` — Scopes Builder child dirty triggers to ignore metadata-only updates (`updated_by`, `updated_at`, `created_by`, `created_at`).
+  - Reference canonical SQL: `supabase/datara_schema.sql` (19 tables, 11 public views).
 - **Storage Buckets:**
   - `datara-private-staging` (`public = false`, 50 MiB max, JPEG/PNG/WebP/MP4/WebM/PDF only)
   - `datara-public-media` (`public = true`, 50 MiB max, JPEG/PNG/WebP/MP4/WebM/PDF only, anonymous listing disabled)
 - **Supabase Edge Functions (`supabase/functions/`):**
-  - `submit-datara-enquiry` (`verify_jwt = false`) — Public contact/sponsorship enquiry intake, validation, honeypot filtering, trusted IP extraction, server-side HMAC-SHA256 hashing, and rate-limited RPC call.
-  - `manage-datara-media` (`verify_jwt = true`) — Authenticated upload to private staging, file signature verification, staging-to-public promotion, and safe deletion.
+  - `submit-datara-enquiry` (`verify_jwt = false`) — Public contact/sponsorship enquiry intake, validation, honeypot filtering, trusted IP extraction, server-side HMAC-SHA256 hashing (`DATARA_ENQUIRY_HMAC_SECRET`), and rate-limited RPC call.
+  - `manage-datara-media` (`verify_jwt = true`) — Authenticated upload to private staging, file signature verification, staging-to-public promotion, superseded public/staging cleanup, and safe deletion across legacy content, technical pre-events, Event Builder sections/items, and `builder_custom_media`.
 - **Frontend Service Modules (`frontend/src/services/`):**
   - `dataraApi.js` — Public read-only API + public enquiry submission + public media URL resolution.
   - `dataraAuth.js` — Admin login, logout, session check, database-backed role verification, and UI permission helper.
-  - `dataraAdminApi.js` — Role-scoped CRUD across all 9 content modules, enquiries workflow, read-only audit logs, and super-admin allowlist management.
+  - `dataraAdminApi.js` — Role-scoped CRUD across content modules (including Technical Pre-Events), enquiries workflow, read-only audit logs, and super-admin allowlist management.
   - `dataraMediaApi.js` — Upload, promotion, and deletion wrappers calling `manage-datara-media`.
+  - `eventBuilderApi.js` — Event Builder page/section/card/detail-section/custom-media CRUD, draft preview resolution, and publish/unpublish/duplicate RPC wrappers.
 - **Admin UI & Route Splitting (`frontend/src/datara/admin/`, `frontend/src/datara/routes/DataraRoutes.jsx`):**
   - Mounted in `frontend/src/datara/routes/DataraRoutes.jsx` at `/datara/admin/login` and `/datara/admin/*` using `React.lazy` and `Suspense` so public DATARA visitors do not download admin bundle chunks, while preserving public navigation (`DataraNavbar.jsx`, `DataraFooter.jsx`) and existing DELTA routes (`/admin`).
 
@@ -33,36 +39,45 @@ All event/schedule timestamps normalize cleanly to `Asia/Kolkata` (IST, `+05:30`
 
 ## 2. Database Tables & Public Views
 
-### Base Tables (RLS Enabled on All 12 Tables)
+### Base Tables (RLS Enabled on All 19 Tables)
 
 | Table | Purpose | Key Constraints / Features |
 |---|---|---|
 | `datara_admins` | Administrator allowlist (PK `user_id` FK `auth.users`) | Roles: `super_admin`, `admin`, `editor`; `is_active`; immutable `user_id`; last-active-`super_admin` advisory-lock protection |
-| `datara_events` | Flagship Day, pre-events, ceremonies | `slug` regex, statuses `draft\|published\|unpublished\|scheduled\|archived`, `chk_datara_events_no_staging_when_published`, lease columns |
+| `datara_events` | Flagship Day, pre-events, ceremonies, general events | `slug` regex, statuses `draft\|published\|unpublished\|scheduled\|archived`, `chk_datara_events_no_staging_when_published`, 16:9 & 9:16 banner columns, lease columns |
+| `datara_technical_pre_events` | Individual competitions under Technical Pre-Events | `parent_event_id` FK `datara_events`, unique `slug`, poster/banner slots, registration/coordinator fields |
 | `datara_schedules` | Session schedule blocks | Nullable `event_id` (`ON DELETE RESTRICT`), `Asia/Kolkata` timestamps, statuses `draft\|published\|unpublished\|archived` |
 | `datara_announcements` | Notices & pinned updates | Nullable `event_id`, `is_pinned`, `expires_at`, statuses including `scheduled`, `chk_datara_ann_no_staging_when_published`, lease columns |
 | `datara_partners` | Sponsors & partners | `partner_type` (`sponsor\|partner\|institutional\|community\|media`), `logo_*`, HTTP(S) URL checks |
 | `datara_gallery` | Photos and videos | Requires `alt_text`, `permission_confirmed`, and either `(media_bucket & media_path)` or `external_media_url` (`chk_datara_gallery_media_source`) |
 | `datara_award_categories` | Women in Excellence categories | Unique `slug`, `badge_bucket`/`badge_path` |
 | `datara_awardees` | Award recipients | Required `category_id` (`ON DELETE RESTRICT`), `edition_year` default `2027` |
-| `datara_artists` | Pro Show performers | Headliner flag, stage `social_links` JSON object check, internal `access_notes` excluded from public view |
+| `datara_artists` | Pro Show performers | Headliner flag, `banner_bucket`/`banner_path`, stage `social_links` JSON object check, internal `access_notes` excluded from public view |
 | `datara_site_settings` | Public/private JSONB config | Snake-case `setting_key`, `is_public` boolean |
 | `datara_enquiries` | Contact & sponsorship inbox | `enquiry_type` (`contact\|sponsorship`), statuses `new\|in_review\|handled\|archived`, `client_ip_hash`, `client_email_hash` |
 | `datara_audit_logs` | Append-only DB audit trail | PostgreSQL trigger-populated; preserves historical UUID without FK cascade; redacts enquiry PII & hashes |
+| `datara_event_pages` | Event Builder page container (`legacy_custom` or `builder`) | Unique `event_id`, `published_revision_id`, `has_unpublished_changes`, `draft_version` |
+| `datara_event_page_revisions` | Validated immutable published snapshots | `snapshot` JSONB checked against `datara-private-staging`; `status` `published\|archived` |
+| `datara_event_sections` | Top-level Event Builder sections | 26 section types, `section_data` JSONB, `media_*` and landscape/portrait banner slots |
+| `datara_event_section_items` | Card Collection items inside Builder sections | 4 card layouts, 5 action types, optional `detail_page_enabled` |
+| `datara_event_item_sections` | Nested detail-page sections for Builder cards | Linked to `datara_event_section_items` |
+| `datara_builder_custom_media` | Normalized media slots inside custom JSONB sections | Supports `artists`, `awards`, `awardees`, `gallery`, `image_carousel`, `partner_grid` |
 
 ### Public Read Views (`WITH (security_barrier = true)`, Owner `postgres`)
 
-Public frontend pages must read ONLY these 9 views (never base tables):
+Public frontend pages must read ONLY these 11 views (never base tables):
 
-1. `datara_public_events` — Published events, plus due scheduled events (`published_at <= now()`) with non-staging posters.
-2. `datara_public_schedules` — Published schedules; excludes rows linked to non-public `event_id`.
-3. `datara_public_announcements` — Published / due-scheduled unexpired announcements; excludes rows linked to non-public `event_id`.
-4. `datara_public_partners` — Published partners.
-5. `datara_public_gallery` — Published items with `permission_confirmed = TRUE`, non-staging media, and public parent event (if linked).
-6. `datara_public_award_categories` — Published award categories with non-staging badges.
-7. `datara_public_awardees` — Published awardees whose parent `category_id` is published and photo is non-staging.
-8. `datara_public_artists` — Published artists with public parent event (if linked) and non-staging assets; omits internal `access_notes`.
-9. `datara_public_site_settings` — Settings where `is_public = TRUE` (exposes `setting_key`, `setting_value`, `description`).
+1. `datara_public_events` — Published events, plus due scheduled events (`published_at <= now()`) with non-staging posters/banners.
+2. `datara_public_technical_pre_events` — Published competitions linked to a public parent event with non-staging assets.
+3. `datara_public_schedules` — Published schedules; excludes rows linked to non-public `event_id`.
+4. `datara_public_announcements` — Published / due-scheduled unexpired announcements; excludes rows linked to non-public `event_id`.
+5. `datara_public_partners` — Published partners.
+6. `datara_public_gallery` — Published items with `permission_confirmed = TRUE`, non-staging media, and public parent event (if linked).
+7. `datara_public_award_categories` — Published award categories with non-staging badges.
+8. `datara_public_awardees` — Published awardees whose parent `category_id` is published and photo is non-staging.
+9. `datara_public_artists` — Published artists with public parent event (if linked) and non-staging assets; omits internal `access_notes`.
+10. `datara_public_site_settings` — Settings where `is_public = TRUE` (exposes `setting_key`, `setting_value`, `description`).
+11. `datara_public_event_pages` — Active `builder`-mode published event pages with clean Revision snapshots (no `datara-private-staging`).
 
 ---
 
@@ -216,7 +231,7 @@ See [supabase/README.md](../supabase/README.md) for the full, copy-paste PowerSh
    ```powershell
    npx.cmd supabase start
    ```
-2. Verify status and confirm migrations `20261211155930` and `20261212063245` are applied:
+2. Verify status and confirm all 7 DATARA migrations (`20261211155930` through `20261215233500`) are applied:
    ```powershell
    npx.cmd supabase migration up
    npx.cmd supabase migration list

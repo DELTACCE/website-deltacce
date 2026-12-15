@@ -31,6 +31,14 @@ const ENTITY_CONFIG: Record<string, EntityMeta> = {
     pathSegment: "events",
     slots: {
       poster: { bucketCol: "poster_bucket", pathCol: "poster_path" },
+      landscape_banner: {
+        bucketCol: "landscape_banner_bucket",
+        pathCol: "landscape_banner_path",
+      },
+      portrait_banner: {
+        bucketCol: "portrait_banner_bucket",
+        pathCol: "portrait_banner_path",
+      },
     },
   },
   announcement: {
@@ -95,6 +103,84 @@ const ENTITY_CONFIG: Record<string, EntityMeta> = {
       banner: { bucketCol: "banner_bucket", pathCol: "banner_path" },
     },
   },
+  technical_pre_event: {
+    canonical: "technical_pre_event",
+    table: "datara_technical_pre_events",
+    pathSegment: "technical-pre-events",
+    slots: {
+      poster: { bucketCol: "poster_bucket", pathCol: "poster_path" },
+      landscape_banner: {
+        bucketCol: "landscape_banner_bucket",
+        pathCol: "landscape_banner_path",
+      },
+      portrait_banner: {
+        bucketCol: "portrait_banner_bucket",
+        pathCol: "portrait_banner_path",
+      },
+    },
+  },
+  event_section: {
+    canonical: "event_section",
+    table: "datara_event_sections",
+    pathSegment: "event-sections",
+    slots: {
+      media: { bucketCol: "media_bucket", pathCol: "media_path" },
+      landscape_banner: {
+        bucketCol: "landscape_banner_bucket",
+        pathCol: "landscape_banner_path",
+      },
+      portrait_banner: {
+        bucketCol: "portrait_banner_bucket",
+        pathCol: "portrait_banner_path",
+      },
+    },
+  },
+  event_section_item: {
+    canonical: "event_section_item",
+    table: "datara_event_section_items",
+    pathSegment: "event-section-items",
+    slots: {
+      image: { bucketCol: "image_bucket", pathCol: "image_path" },
+      landscape_banner: {
+        bucketCol: "landscape_banner_bucket",
+        pathCol: "landscape_banner_path",
+      },
+      portrait_banner: {
+        bucketCol: "portrait_banner_bucket",
+        pathCol: "portrait_banner_path",
+      },
+    },
+  },
+  event_item_section: {
+    canonical: "event_item_section",
+    table: "datara_event_item_sections",
+    pathSegment: "event-item-sections",
+    slots: {
+      media: { bucketCol: "media_bucket", pathCol: "media_path" },
+    },
+  },
+  builder_custom_media: {
+    canonical: "builder_custom_media",
+    table: "datara_builder_custom_media",
+    pathSegment: "builder-custom-media",
+    slots: {
+      photo: { bucketCol: "media_bucket", pathCol: "media_path", updateFileMeta: true },
+      banner: { bucketCol: "media_bucket", pathCol: "media_path", updateFileMeta: true },
+      badge: { bucketCol: "media_bucket", pathCol: "media_path", updateFileMeta: true },
+      image: { bucketCol: "media_bucket", pathCol: "media_path", updateFileMeta: true },
+      slide: { bucketCol: "media_bucket", pathCol: "media_path", updateFileMeta: true },
+      logo: { bucketCol: "media_bucket", pathCol: "media_path", updateFileMeta: true },
+    },
+  },
+};
+
+const CUSTOM_MEDIA_SLOT_ALLOWLIST: Record<string, Set<string>> = {
+  artists: new Set(["photo", "banner"]),
+  awards: new Set(["badge"]),
+  awardees: new Set(["photo"]),
+  gallery: new Set(["image"]),
+  image_carousel: new Set(["slide"]),
+  partner_grid: new Set(["logo"]),
 };
 
 const ENTITY_ALIASES: Record<string, string> = {
@@ -118,6 +204,25 @@ const ENTITY_ALIASES: Record<string, string> = {
   artist: "artist",
   artists: "artist",
   datara_artists: "artist",
+  technical_pre_event: "technical_pre_event",
+  technical_pre_events: "technical_pre_event",
+  "technical-pre-events": "technical_pre_event",
+  datara_technical_pre_events: "technical_pre_event",
+  event_section: "event_section",
+  event_sections: "event_section",
+  "event-sections": "event_section",
+  datara_event_sections: "event_section",
+  event_section_item: "event_section_item",
+  event_section_items: "event_section_item",
+  "event-section-items": "event_section_item",
+  datara_event_section_items: "event_section_item",
+  event_item_section: "event_item_section",
+  event_item_sections: "event_item_section",
+  "event-item-sections": "event_item_section",
+  datara_event_item_sections: "event_item_section",
+  builder_custom_media: "builder_custom_media",
+  "builder-custom-media": "builder_custom_media",
+  datara_builder_custom_media: "builder_custom_media",
 };
 
 interface MediaTypeSpec {
@@ -262,7 +367,8 @@ function resolveEntityAndSlot(
 function isSafeEntityStoragePath(
   path: unknown,
   entity: EntityMeta,
-  entityId: string
+  entityId: string,
+  rowContext: Record<string, unknown> | null = null
 ): path is string {
   if (typeof path !== "string") return false;
   const trimmed = path.trim();
@@ -276,7 +382,77 @@ function isSafeEntityStoragePath(
     return false;
   }
   const expectedPrefix = `${entity.pathSegment}/${entityId}/`;
-  return trimmed.startsWith(expectedPrefix);
+  if (trimmed.startsWith(expectedPrefix)) {
+    return true;
+  }
+  if (entity.canonical === "builder_custom_media" && rowContext) {
+    const secId = typeof rowContext.section_id === "string" ? rowContext.section_id : "";
+    const itemSecId = typeof rowContext.item_section_id === "string" ? rowContext.item_section_id : "";
+    if (secId && trimmed.startsWith(`event-sections/${secId}/`)) {
+      return true;
+    }
+    if (itemSecId && trimmed.startsWith(`event-item-sections/${itemSecId}/`)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function validateCustomMediaRowContext(
+  entity: EntityMeta,
+  slotName: string,
+  row: Record<string, unknown>
+): string | null {
+  if (entity.canonical !== "builder_custom_media") return null;
+  const sectionType = typeof row.section_type === "string" ? row.section_type : "";
+  const rowSlot = typeof row.slot === "string" ? row.slot : "";
+  const allowed = CUSTOM_MEDIA_SLOT_ALLOWLIST[sectionType];
+  if (!allowed || !allowed.has(slotName) || rowSlot !== slotName) {
+    return `Custom media slot "${slotName}" is not valid for section type "${sectionType || "unknown"}".`;
+  }
+  return null;
+}
+
+const STRUCTURED_BUCKET_PATH_PAIRS: Array<[string, string]> = [
+  ["mediaBucket", "mediaPath"],
+  ["stagingBucket", "stagingPath"],
+  ["photoBucket", "photoPath"],
+  ["bannerBucket", "bannerPath"],
+  ["badgeBucket", "badgePath"],
+  ["logoBucket", "logoPath"],
+  ["imageBucket", "imagePath"],
+  ["bucket", "path"],
+  ["media_bucket", "media_path"],
+  ["landscape_banner_bucket", "landscape_banner_path"],
+  ["portrait_banner_bucket", "portrait_banner_path"],
+  ["image_bucket", "image_path"],
+];
+
+export function extractStructuredJsonMediaRefs(
+  value: unknown,
+  outRefs: Array<{ bucket: string; path: string }> = []
+): Array<{ bucket: string; path: string }> {
+  if (!value || typeof value !== "object") return outRefs;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      extractStructuredJsonMediaRefs(item, outRefs);
+    }
+    return outRefs;
+  }
+  const obj = value as Record<string, unknown>;
+  for (const [bKey, pKey] of STRUCTURED_BUCKET_PATH_PAIRS) {
+    const bVal = obj[bKey];
+    const pVal = obj[pKey];
+    if (typeof bVal === "string" && typeof pVal === "string" && bVal.trim() && pVal.trim()) {
+      outRefs.push({ bucket: bVal.trim(), path: pVal.trim() });
+    }
+  }
+  for (const child of Object.values(obj)) {
+    if (child && typeof child === "object") {
+      extractStructuredJsonMediaRefs(child, outRefs);
+    }
+  }
+  return outRefs;
 }
 
 function asciiAt(bytes: Uint8Array, start: number, len: number): string {
@@ -459,9 +635,34 @@ async function inspectStorageObjectReferences(
   let publishedRefCount = 0;
   let otherRefCount = 0;
 
+  // Also load active published builder pages & snapshots for protection + reference checks
+  const { data: pubPages, error: pagesErr } = await supabaseAdmin
+    .from("datara_event_pages")
+    .select("id, published_revision_id")
+    .eq("status", "published")
+    .not("published_revision_id", "is", null);
+
+  if (pagesErr) {
+    return {
+      publishedRefCount: 0,
+      otherRefCount: 0,
+      error: new Error(pagesErr.message || "Builder revision lookup failed."),
+    };
+  }
+
+  const publishedPageIds = new Set(
+    (pubPages || []).map((p: Record<string, unknown>) => String(p.id || "")).filter(Boolean)
+  );
+  const revIds = (pubPages || [])
+    .map((p: Record<string, unknown>) => String(p.published_revision_id || ""))
+    .filter(Boolean);
+
   for (const entityMeta of Object.values(ENTITY_CONFIG)) {
     const slotList = Object.values(entityMeta.slots);
     const cols = ["id", "status"];
+    if (entityMeta.canonical === "builder_custom_media") {
+      cols.push("page_id");
+    }
     const orParts: string[] = [];
 
     for (const s of slotList) {
@@ -489,7 +690,87 @@ async function inspectStorageObjectReferences(
       if (isSelf) continue;
 
       otherRefCount++;
-      if (row.status === "published") {
+      const isPublishedRow =
+        row.status === "published" ||
+        (entityMeta.canonical === "builder_custom_media" &&
+          publishedPageIds.has(String(row.page_id || "")));
+      if (isPublishedRow) {
+        publishedRefCount++;
+      }
+    }
+  }
+
+  // Scan structured JSONB media references inside draft sections, detail sections, and card metadata
+  const [draftSectionsRes, draftDetailRes, draftItemsRes] = await Promise.all([
+    supabaseAdmin.from("datara_event_sections").select("id, section_data, status"),
+    supabaseAdmin.from("datara_event_item_sections").select("id, section_data, status"),
+    supabaseAdmin.from("datara_event_section_items").select("id, metadata, detail_settings, status"),
+  ]);
+
+  if (draftSectionsRes.error || draftDetailRes.error || draftItemsRes.error) {
+    return {
+      publishedRefCount: 0,
+      otherRefCount: 0,
+      error: new Error("Failed scanning JSONB custom media references."),
+    };
+  }
+
+  for (const row of (draftSectionsRes.data || []) as Array<Record<string, unknown>>) {
+    const refs = extractStructuredJsonMediaRefs(row.section_data);
+    for (const r of refs) {
+      if (r.bucket === bucket && r.path === path) {
+        otherRefCount++;
+        if (row.status === "published") publishedRefCount++;
+      }
+    }
+  }
+
+  for (const row of (draftDetailRes.data || []) as Array<Record<string, unknown>>) {
+    const refs = extractStructuredJsonMediaRefs(row.section_data);
+    for (const r of refs) {
+      if (r.bucket === bucket && r.path === path) {
+        otherRefCount++;
+        if (row.status === "published") publishedRefCount++;
+      }
+    }
+  }
+
+  for (const row of (draftItemsRes.data || []) as Array<Record<string, unknown>>) {
+    const refs = [
+      ...extractStructuredJsonMediaRefs(row.metadata),
+      ...extractStructuredJsonMediaRefs(row.detail_settings),
+    ];
+    for (const r of refs) {
+      if (r.bucket === bucket && r.path === path) {
+        otherRefCount++;
+        if (row.status === "published") publishedRefCount++;
+      }
+    }
+  }
+
+  // Protect media objects referenced inside active published builder snapshots
+  if (revIds.length > 0) {
+    const { data: revisions, error: revsErr } = await supabaseAdmin
+      .from("datara_event_page_revisions")
+      .select("id, snapshot")
+      .in("id", revIds);
+
+    if (revsErr) {
+      return {
+        publishedRefCount: 0,
+        otherRefCount: 0,
+        error: new Error(revsErr.message || "Revision snapshot lookup failed."),
+      };
+    }
+
+    for (const rev of (revisions || []) as Array<Record<string, unknown>>) {
+      const structuredRefs = extractStructuredJsonMediaRefs(rev.snapshot);
+      const exactMatch = structuredRefs.some(
+        (r) => r.bucket === bucket && r.path === path
+      );
+      const snapText = exactMatch ? "" : JSON.stringify(rev.snapshot || {});
+      if (exactMatch || (bucket === PUBLIC_MEDIA_BUCKET && snapText.includes(path))) {
+        otherRefCount++;
         publishedRefCount++;
       }
     }
@@ -635,10 +916,14 @@ async function handleUpload({
   }
 
   const { entity, slotName, slotMeta } = resolved;
+  const selectCols =
+    entity.canonical === "builder_custom_media"
+      ? `id, status, section_type, slot, page_id, section_id, item_section_id, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`
+      : `id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`;
 
   const { data: existingRow, error: fetchError } = await supabaseAdmin
     .from(entity.table)
-    .select(`id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`)
+    .select(selectCols)
     .eq("id", entityId)
     .maybeSingle();
 
@@ -655,6 +940,19 @@ async function handleUpload({
     return jsonResponse(
       404,
       { error: "Target DATARA record was not found.", code: "NOT_FOUND" },
+      corsHeaders
+    );
+  }
+
+  const slotContextErr = validateCustomMediaRowContext(
+    entity,
+    slotName,
+    existingRow as Record<string, unknown>
+  );
+  if (slotContextErr) {
+    return jsonResponse(
+      400,
+      { error: slotContextErr, code: "SLOT_SECTION_MISMATCH" },
       corsHeaders
     );
   }
@@ -730,29 +1028,39 @@ async function handleUpload({
       updateError?.code === "23514" ? 409 : 500,
       {
         error:
-          updateError?.message ||
-          "Failed to update database metadata; uploaded staging file was rolled back.",
+          updateError?.code === "23514"
+            ? "Media slot constraints prevented updating this record."
+            : "Failed to update database metadata; uploaded staging file was rolled back.",
         code: "METADATA_UPDATE_FAILED",
       },
       corsHeaders
     );
   }
 
-  // Clean up unreferenced replaced staging object best-effort (never remove public objects on upload)
+  // Clean up unreferenced superseded staging or public object best-effort after replacement succeeds
   if (
-    previousBucket === PRIVATE_STAGING_BUCKET &&
-    isSafeEntityStoragePath(previousPath, entity, entityId) &&
+    (previousBucket === PRIVATE_STAGING_BUCKET || previousBucket === PUBLIC_MEDIA_BUCKET) &&
+    isSafeEntityStoragePath(
+      previousPath,
+      entity,
+      entityId,
+      existingRow as Record<string, unknown>
+    ) &&
     previousPath !== objectPath
   ) {
     const refs = await inspectStorageObjectReferences(
       supabaseAdmin,
-      PRIVATE_STAGING_BUCKET,
+      previousBucket,
       previousPath,
       entity.table,
       entityId
     );
-    if (!refs.error && refs.otherRefCount === 0) {
-      await cleanupStorageBestEffort(supabaseAdmin, PRIVATE_STAGING_BUCKET, previousPath);
+    const isProtected =
+      previousBucket === PUBLIC_MEDIA_BUCKET
+        ? refs.publishedRefCount > 0 || refs.otherRefCount > 0
+        : refs.otherRefCount > 0;
+    if (!refs.error && !isProtected) {
+      await cleanupStorageBestEffort(supabaseAdmin, previousBucket, previousPath);
     }
   }
 
@@ -793,9 +1101,14 @@ export async function promoteEntitySlotMedia({
   actorUserId: string;
   supabaseAdmin: SupabaseClient;
 }): Promise<{ status: number; body: Record<string, unknown> }> {
+  const selectCols =
+    entity.canonical === "builder_custom_media"
+      ? `id, status, section_type, slot, page_id, section_id, item_section_id, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`
+      : `id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`;
+
   const { data: existingRow, error: fetchError } = await supabaseAdmin
     .from(entity.table)
-    .select(`id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`)
+    .select(selectCols)
     .eq("id", entityId)
     .maybeSingle();
 
@@ -812,8 +1125,20 @@ export async function promoteEntitySlotMedia({
     };
   }
 
-  const currentBucket = existingRow[slotMeta.bucketCol];
-  const currentPath = existingRow[slotMeta.pathCol];
+  const slotContextErr = validateCustomMediaRowContext(
+    entity,
+    slotName,
+    existingRow as Record<string, unknown>
+  );
+  if (slotContextErr) {
+    return {
+      status: 400,
+      body: { error: slotContextErr, code: "SLOT_SECTION_MISMATCH" },
+    };
+  }
+
+  const currentBucket = (existingRow as Record<string, unknown>)[slotMeta.bucketCol];
+  const currentPath = (existingRow as Record<string, unknown>)[slotMeta.pathCol];
 
   if (currentBucket !== PRIVATE_STAGING_BUCKET || !currentPath) {
     return {
@@ -825,7 +1150,14 @@ export async function promoteEntitySlotMedia({
     };
   }
 
-  if (!isSafeEntityStoragePath(currentPath, entity, entityId)) {
+  if (
+    !isSafeEntityStoragePath(
+      currentPath,
+      entity,
+      entityId,
+      existingRow as Record<string, unknown>
+    )
+  ) {
     return {
       status: 400,
       body: {
@@ -882,15 +1214,40 @@ export async function promoteEntitySlotMedia({
     };
   }
 
+  // Verify the newly uploaded public object exists before updating the database record
+  const destSegments = destPath.split("/");
+  const destFile = destSegments.pop() || "";
+  const destDir = destSegments.join("/");
+  const { data: verifiedList, error: verifyErr } = await supabaseAdmin.storage
+    .from(PUBLIC_MEDIA_BUCKET)
+    .list(destDir, { search: destFile });
+  const publicVerified = !verifyErr && Array.isArray(verifiedList) && verifiedList.some((f) => f.name === destFile);
+  if (!publicVerified) {
+    await cleanupStorageBestEffort(supabaseAdmin, PUBLIC_MEDIA_BUCKET, destPath);
+    return {
+      status: 500,
+      body: {
+        error: "Promoted public object could not be verified after upload.",
+        code: "PUBLIC_VERIFICATION_FAILED",
+      },
+    };
+  }
+
+  const promoUpdate: Record<string, unknown> = {
+    [slotMeta.bucketCol]: PUBLIC_MEDIA_BUCKET,
+    [slotMeta.pathCol]: destPath,
+    updated_by: actorUserId,
+  };
+  if (slotMeta.updateFileMeta) {
+    promoUpdate.mime_type = spec.mime;
+    promoUpdate.file_size_bytes = bytes.byteLength;
+  }
+
   const { data: updatedRow, error: updateError } = await supabaseAdmin
     .from(entity.table)
-    .update({
-      [slotMeta.bucketCol]: PUBLIC_MEDIA_BUCKET,
-      [slotMeta.pathCol]: destPath,
-      updated_by: actorUserId,
-    })
+    .update(promoUpdate)
     .eq("id", entityId)
-    .select(`id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`)
+    .select(selectCols)
     .maybeSingle();
 
   if (updateError || !updatedRow) {
@@ -898,13 +1255,14 @@ export async function promoteEntitySlotMedia({
     return {
       status: 500,
       body: {
-        error: "Failed to update database metadata; public copy was rolled back.",
+        error: "Failed to update database metadata; public copy was rolled back and staging file was preserved.",
         code: "METADATA_UPDATE_FAILED",
       },
     };
   }
 
   let stagingRemoved = false;
+  let cleanupWarning: string | null = null;
   const refs = await inspectStorageObjectReferences(
     supabaseAdmin,
     PRIVATE_STAGING_BUCKET,
@@ -912,12 +1270,17 @@ export async function promoteEntitySlotMedia({
     entity.table,
     entityId
   );
-  if (!refs.error && refs.otherRefCount === 0) {
+  if (refs.error) {
+    cleanupWarning = "Public promotion succeeded, but staging reference check failed; staging object preserved.";
+  } else if (refs.otherRefCount === 0) {
     stagingRemoved = await cleanupStorageBestEffort(
       supabaseAdmin,
       PRIVATE_STAGING_BUCKET,
       currentPath
     );
+    if (!stagingRemoved) {
+      cleanupWarning = "Public promotion succeeded, but the superseded staging object could not be removed immediately.";
+    }
   }
 
   const { data: pubData } = supabaseAdmin.storage
@@ -950,6 +1313,7 @@ export async function promoteEntitySlotMedia({
       path: destPath,
       publicUrl,
       stagingRemoved,
+      ...(cleanupWarning ? { cleanupWarning, orphanStagingPath: currentPath } : {}),
       record: updatedRow,
     },
   };
@@ -1075,9 +1439,14 @@ async function handleDelete({
   const entityId = rawEntityId.trim().toLowerCase();
   const { entity, slotName, slotMeta } = resolved;
 
+  const delSelectCols =
+    entity.canonical === "builder_custom_media"
+      ? `id, status, section_type, slot, page_id, section_id, item_section_id, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`
+      : `id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`;
+
   const { data: existingRow, error: fetchError } = await supabaseAdmin
     .from(entity.table)
-    .select(`id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`)
+    .select(delSelectCols)
     .eq("id", entityId)
     .maybeSingle();
 
@@ -1097,8 +1466,21 @@ async function handleDelete({
     );
   }
 
-  const currentBucket = existingRow[slotMeta.bucketCol];
-  const currentPath = existingRow[slotMeta.pathCol];
+  const delSlotErr = validateCustomMediaRowContext(
+    entity,
+    slotName,
+    existingRow as Record<string, unknown>
+  );
+  if (delSlotErr) {
+    return jsonResponse(
+      400,
+      { error: delSlotErr, code: "SLOT_SECTION_MISMATCH" },
+      corsHeaders
+    );
+  }
+
+  const currentBucket = (existingRow as Record<string, unknown>)[slotMeta.bucketCol];
+  const currentPath = (existingRow as Record<string, unknown>)[slotMeta.pathCol];
 
   if (!currentBucket || !currentPath) {
     return jsonResponse(
@@ -1122,7 +1504,14 @@ async function handleDelete({
     );
   }
 
-  if (!isSafeEntityStoragePath(currentPath, entity, entityId)) {
+  if (
+    !isSafeEntityStoragePath(
+      currentPath,
+      entity,
+      entityId,
+      existingRow as Record<string, unknown>
+    )
+  ) {
     return jsonResponse(
       400,
       {
@@ -1173,13 +1562,19 @@ async function handleDelete({
     );
   }
 
+  const deleteUpdate: Record<string, unknown> = {
+    [slotMeta.bucketCol]: null,
+    [slotMeta.pathCol]: null,
+    updated_by: caller.userId,
+  };
+  if (slotMeta.updateFileMeta) {
+    deleteUpdate.mime_type = null;
+    deleteUpdate.file_size_bytes = null;
+  }
+
   const { data: updatedRow, error: clearError } = await supabaseAdmin
     .from(entity.table)
-    .update({
-      [slotMeta.bucketCol]: null,
-      [slotMeta.pathCol]: null,
-      updated_by: caller.userId,
-    })
+    .update(deleteUpdate)
     .eq("id", entityId)
     .select(`id, status, ${slotMeta.bucketCol}, ${slotMeta.pathCol}`)
     .maybeSingle();

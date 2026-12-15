@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Award,
   Calendar,
@@ -33,7 +33,12 @@ function buildNavGroups(role) {
   ];
 
   const content = [
-    { to: '/datara/admin/content/events', label: 'Events', icon: Sparkles },
+    {
+      to: '/datara/admin/content/events',
+      activeMatchPrefix: '/datara/admin/events/',
+      label: 'Events',
+      icon: Sparkles,
+    },
     { to: '/datara/admin/content/schedules', label: 'Schedules', icon: Calendar },
     { to: '/datara/admin/content/announcements', label: 'Announcements', icon: Megaphone },
     { to: '/datara/admin/content/partners', label: 'Partners & Sponsors', icon: Users },
@@ -63,6 +68,7 @@ function buildNavGroups(role) {
 }
 
 function SidebarNavContent({ groups, adminProfile, role, onNavigate, onSignOut, signingOut }) {
+  const { pathname } = useLocation();
   return (
     <div className="flex h-full flex-col bg-[var(--da-sidebar-bg)] text-white">
       <div className="border-b border-white/15 px-5 py-4">
@@ -91,6 +97,9 @@ function SidebarNavContent({ groups, adminProfile, role, onNavigate, onSignOut, 
             <ul className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
+                const extraActive = item.activeMatchPrefix
+                  ? pathname.startsWith(item.activeMatchPrefix)
+                  : false;
                 return (
                   <li key={item.to}>
                     <NavLink
@@ -99,7 +108,7 @@ function SidebarNavContent({ groups, adminProfile, role, onNavigate, onSignOut, 
                       onClick={onNavigate}
                       className={({ isActive }) =>
                         `flex min-h-[42px] items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
-                          isActive
+                          isActive || extraActive
                             ? 'bg-[#F5E11B] text-[#14091E] shadow-[2px_2px_0_#E61C7A]'
                             : 'text-white/85 hover:bg-white/10 hover:text-white'
                         }`

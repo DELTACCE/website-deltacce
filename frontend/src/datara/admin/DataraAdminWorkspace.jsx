@@ -9,8 +9,10 @@ import AdminMediaSection from './pages/AdminMediaSection';
 import AdminEnquiriesSection from './pages/AdminEnquiriesSection';
 import AdminAuditLogsSection from './pages/AdminAuditLogsSection';
 import AdminUsersSection from './pages/AdminUsersSection';
+import AdminEventBuilderPage from './builder/AdminEventBuilderPage';
 
 function resolvePageTitle(pathname) {
+  if (/\/events\/[^/]+\/builder(?:\/|$)/.test(pathname)) return 'Event Builder';
   if (pathname.endsWith('/enquiries')) return 'Enquiries Inbox';
   if (pathname.endsWith('/audit-logs')) return 'Audit Logs';
   if (pathname.endsWith('/admins')) return 'Admin Allowlist';
@@ -44,6 +46,10 @@ export default function DataraAdminWorkspace() {
               element={
                 <AdminOverviewSection role={role} adminProfile={adminProfile} />
               }
+            />
+            <Route
+              path="events/:eventId/builder/*"
+              element={<AdminEventBuilderPage role={role} />}
             />
             <Route
               path="content/:entityKey"

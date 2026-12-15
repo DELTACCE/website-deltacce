@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import {
   DATARA_PERMISSIONS,
@@ -15,7 +15,13 @@ import { EDITOR_ALLOWED_STATUSES } from '../config/contentEntities';
 import { AdminAlert } from './AdminUiPrimitives';
 import MediaSlotManager from './MediaSlotManager';
 
-function buildInitialValues(entityConfig, record, isCreate) {
+function findDefaultLookupEventId(field, lookups) {
+  if (!field?.defaultSlug || !Array.isArray(lookups?.events)) return '';
+  const match = lookups.events.find((ev) => ev.slug === field.defaultSlug);
+  return match?.id || '';
+}
+
+function buildInitialValues(entityConfig, record, isCreate, lookups = {}) {
   const initial = {};
   for (const field of entityConfig.fields) {
     const raw = record?.[field.name];
@@ -23,17 +29,30 @@ function buildInitialValues(entityConfig, record, isCreate) {
       initial[field.name] =
         typeof raw === 'boolean' ? raw : Boolean(field.defaultValue);
     } else if (field.type === 'number') {
-      initial[field.name] =
-        raw !== null && raw !== undefined
-          ? String(raw)
-          : field.defaultValue !== undefined
-          ? String(field.defaultValue)
-          : '0';
+      if (raw !== null && raw !== undefined) {
+        initial[field.name] = String(raw);
+      } else if (field.nullable) {
+        initial[field.name] = '';
+      } else {
+        initial[field.name] =
+          field.defaultValue !== undefined ? String(field.defaultValue) : '0';
+      }
     } else if (field.type === 'datetime-ist') {
       initial[field.name] = raw ? toKolkataDateTimeInput(raw) : '';
+    } else if (field.type === 'time') {
+      initial[field.name] = typeof raw === 'string' && raw ? raw.slice(0, 5) : '';
+    } else if (field.type === 'date') {
+      initial[field.name] = typeof raw === 'string' && raw ? raw.slice(0, 10) : '';
     } else if (field.type === 'json-any' || field.type === 'json-object') {
       const target = raw !== undefined ? raw : field.defaultValue ?? {};
       initial[field.name] = JSON.stringify(target, null, 2);
+    } else if (
+      isCreate &&
+      field.type === 'lookup-event' &&
+      (raw === null || raw === undefined || raw === '') &&
+      field.defaultSlug
+    ) {
+      initial[field.name] = findDefaultLookupEventId(field, lookups);
     } else {
       initial[field.name] =
         raw !== null && raw !== undefined
@@ -64,12 +83,18 @@ function validateAndBuildPayload(entityConfig, values, currentRecord, isCreate, 
         return { payload: null, error: `${field.label} is required.` };
       }
       if (!str) {
-        payload[field.name] = 0;
+        payload[field.name] = field.nullable ? null : 0;
         continue;
       }
       const parsed = Number(str);
       if (!Number.isInteger(parsed)) {
         return { payload: null, error: `${field.label} must be an integer.` };
+      }
+      if (field.min !== undefined && parsed < field.min) {
+        return { payload: null, error: `${field.label} must be at least ${field.min}.` };
+      }
+      if (field.max !== undefined && parsed > field.max) {
+        return { payload: null, error: `${field.label} must be at most ${field.max}.` };
       }
       payload[field.name] = parsed;
       continue;
@@ -112,6 +137,20 @@ function validateAndBuildPayload(entityConfig, values, currentRecord, isCreate, 
       };
     }
 
+    if (field.type === 'email' && trimmed && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmed)) {
+      return {
+        payload: null,
+        error: `${field.label} must be a valid email address.`,
+      };
+    }
+
+    if (field.type === 'tel' && trimmed && (trimmed.length < 7 || trimmed.length > 30)) {
+      return {
+        payload: null,
+        error: `${field.label} must be 7 to 30 characters.`,
+      };
+    }
+
     if (field.pattern && trimmed && !new RegExp(field.pattern).test(trimmed)) {
       return {
         payload: null,
@@ -149,6 +188,9 @@ function validateAndBuildPayload(entityConfig, values, currentRecord, isCreate, 
   }
 
   if (payload.start_at && payload.end_at && new Date(payload.end_at) < new Date(payload.start_at)) {
+    return { payload: null, error: 'End Time must be equal to or after Start Time.' };
+  }
+  if (payload.start_time && payload.end_time && payload.end_time < payload.start_time) {
     return { payload: null, error: 'End Time must be equal to or after Start Time.' };
   }
   if (
@@ -190,12 +232,24 @@ export default function AdminContentForm({
   onCancel,
 }) {
   const isCreate = !record?.id;
+  const bodyRef = useRef(null);
   const [activeRecord, setActiveRecord] = useState(record);
   const [values, setValues] = useState(() =>
-    buildInitialValues(entityConfig, record, isCreate)
+    buildInitialValues(entityConfig, record, isCreate, lookups)
   );
+  const slugManuallyEditedRef = useRef(Boolean(record?.slug));
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    if (!isCreate) return;
+    entityConfig.fields.forEach((field) => {
+      if (field.type !== 'lookup-event' || !field.defaultSlug) return;
+      const defaultId = findDefaultLookupEventId(field, lookups);
+      if (!defaultId) return;
+      setValues((prev) => (prev[field.name] ? prev : { ...prev, [field.name]: defaultId }));
+    });
+  }, [isCreate, entityConfig.fields, lookups]);
 
   const canPublish = hasDataraPermission(role, DATARA_PERMISSIONS.CONTENT_PUBLISH);
   const editorLockedExisting =
@@ -215,8 +269,22 @@ export default function AdminContentForm({
     return entityConfig.statuses || [];
   }, [canPublish, entityConfig.statuses]);
 
+  const autoSlugField = useMemo(
+    () => entityConfig.fields.find((f) => f.type === 'slug' && f.autoSuggest && f.slugSource) || null,
+    [entityConfig.fields]
+  );
+
   const setFieldValue = (name, val) => {
-    setValues((prev) => ({ ...prev, [name]: val }));
+    if (name === autoSlugField?.name) {
+      slugManuallyEditedRef.current = Boolean(String(val ?? '').trim());
+    }
+    setValues((prev) => {
+      const next = { ...prev, [name]: val };
+      if (isCreate && autoSlugField && !slugManuallyEditedRef.current && name === autoSlugField.slugSource) {
+        next[autoSlugField.name] = slugifyText(val || '');
+      }
+      return next;
+    });
     if (errorMessage) setErrorMessage('');
   };
 
@@ -234,6 +302,7 @@ export default function AdminContentForm({
     );
     if (error) {
       setErrorMessage(error);
+      bodyRef.current?.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
@@ -245,6 +314,7 @@ export default function AdminContentForm({
 
     if (res.error) {
       setErrorMessage(res.error.message || 'Unable to save record.');
+      bodyRef.current?.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
@@ -252,29 +322,37 @@ export default function AdminContentForm({
   };
 
   return (
-    <div className="space-y-6">
-      {formReadOnly && (
-        <AdminAlert
-          variant="warning"
-          title="Read-Only Access"
-          message={
-            settingsReadOnly
-              ? 'Only Admin or Super Admin roles may create or edit Site Settings.'
-              : 'Editors can only modify records currently in draft or unpublished status.'
-          }
-        />
-      )}
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-1 min-h-0 flex-col overflow-hidden"
+    >
+      <div
+        ref={bodyRef}
+        data-testid="datara-admin-dialog-body"
+        className="datara-admin-dialog-body px-5 py-4 space-y-6"
+      >
+        {formReadOnly && (
+          <AdminAlert
+            variant="warning"
+            title="Read-Only Access"
+            message={
+              settingsReadOnly
+                ? 'Only Admin or Super Admin roles may create or edit Site Settings.'
+                : 'Editors can only modify records currently in draft or unpublished status.'
+            }
+          />
+        )}
 
-      {errorMessage && (
-        <AdminAlert
-          variant="error"
-          title="Unable to Save"
-          message={errorMessage}
-          onDismiss={() => setErrorMessage('')}
-        />
-      )}
+        {errorMessage && (
+          <AdminAlert
+            variant="error"
+            title="Unable to Save"
+            message={errorMessage}
+            onDismiss={() => setErrorMessage('')}
+          />
+        )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {entityConfig.fields.map((field) => {
             const inputId = `field-${entityConfig.key}-${field.name}`;
@@ -379,11 +457,14 @@ export default function AdminContentForm({
                   <select
                     id={inputId}
                     disabled={formReadOnly}
+                    required={field.required}
                     value={values[field.name] ?? ''}
                     onChange={(e) => setFieldValue(field.name, e.target.value)}
                     className="datara-admin-select"
                   >
-                    <option value="">Standalone / Unlinked</option>
+                    <option value="">
+                      {field.required ? 'Select parent event...' : 'Standalone / Unlinked'}
+                    </option>
                     {(lookups.events || []).map((ev) => (
                       <option key={ev.id} value={ev.id}>
                         {ev.title} ({ev.status})
@@ -412,12 +493,22 @@ export default function AdminContentForm({
                     type={
                       field.type === 'datetime-ist'
                         ? 'datetime-local'
+                        : field.type === 'date'
+                        ? 'date'
+                        : field.type === 'time'
+                        ? 'time'
                         : field.type === 'number'
                         ? 'number'
                         : field.type === 'url'
                         ? 'url'
+                        : field.type === 'email'
+                        ? 'email'
+                        : field.type === 'tel'
+                        ? 'tel'
                         : 'text'
                     }
+                    min={field.type === 'number' && field.min !== undefined ? field.min : undefined}
+                    max={field.type === 'number' && field.max !== undefined ? field.max : undefined}
                     disabled={formReadOnly}
                     required={field.required}
                     maxLength={field.maxLength}
@@ -436,54 +527,73 @@ export default function AdminContentForm({
           })}
         </div>
 
-        <div className="da-divider flex flex-wrap items-center justify-end gap-3 border-t-2 pt-4">
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={onCancel}
-            className="da-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-bold"
-          >
-            {formReadOnly ? 'Close' : 'Cancel'}
-          </button>
-          {!formReadOnly && (
-            <button
-              type="submit"
-              disabled={submitting}
-              className="da-btn-primary datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-extrabold uppercase tracking-wider disabled:opacity-50"
-            >
-              {submitting ? 'Saving...' : isCreate ? `Create ${entityConfig.singular}` : 'Save Changes'}
-            </button>
-          )}
-        </div>
-      </form>
+        {(entityConfig.mediaSlots || []).length > 0 && (
+          <div className="da-divider space-y-3 border-t-2 pt-5">
+            <h3 className="datara-heading da-accent text-sm font-extrabold uppercase tracking-wider">
+              Managed Media Assets
+            </h3>
+            {entityConfig.mediaSlots.map((slotCfg) => (
+              <MediaSlotManager
+                key={slotCfg.slot}
+                entityType={slotCfg.entityType}
+                entityId={activeRecord?.id}
+                slot={slotCfg.slot}
+                label={slotCfg.label}
+                bucketColumn={slotCfg.bucketCol}
+                pathColumn={slotCfg.pathCol}
+                externalUrlColumn={slotCfg.externalCol}
+                record={activeRecord}
+                role={role}
+                onUpdated={(updatedRow, actionResult) => {
+                  // Partial row from manage-datara-media returns only id, status, and the
+                  // mutated slot columns; merge into activeRecord so sibling slots and fields stay intact.
+                  setActiveRecord((prev) => {
+                    const base = prev ? { ...prev } : {};
+                    if (updatedRow && typeof updatedRow === 'object') {
+                      return { ...base, ...updatedRow };
+                    }
+                    if (actionResult?.action === 'delete') {
+                      base[slotCfg.bucketCol] = null;
+                      base[slotCfg.pathCol] = null;
+                      return base;
+                    }
+                    if (actionResult?.bucket && actionResult?.path) {
+                      base[slotCfg.bucketCol] = actionResult.bucket;
+                      base[slotCfg.pathCol] = actionResult.path;
+                      return base;
+                    }
+                    return prev;
+                  });
+                  onMediaUpdated?.(updatedRow, actionResult);
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
 
-      {(entityConfig.mediaSlots || []).length > 0 && (
-        <div className="da-divider space-y-3 border-t-2 pt-5">
-          <h3 className="datara-heading da-accent text-sm font-extrabold uppercase tracking-wider">
-            Managed Media Assets
-          </h3>
-          {entityConfig.mediaSlots.map((slotCfg) => (
-            <MediaSlotManager
-              key={slotCfg.slot}
-              entityType={slotCfg.entityType}
-              entityId={activeRecord?.id}
-              slot={slotCfg.slot}
-              label={slotCfg.label}
-              bucketColumn={slotCfg.bucketCol}
-              pathColumn={slotCfg.pathCol}
-              externalUrlColumn={slotCfg.externalCol}
-              record={activeRecord}
-              role={role}
-              onUpdated={(updatedRow) => {
-                if (updatedRow) {
-                  setActiveRecord(updatedRow);
-                }
-                onMediaUpdated?.(updatedRow);
-              }}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+      <footer
+        data-testid="datara-admin-dialog-footer"
+        className="datara-admin-dialog-footer flex shrink-0 flex-wrap items-center justify-end gap-3 px-5 py-3.5"
+      >
+        <button
+          type="button"
+          disabled={submitting}
+          onClick={onCancel}
+          className="da-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-bold"
+        >
+          {formReadOnly ? 'Close' : 'Cancel'}
+        </button>
+        {!formReadOnly && (
+          <button
+            type="submit"
+            disabled={submitting}
+            className="da-btn-primary datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-extrabold uppercase tracking-wider disabled:opacity-50"
+          >
+            {submitting ? 'Saving...' : isCreate ? `Create ${entityConfig.singular}` : 'Save Changes'}
+          </button>
+        )}
+      </footer>
+    </form>
   );
 }

@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import * as dataraAuth from '../../../services/dataraAuth';
 import * as dataraAdminApi from '../../../services/dataraAdminApi';
 import * as dataraMediaApi from '../../../services/dataraMediaApi';
+import * as eventBuilderApi from '../../../services/eventBuilderApi';
 import { supabase } from '../../../lib/supabaseClient';
 import DataraRoutes from '../../routes/DataraRoutes';
 import DataraNavbar from '../../components/DataraNavbar';
@@ -33,6 +34,10 @@ jest.mock('../../../services/dataraAdminApi', () => ({
   createAdminEvent: jest.fn(),
   updateAdminEvent: jest.fn(),
   deleteAdminEvent: jest.fn(),
+  listAdminTechnicalPreEvents: jest.fn(async () => ({ data: [], error: null })),
+  createAdminTechnicalPreEvent: jest.fn(),
+  updateAdminTechnicalPreEvent: jest.fn(),
+  deleteAdminTechnicalPreEvent: jest.fn(),
   listAdminSchedules: jest.fn(async () => ({ data: [], error: null })),
   createAdminSchedule: jest.fn(),
   updateAdminSchedule: jest.fn(),
@@ -730,5 +735,445 @@ describe('DATARA Admin Dashboard UI', () => {
     expect(enquirySearch).toHaveValue('Delta Partner');
     expect(screen.getByText('Rahul Nair')).toBeInTheDocument();
     expect(screen.queryByText('Priya Menon')).not.toBeInTheDocument();
+  });
+
+  test('shared AdminDialog uses single flex-column scroll body and pinned footer across Events, Artists, Technical Pre-Events, and Award Categories', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: '22222222-2222-4222-8222-222222222222',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+
+    dataraAdminApi.listAdminEvents.mockResolvedValue({
+      data: [
+        {
+          id: '00000000-0000-4027-8000-000000000101',
+          title: 'Department Day Flagship',
+          slug: 'department-day',
+          category: 'main_event',
+          status: 'published',
+        },
+      ],
+      error: null,
+    });
+    dataraAdminApi.listAdminArtists.mockResolvedValue({
+      data: [
+        {
+          id: 'art-1',
+          name: 'Rohan Menon',
+          stage_name: 'DJ Pulse',
+          status: 'draft',
+          is_headliner: true,
+        },
+      ],
+      error: null,
+    });
+    dataraAdminApi.listAdminTechnicalPreEvents.mockResolvedValue({
+      data: [
+        {
+          id: 'tpe-1',
+          parent_event_id: '00000000-0000-4027-8000-000000000104',
+          title: 'CodeSprint',
+          slug: 'codesprint',
+          status: 'draft',
+        },
+      ],
+      error: null,
+    });
+    dataraAdminApi.listAdminAwardCategories.mockResolvedValue({
+      data: [
+        {
+          id: 'cat-1',
+          name: 'Community Leadership',
+          slug: 'community-leadership',
+          status: 'draft',
+        },
+      ],
+      error: null,
+    });
+
+    const cases = [
+      {
+        route: '/datara/admin/content/events',
+        rowText: 'Department Day Flagship',
+        dialogName: /Edit Event/i,
+        mediaSlotLabels: [/Event Poster media manager/i, /Landscape Banner \(16:9\) media manager/i, /Portrait Banner \(9:16\) media manager/i],
+      },
+      {
+        route: '/datara/admin/content/artists',
+        rowText: 'DJ Pulse',
+        dialogName: /Edit Artist/i,
+        mediaSlotLabels: [/Artist Photo media manager/i, /Stage Banner media manager/i],
+      },
+      {
+        route: '/datara/admin/content/technical-pre-events',
+        rowText: 'CodeSprint',
+        dialogName: /Edit Competition/i,
+        mediaSlotLabels: [/Competition Poster/i, /Landscape Banner/i, /Portrait Banner/i],
+      },
+      {
+        route: '/datara/admin/content/award-categories',
+        rowText: 'Community Leadership',
+        dialogName: /Edit Award Category/i,
+        mediaSlotLabels: [/Category Badge media manager/i],
+      },
+    ];
+
+    for (const item of cases) {
+      const { unmount } = renderAtDataraRoute(item.route);
+      await screen.findByText(item.rowText);
+
+      fireEvent.click(screen.getByRole('button', { name: /^Edit$/i }));
+      const dialog = await screen.findByRole('dialog', { name: item.dialogName });
+      expect(dialog).toHaveClass('datara-admin-dialog');
+
+      const bodies = within(dialog).getAllByTestId('datara-admin-dialog-body');
+      expect(bodies).toHaveLength(1);
+      expect(bodies[0]).toHaveClass('datara-admin-dialog-body');
+
+      const footer = within(dialog).getByTestId('datara-admin-dialog-footer');
+      expect(footer).toHaveClass('datara-admin-dialog-footer', 'shrink-0');
+      expect(within(footer).getByRole('button', { name: /Save Changes/i })).toBeInTheDocument();
+      expect(within(footer).getByRole('button', { name: /Cancel/i })).toBeInTheDocument();
+
+      for (const slotPattern of item.mediaSlotLabels) {
+        expect(within(bodies[0]).getByRole('region', { name: slotPattern })).toBeInTheDocument();
+      }
+
+      fireEvent.click(within(footer).getByRole('button', { name: /Cancel/i }));
+      unmount();
+    }
+  });
+
+  test('Build Page link in Events table navigates through DataraRoutes into AdminEventBuilderPage instead of Overview', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: 'admin-1',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+    dataraAdminApi.listAdminEvents.mockResolvedValue({
+      data: [
+        {
+          id: '00000000-0000-4027-8000-000000000101',
+          title: 'Department Day',
+          slug: 'department-day',
+          category: 'main_event',
+          status: 'published',
+        },
+      ],
+      error: null,
+    });
+
+    const builderSpy = jest
+      .spyOn(eventBuilderApi, 'getAdminEventBuilderWorkspace')
+      .mockResolvedValue({
+        data: {
+          event: {
+            id: '00000000-0000-4027-8000-000000000101',
+            title: 'Department Day',
+            slug: 'department-day',
+            status: 'published',
+          },
+          page: null,
+          sections: [],
+          items: [],
+          detailSections: [],
+          revisions: [],
+        },
+        error: null,
+      });
+
+    renderAtDataraRoute('/datara/admin/content/events');
+    await screen.findByText('Department Day');
+
+    const buildLink = screen.getByRole('link', { name: /Build Page/i });
+    expect(buildLink).toHaveAttribute(
+      'href',
+      '/datara/admin/events/00000000-0000-4027-8000-000000000101/builder'
+    );
+
+    fireEvent.click(buildLink);
+
+    expect(
+      await screen.findByRole('heading', { level: 3, name: /Event Builder: Department Day/i })
+    ).toBeInTheDocument();
+    expect(builderSpy).toHaveBeenCalledWith('00000000-0000-4027-8000-000000000101');
+    expect(screen.queryByText(/Total Events/i)).not.toBeInTheDocument();
+
+    const nav = screen.getByRole('navigation', { name: /DATARA admin navigation/i });
+    const eventsNavLink = within(nav).getByRole('link', { name: /^Events$/i });
+    expect(eventsNavLink.className).toContain('bg-[#F5E11B]');
+    builderSpy.mockRestore();
+  });
+
+  test('direct visit or refresh to /datara/admin/events/:eventId/builder/ preserves Event Builder route without redirecting to Overview', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: 'admin-1',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+    const builderSpy = jest
+      .spyOn(eventBuilderApi, 'getAdminEventBuilderWorkspace')
+      .mockResolvedValue({
+        data: {
+          event: {
+            id: '00000000-0000-4027-8000-000000000102',
+            title: "DISHA '27",
+            slug: 'women-in-excellence',
+            status: 'published',
+          },
+          page: null,
+          sections: [],
+          items: [],
+          detailSections: [],
+          revisions: [],
+        },
+        error: null,
+      });
+
+    renderAtDataraRoute('/datara/admin/events/00000000-0000-4027-8000-000000000102/builder/');
+
+    expect(
+      await screen.findByRole('heading', { level: 3, name: /Event Builder: DISHA '27/i })
+    ).toBeInTheDocument();
+    expect(builderSpy).toHaveBeenCalledWith('00000000-0000-4027-8000-000000000102');
+    expect(screen.queryByText(/Total Events/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('link', { name: /Back to Events/i }));
+    expect(
+      await screen.findByRole('heading', { level: 3, name: 'Events' })
+    ).toBeInTheDocument();
+    builderSpy.mockRestore();
+  });
+
+  test('Edit Event modal preserves sibling media slots and unsaved text fields after delete and upload return partial rows', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: '22222222-2222-4222-8222-222222222222',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+
+    const eventId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa9';
+    const fullEventRow = {
+      id: eventId,
+      title: 'DATARA Showcase Draft',
+      slug: 'datara-showcase-draft',
+      category: 'general',
+      status: 'draft',
+      poster_bucket: 'datara-public-media',
+      poster_path: 'events/showcase/poster.png',
+      landscape_banner_bucket: 'datara-public-media',
+      landscape_banner_path: 'events/showcase/landscape.png',
+      portrait_banner_bucket: 'datara-public-media',
+      portrait_banner_path: 'events/showcase/portrait.png',
+    };
+
+    dataraAdminApi.listAdminEvents.mockResolvedValue({
+      data: [fullEventRow],
+      error: null,
+    });
+    supabase.storage.from.mockReturnValue({
+      createSignedUrl: jest.fn(async (p) => ({
+        data: { signedUrl: `https://signed.example.local/${p}` },
+        error: null,
+      })),
+      getPublicUrl: jest.fn((p) => ({
+        data: { publicUrl: `https://public.example.local/${p}` },
+      })),
+    });
+    dataraMediaApi.deleteDataraMedia.mockResolvedValue({
+      data: {
+        ok: true,
+        action: 'delete',
+        record: {
+          id: eventId,
+          status: 'draft',
+          poster_bucket: null,
+          poster_path: null,
+        },
+      },
+      error: null,
+    });
+    dataraMediaApi.uploadDataraMedia.mockResolvedValue({
+      data: {
+        ok: true,
+        action: 'upload',
+        bucket: 'datara-private-staging',
+        path: 'events/showcase/landscape-next.png',
+        record: {
+          id: eventId,
+          status: 'draft',
+          landscape_banner_bucket: 'datara-private-staging',
+          landscape_banner_path: 'events/showcase/landscape-next.png',
+        },
+      },
+      error: null,
+    });
+
+    renderAtDataraRoute('/datara/admin/content/events');
+    await screen.findByText('DATARA Showcase Draft');
+    fireEvent.click(screen.getByRole('button', { name: /^Edit$/i }));
+
+    const titleInput = await screen.findByLabelText(/^Title/i);
+    fireEvent.change(titleInput, { target: { value: 'Unsaved Edited Event Title' } });
+
+    const posterRegion = screen.getByRole('region', { name: 'Event Poster media manager' });
+    const landscapeRegion = screen.getByRole('region', {
+      name: 'Landscape Banner (16:9) media manager',
+    });
+    const portraitRegion = screen.getByRole('region', {
+      name: 'Portrait Banner (9:16) media manager',
+    });
+
+    expect(within(posterRegion).getByText('Public Media')).toBeInTheDocument();
+    expect(within(landscapeRegion).getByText('Public Media')).toBeInTheDocument();
+    expect(within(portraitRegion).getByText('Public Media')).toBeInTheDocument();
+
+    // 1. Delete poster -> poster clears, sibling banners and unsaved title stay intact
+    fireEvent.click(within(posterRegion).getByRole('button', { name: /Delete Media/i }));
+    const confirmDialog = within(posterRegion).getByRole('dialog');
+    fireEvent.click(within(confirmDialog).getByRole('button', { name: /Delete Media/i }));
+
+    expect(
+      await within(posterRegion).findByText('Managed media cleared from this slot.')
+    ).toBeInTheDocument();
+    expect(within(posterRegion).getByText('No Asset')).toBeInTheDocument();
+    expect(within(landscapeRegion).getByText('Public Media')).toBeInTheDocument();
+    expect(within(landscapeRegion).getByText('events/showcase/landscape.png')).toBeInTheDocument();
+    expect(within(landscapeRegion).getByRole('img')).toHaveAttribute(
+      'src',
+      'https://public.example.local/events/showcase/landscape.png'
+    );
+    expect(within(portraitRegion).getByText('Public Media')).toBeInTheDocument();
+    expect(within(portraitRegion).getByText('events/showcase/portrait.png')).toBeInTheDocument();
+    expect(within(portraitRegion).getByRole('img')).toHaveAttribute(
+      'src',
+      'https://public.example.local/events/showcase/portrait.png'
+    );
+    expect(screen.getByLabelText(/^Title/i)).toHaveValue('Unsaved Edited Event Title');
+
+    // 2. Replace Landscape Banner -> updates only landscape_banner, portrait stays Public Media and poster stays No Asset
+    const replacementFile = new File(['png'], 'landscape-next.png', { type: 'image/png' });
+    fireEvent.change(within(landscapeRegion).getByLabelText(/Replace via Staging/i), {
+      target: { files: [replacementFile] },
+    });
+
+    expect(
+      await within(landscapeRegion).findByText(
+        'Uploaded to private staging. Review preview before promoting to public.'
+      )
+    ).toBeInTheDocument();
+    expect(within(landscapeRegion).getByText('Private Staging')).toBeInTheDocument();
+    expect(
+      within(landscapeRegion).getByText('events/showcase/landscape-next.png')
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(within(landscapeRegion).getByRole('img')).toHaveAttribute(
+        'src',
+        'https://signed.example.local/events/showcase/landscape-next.png'
+      );
+    });
+    expect(within(portraitRegion).getByText('Public Media')).toBeInTheDocument();
+    expect(within(portraitRegion).getByText('events/showcase/portrait.png')).toBeInTheDocument();
+    expect(within(posterRegion).getByText('No Asset')).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Title/i)).toHaveValue('Unsaved Edited Event Title');
+  });
+
+  test('Edit Artist modal preserves sibling stage banner and unsaved fields after deleting artist photo', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: '22222222-2222-4222-8222-222222222222',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+
+    const artistId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1';
+    dataraAdminApi.listAdminArtists.mockResolvedValue({
+      data: [
+        {
+          id: artistId,
+          name: 'Aria Nova',
+          stage_name: 'Aria Live',
+          status: 'draft',
+          photo_bucket: 'datara-public-media',
+          photo_path: 'artists/aria/photo.png',
+          banner_bucket: 'datara-public-media',
+          banner_path: 'artists/aria/banner.png',
+        },
+      ],
+      error: null,
+    });
+    dataraMediaApi.deleteDataraMedia.mockResolvedValue({
+      data: {
+        ok: true,
+        action: 'delete',
+        record: {
+          id: artistId,
+          status: 'draft',
+          photo_bucket: null,
+          photo_path: null,
+        },
+      },
+      error: null,
+    });
+
+    renderAtDataraRoute('/datara/admin/content/artists');
+    await screen.findByText('Aria Nova');
+    fireEvent.click(screen.getByRole('button', { name: /^Edit$/i }));
+
+    const artistNameInput = await screen.findByLabelText(/Artist Name/i);
+    fireEvent.change(artistNameInput, { target: { value: 'Aria Nova Unsaved' } });
+
+    const photoRegion = screen.getByRole('region', { name: 'Artist Photo media manager' });
+    const bannerRegion = screen.getByRole('region', { name: 'Stage Banner media manager' });
+
+    expect(within(photoRegion).getByText('Public Media')).toBeInTheDocument();
+    expect(within(bannerRegion).getByText('Public Media')).toBeInTheDocument();
+
+    fireEvent.click(within(photoRegion).getByRole('button', { name: /Delete Media/i }));
+    const confirmDialog = within(photoRegion).getByRole('dialog');
+    fireEvent.click(within(confirmDialog).getByRole('button', { name: /Delete Media/i }));
+
+    expect(
+      await within(photoRegion).findByText('Managed media cleared from this slot.')
+    ).toBeInTheDocument();
+    expect(within(photoRegion).getByText('No Asset')).toBeInTheDocument();
+    expect(within(bannerRegion).getByText('Public Media')).toBeInTheDocument();
+    expect(within(bannerRegion).getByText('artists/aria/banner.png')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Artist Name/i)).toHaveValue('Aria Nova Unsaved');
   });
 });

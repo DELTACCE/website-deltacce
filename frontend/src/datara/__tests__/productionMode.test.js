@@ -22,7 +22,7 @@ describe('production build without Supabase configuration', () => {
     });
   });
 
-  test.each(['getEvents', 'getSchedules', 'getAnnouncements', 'getPartners', 'getGallery'])(
+  test.each(['getEvents', 'getSchedules', 'getAnnouncements', 'getPartners', 'getGallery', 'getAwards'])(
     '%s fails with a "not configured" error and returns no mock rows',
     async (name) => {
       process.env.NODE_ENV = 'production';

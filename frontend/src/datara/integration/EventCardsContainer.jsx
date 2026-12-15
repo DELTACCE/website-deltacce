@@ -1,34 +1,57 @@
 import React, { useMemo } from 'react';
 import EventCard from '../components/EventCard';
+import EmptyState from '../components/EmptyState';
 import LoadingState from '../components/LoadingState';
 import ErrorState from '../components/ErrorState';
 import { useEvents } from '../hooks/useDataraData';
+import { filterFeaturedEvents, toEventCard } from '../selectors/events';
 
 /**
- * Event cards with a computed status.
+ * Event cards populated dynamically from live published events.
  *
- * `cards` is Person 1's design content (title, summary, poster, route...). Once
- * the events have loaded, the matching published event (same slug) supplies the
- * status: Upcoming, Live, Completed, or TBD when the end time is not known. The
- * card design is unchanged.
+ * When `cards` is omitted (standard mode used by Events and Home), every
+ * published event returned by `useEvents()` is eligible and converted via
+ * `toEventCard`—without restricting to a hardcoded slug allowlist.
  *
- * The built-in cards are NEVER shown as a fallback. While the data loads there is
- * a loading state, and if it fails (including a production build with no Supabase
- * configuration) there is an error state with a retry button. Showing the
- * built-in cards then would present their fixed "Upcoming" badges as if they
- * were real and current.
+ * When `featuredOnly` is true (Home page Featured Events section), only
+ * published events with `featured === true` (`is_featured` in Supabase) appear.
  *
- * The states span the whole grid (`col-span-full`) because this component is
- * rendered inside a multi-column grid on the Home and Events pages.
+ * When an explicit `cards` array is provided, only matching live slugs are
+ * rendered with static design fields merged with live status/poster metadata
+ * (preserved for existing card-template consumers/tests).
  */
-export default function EventCardsContainer({ cards }) {
+export default function EventCardsContainer({
+  cards = null,
+  featuredOnly = false,
+  emptyTitle = 'Events To Be Announced',
+  emptyDescription = 'Published event details will appear here once announced by the organisers.',
+}) {
   const { events, status, reload } = useEvents();
 
-  const bySlug = useMemo(() => new Map(events.map((event) => [event.slug, event])), [events]);
+  const visibleCards = useMemo(() => {
+    const eligible = featuredOnly ? filterFeaturedEvents(events) : events;
+
+    if (Array.isArray(cards)) {
+      const bySlug = new Map(eligible.map((event) => [event.slug, event]));
+      return cards
+        .filter((card) => bySlug.has(card.slug))
+        .map((card) => {
+          const live = bySlug.get(card.slug);
+          return {
+            ...card,
+            poster: live.poster_url || card.poster || null,
+            posterAlt: live.poster_alt || card.posterAlt || null,
+            status: live.timingLabel,
+          };
+        });
+    }
+
+    return eligible.map((live, index) => toEventCard(live, index));
+  }, [cards, events, featuredOnly]);
 
   if (status === 'loading') {
     return (
-      <div className="col-span-full">
+      <div className="w-full col-span-full">
         <LoadingState message="Loading events..." />
       </div>
     );
@@ -36,14 +59,19 @@ export default function EventCardsContainer({ cards }) {
 
   if (status === 'error') {
     return (
-      <div className="col-span-full">
+      <div className="w-full col-span-full">
         <ErrorState title="Unable to load events" onRetry={reload} />
       </div>
     );
   }
 
-  return cards.map((card) => {
-    const live = bySlug.get(card.slug);
-    return <EventCard key={card.id} event={live ? { ...card, status: live.timingLabel } : card} />;
-  });
+  if (visibleCards.length === 0) {
+    return (
+      <div className="w-full col-span-full">
+        <EmptyState title={emptyTitle} description={emptyDescription} />
+      </div>
+    );
+  }
+
+  return visibleCards.map((card) => <EventCard key={card.id} event={card} />);
 }

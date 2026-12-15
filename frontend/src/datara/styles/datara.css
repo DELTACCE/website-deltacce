@@ -33,17 +33,16 @@ html.datara-html {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Restore native OS/browser cursor everywhere inside DATARA */
-.datara-root,
-.datara-root * {
+/* Restore native OS/browser cursor semantics inside DATARA without wildcard '*' overrides */
+.datara-root {
   cursor: auto;
 }
 
 .datara-root a,
-.datara-root button,
-.datara-root [role='button'],
+.datara-root button:not(:disabled),
+.datara-root [role='button']:not([aria-disabled='true']),
 .datara-root summary,
-.datara-root select,
+.datara-root select:not(:disabled),
 .datara-root label[for] {
   cursor: pointer;
 }
@@ -53,8 +52,47 @@ html.datara-html {
 .datara-root input[type='tel'],
 .datara-root input[type='search'],
 .datara-root input[type='url'],
-.datara-root textarea {
+.datara-root input[type='password'],
+.datara-root input[type='number'],
+.datara-root input[type='date'],
+.datara-root input[type='datetime-local'],
+.datara-root input[type='time'],
+.datara-root textarea,
+.datara-root [contenteditable='true'] {
   cursor: text;
+}
+
+.datara-root :is(:disabled, [aria-disabled='true'], .cursor-not-allowed) {
+  cursor: not-allowed;
+}
+
+.datara-root .cursor-grab {
+  cursor: grab;
+}
+
+.datara-root .cursor-grab:active,
+.datara-root .cursor-grabbing {
+  cursor: grabbing;
+}
+
+.datara-root .cursor-move {
+  cursor: move;
+}
+
+.datara-root .cursor-wait {
+  cursor: wait;
+}
+
+.datara-root .cursor-progress {
+  cursor: progress;
+}
+
+.datara-root .cursor-col-resize {
+  cursor: col-resize;
+}
+
+.datara-root .cursor-row-resize {
+  cursor: row-resize;
 }
 
 /* Override Delta CCE base heading rules inside .datara-root */
@@ -83,7 +121,7 @@ html.datara-html {
 
 /* Brochure-inspired backgrounds: Royal Violet + subtle halftone dots */
 .datara-bg-violet {
-  background-color: var(--datara-violet);
+  background-color: var(--datara-violet, #5b1e84);
   background-image:
     radial-gradient(circle at 20% 20%, rgba(230, 28, 122, 0.14) 0%, transparent 48%),
     radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
@@ -92,7 +130,7 @@ html.datara-html {
 
 /* Brochure-inspired backgrounds: Acid Yellow + halftone dot matrix */
 .datara-bg-yellow {
-  background-color: var(--datara-yellow);
+  background-color: var(--datara-yellow, #f5e11b);
   background-image:
     radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.35) 0%, transparent 50%),
     radial-gradient(rgba(242, 169, 0, 0.34) 1.75px, transparent 1.75px);
@@ -124,29 +162,139 @@ html.datara-html {
 
 /* Neo-brutalist brochure card with crisp border & hard offset shadow */
 .datara-card {
-  background-color: var(--datara-surface);
-  border: 2px solid var(--datara-ink);
-  box-shadow: 5px 5px 0 var(--datara-ink);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background-color: var(--datara-surface, #ffffff);
+  border: 2px solid var(--datara-ink, #14091e);
+  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .datara-card:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--datara-ink);
+  box-shadow: 7px 7px 0 var(--datara-ink, #14091e);
 }
 
+.datara-card.datara-bg-violet,
 .datara-card-violet {
-  background-color: var(--datara-violet);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background-color: var(--datara-violet, #5b1e84);
   color: #ffffff;
-  border: 2px solid var(--datara-ink);
-  box-shadow: 5px 5px 0 var(--datara-ink);
+  border: 2px solid var(--datara-ink, #14091e);
+  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .datara-card-magenta {
-  background-color: var(--datara-magenta);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background-color: var(--datara-magenta, #e61c7a);
   color: #ffffff;
-  border: 2px solid var(--datara-ink);
-  box-shadow: 5px 5px 0 var(--datara-ink);
+  border: 2px solid var(--datara-ink, #14091e);
+  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.datara-card.datara-bg-yellow,
+.datara-card-yellow {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background-color: var(--datara-yellow, #f5e11b);
+  color: var(--datara-ink, #14091e);
+  border: 2px solid var(--datara-ink, #14091e);
+  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Mobile-safe containers & wrapping for Event Builder sections while preserving max-w-5xl centering */
+.datara-root .datara-builder-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.datara-root .datara-builder-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.datara-root .datara-wrap-anywhere {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.datara-root .datara-link-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .datara-root .datara-link-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.datara-root .datara-link-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.datara-root .datara-link-card-body {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.datara-root .datara-link-card-title,
+.datara-root .datara-link-card-desc {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Reusable centered-row Flexbox card layout for Events & Home Featured Events */
+.datara-events-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.datara-events-grid > article {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .datara-events-grid > article {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+    max-width: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .datara-events-grid > article {
+    flex: 0 0 calc((100% - 4.5rem) / 4);
+    max-width: calc((100% - 4.5rem) / 4);
+  }
 }
 
 /* Focus rings for keyboard accessibility */

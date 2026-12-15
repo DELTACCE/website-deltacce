@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
+  Copy,
   Edit2,
   Eye,
+  Layers,
   Plus,
   RefreshCw,
   Trash2,
@@ -11,6 +13,10 @@ import {
   listAdminAwardCategories,
   listAdminEvents,
 } from '../../../services/dataraAdminApi';
+import {
+  duplicateAdminEventPageConfig,
+  listAdminEventPages,
+} from '../../../services/eventBuilderApi';
 import { DATARA_PERMISSIONS, hasDataraPermission } from '../../../services/dataraAuth';
 import LoadingState from '../../components/LoadingState';
 import EmptyState from '../../components/EmptyState';
@@ -59,6 +65,7 @@ export default function AdminContentSection({ role }) {
   const entityConfig = CONTENT_ENTITIES[entityKey];
 
   const [rows, setRows] = useState([]);
+  const [builderPagesByEventId, setBuilderPagesByEventId] = useState({});
   const [hasMore, setHasMore] = useState(false);
   const [page, setPage] = useState(0);
   const [filters, setFilters] = useState({});
@@ -71,6 +78,13 @@ export default function AdminContentSection({ role }) {
 
   const [formModal, setFormModal] = useState({ open: false, record: null });
   const [detailModal, setDetailModal] = useState({ open: false, record: null });
+  const [duplicateModal, setDuplicateModal] = useState({
+    open: false,
+    sourceEvent: null,
+    targetEventId: '',
+    busy: false,
+    error: '',
+  });
   const [deleteDialog, setDeleteDialog] = useState({
     open: false,
     record: null,
@@ -115,10 +129,12 @@ export default function AdminContentSection({ role }) {
     setLookups(next);
   }, [entityConfig]);
 
-  const loadRows = useCallback(async () => {
+  const loadRows = useCallback(async ({ silent = false } = {}) => {
     if (!entityConfig) return;
-    setLoading(true);
-    setError('');
+    if (!silent) {
+      setLoading(true);
+      setError('');
+    }
 
     const apiFilters = {
       limit: PAGE_SIZE + 1,
@@ -134,20 +150,35 @@ export default function AdminContentSection({ role }) {
       }
     }
 
-    const res = await entityConfig.api.list(apiFilters);
-    setLoading(false);
+    const [res, builderPagesRes] = await Promise.all([
+      entityConfig.api.list(apiFilters),
+      entityKey === 'events' ? listAdminEventPages() : Promise.resolve({ data: [], error: null }),
+    ]);
+    if (!silent) setLoading(false);
+
+    if (entityKey === 'events' && !builderPagesRes?.error) {
+      const nextMap = {};
+      for (const bp of builderPagesRes?.data || []) {
+        if (bp.event_id) nextMap[bp.event_id] = bp;
+      }
+      setBuilderPagesByEventId(nextMap);
+    } else if (entityKey !== 'events') {
+      setBuilderPagesByEventId({});
+    }
 
     if (res.error) {
-      setError(res.error.message || `Failed to load ${entityConfig.title}.`);
-      setRows([]);
-      setHasMore(false);
+      if (!silent) {
+        setError(res.error.message || `Failed to load ${entityConfig.title}.`);
+        setRows([]);
+        setHasMore(false);
+      }
       return;
     }
 
     const items = res.data || [];
     setHasMore(items.length > PAGE_SIZE);
     setRows(items.slice(0, PAGE_SIZE));
-  }, [entityConfig, filters, page]);
+  }, [entityConfig, entityKey, filters, page]);
 
   useEffect(() => {
     loadLookups();
@@ -423,6 +454,12 @@ export default function AdminContentSection({ role }) {
                       {col.label}
                     </th>
                   ))}
+                  {entityKey === 'events' && (
+                    <>
+                      <th scope="col">Builder Page</th>
+                      <th scope="col">Updated</th>
+                    </>
+                  )}
                   <th scope="col" className="text-right">
                     Actions
                   </th>
@@ -431,6 +468,8 @@ export default function AdminContentSection({ role }) {
               <tbody>
                 {visibleRows.map((row) => {
                   const editable = canEditRow(row);
+                  const builderPage =
+                    entityKey === 'events' ? builderPagesByEventId[row.id] || null : null;
                   return (
                     <tr key={row.id}>
                       {entityConfig.columns.map((col) =>
@@ -444,8 +483,67 @@ export default function AdminContentSection({ role }) {
                           </td>
                         )
                       )}
+                      {entityKey === 'events' && (
+                        <>
+                          <td data-label="Builder Page">
+                            {!builderPage ? (
+                              <span className="da-muted text-xs font-semibold">Not Built</span>
+                            ) : builderPage.page_mode === 'legacy_custom' ? (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="da-subtle-pill rounded px-2 py-0.5 text-[11px] font-bold">
+                                  Legacy Custom
+                                </span>
+                                <AdminStatusBadge value={builderPage.status} />
+                              </div>
+                            ) : (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <AdminStatusBadge value={builderPage.status} />
+                                {builderPage.has_unpublished_changes && (
+                                  <span className="rounded bg-[#F5E11B] px-1.5 py-0.5 text-[10px] font-extrabold text-[#14091E]">
+                                    Draft Changes
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </td>
+                          <td data-label="Updated">
+                            <span className="whitespace-nowrap text-xs">
+                              {formatKolkataDateTime(builderPage?.updated_at || row.updated_at)}
+                            </span>
+                          </td>
+                        </>
+                      )}
                       <td data-label="Actions" className="text-right whitespace-nowrap">
                         <div className="inline-flex flex-wrap items-center justify-end gap-2">
+                          {entityKey === 'events' && (
+                            <>
+                              <Link
+                                to={`/datara/admin/events/${row.id}/builder`}
+                                className="da-btn-primary inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-bold"
+                              >
+                                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                                {builderPage ? 'Edit Page' : 'Build Page'}
+                              </Link>
+                              {builderPage && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setDuplicateModal({
+                                      open: true,
+                                      sourceEvent: row,
+                                      targetEventId: '',
+                                      busy: false,
+                                      error: '',
+                                    })
+                                  }
+                                  className="da-btn-secondary inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-bold"
+                                >
+                                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                                  Duplicate Page
+                                </button>
+                              )}
+                            </>
+                          )}
                           <button
                             type="button"
                             onClick={() => setDetailModal({ open: true, record: row })}
@@ -503,6 +601,7 @@ export default function AdminContentSection({ role }) {
       <AdminDialog
         open={formModal.open}
         onClose={() => setFormModal({ open: false, record: null })}
+        scrollableBody={false}
         title={
           formModal.record
             ? `Edit ${entityConfig.singular}`
@@ -535,7 +634,16 @@ export default function AdminContentSection({ role }) {
                 loadLookups();
               }
             }}
-            onMediaUpdated={() => loadRows()}
+            onMediaUpdated={(updatedRow) => {
+              if (updatedRow) {
+                setFormModal((prev) =>
+                  prev.open && prev.record?.id === updatedRow.id
+                    ? { ...prev, record: { ...prev.record, ...updatedRow } }
+                    : prev
+                );
+              }
+              loadRows({ silent: true });
+            }}
             onCancel={() => setFormModal({ open: false, record: null })}
           />
         )}
@@ -589,7 +697,7 @@ export default function AdminContentSection({ role }) {
                           record: { ...prev.record, ...updated },
                         }));
                       }
-                      loadRows();
+                      loadRows({ silent: true });
                     }}
                   />
                 ))}
@@ -615,6 +723,113 @@ export default function AdminContentSection({ role }) {
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteDialog({ open: false, record: null, busy: false, error: '' })}
       />
+
+      <AdminDialog
+        open={duplicateModal.open}
+        onClose={() =>
+          setDuplicateModal({
+            open: false,
+            sourceEvent: null,
+            targetEventId: '',
+            busy: false,
+            error: '',
+          })
+        }
+        title="Duplicate Builder Page"
+        subtitle={
+          duplicateModal.sourceEvent
+            ? `Clone draft sections and cards from "${duplicateModal.sourceEvent.title}" into another event without a builder layout.`
+            : ''
+        }
+        maxWidthClass="w-full max-w-lg"
+      >
+        <div className="space-y-4">
+          {duplicateModal.error && (
+            <AdminAlert variant="error" message={duplicateModal.error} />
+          )}
+          <div>
+            <label
+              htmlFor="duplicate-target-event"
+              className="da-muted mb-1 block text-xs font-bold uppercase tracking-wider"
+            >
+              Target Event
+            </label>
+            <select
+              id="duplicate-target-event"
+              value={duplicateModal.targetEventId}
+              onChange={(e) =>
+                setDuplicateModal((prev) => ({
+                  ...prev,
+                  targetEventId: e.target.value,
+                  error: '',
+                }))
+              }
+              className="datara-admin-select"
+            >
+              <option value="">Select target event...</option>
+              {rows
+                .filter((r) => r.id !== duplicateModal.sourceEvent?.id)
+                .map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.title} ({r.slug})
+                  </option>
+                ))}
+            </select>
+          </div>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setDuplicateModal({
+                  open: false,
+                  sourceEvent: null,
+                  targetEventId: '',
+                  busy: false,
+                  error: '',
+                })
+              }
+              className="da-btn-secondary min-h-[38px] rounded px-3.5 py-1.5 text-xs font-bold"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={!duplicateModal.targetEventId || duplicateModal.busy}
+              onClick={async () => {
+                if (!duplicateModal.sourceEvent || !duplicateModal.targetEventId) return;
+                setDuplicateModal((p) => ({ ...p, busy: true, error: '' }));
+                const dupRes = await duplicateAdminEventPageConfig(
+                  duplicateModal.sourceEvent.id,
+                  duplicateModal.targetEventId
+                );
+                if (dupRes.error) {
+                  setDuplicateModal((p) => ({
+                    ...p,
+                    busy: false,
+                    error: dupRes.error.message || 'Unable to duplicate page.',
+                  }));
+                  return;
+                }
+                setDuplicateModal({
+                  open: false,
+                  sourceEvent: null,
+                  targetEventId: '',
+                  busy: false,
+                  error: '',
+                });
+                setToast({
+                  variant: 'success',
+                  message: 'Builder page duplicated into target event draft.',
+                });
+                loadRows({ silent: true });
+              }}
+              className="da-btn-primary datara-mono-label min-h-[38px] rounded px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider disabled:opacity-50"
+            >
+              {duplicateModal.busy ? 'Duplicating...' : 'Duplicate Into Draft'}
+            </button>
+          </div>
+        </div>
+      </AdminDialog>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import DataraRoutes from '../routes/DataraRoutes';
 
@@ -44,7 +44,6 @@ const ROUTES = [
   ['/datara/events/pre-events', /Technical Pre-events/],
   ['/datara/schedule', /Event Schedule/],
   ['/datara/team', /The Team Behind DATARA/],
-  ['/datara/registration', /Registration/],
   ['/datara/announcements', /Announcements/],
   ['/datara/partners', /Partners & Sponsors/],
   ['/datara/gallery', /Gallery/],
@@ -101,6 +100,45 @@ describe('integrated content on the real pages', () => {
     // Technical pre-events started on 15 Dec and have no end date, so the
     // status cannot be known and must read TBD.
     expect(screen.getAllByText('TBD').length).toBeGreaterThan(0);
+  });
+
+  test('Home: renders sections in reordered sequence with HACKnSKY banner above Featured Events and About Us', async () => {
+    await visit('/datara');
+
+    const mainDayHeading = await screen.findByRole('heading', {
+      level: 2,
+      name: /counting down to main day/i,
+    });
+    const hacknskyBannerHeading = screen.getByRole('heading', {
+      level: 2,
+      name: /^hacknsky$/i,
+    });
+    const featuredEventsHeading = screen.getByRole('heading', {
+      level: 2,
+      name: /^featured events$/i,
+    });
+    const aboutUsHeading = screen.getByRole('heading', {
+      level: 2,
+      name: /^about us$/i,
+    });
+    const buildTogetherHeading = screen.getByRole('heading', {
+      name: /let’s build together/i,
+    });
+
+    const isBefore = (first, second) =>
+      Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+    expect(isBefore(mainDayHeading, hacknskyBannerHeading)).toBe(true);
+    expect(isBefore(hacknskyBannerHeading, featuredEventsHeading)).toBe(true);
+    expect(isBefore(featuredEventsHeading, aboutUsHeading)).toBe(true);
+    expect(isBefore(aboutUsHeading, buildTogetherHeading)).toBe(true);
+
+    const hacknskyLink = screen.getByRole('link', { name: /visit hacknsky\.in/i });
+    expect(hacknskyLink).toHaveAttribute('href', 'https://www.hacknsky.in/');
+    expect(hacknskyLink).toHaveAttribute('target', '_blank');
+    expect(hacknskyLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(screen.getByTestId('datara-featured-events-grid')).toHaveTextContent('HACKnSKY');
   });
 
   test('Schedule: grouped by date, in order, with IST times', async () => {
@@ -214,5 +252,83 @@ describe('time moves the pages forward', () => {
     await visit('/datara/events/proshow');
     expect(screen.getAllByText('Completed').length).toBeGreaterThan(0);
     expect(screen.queryByRole('link', { name: 'Google Calendar' })).toBeNull();
+  });
+});
+
+describe('standalone Registration page removal and navigation checks', () => {
+  test('/datara/registration redirects directly to /datara/events and does not render standalone registration content', async () => {
+    await visit('/datara/registration');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("DATARA '27 Events");
+    expect(screen.queryByText(/DATARA ’27 Registration/i)).toBeNull();
+    expect(screen.queryByText(/Main Day & Pre-Events Registration/i)).toBeNull();
+  });
+
+  test('desktop, mobile navigation, footer, and homepage contain no standalone registration links or CTAs', async () => {
+    await visit('/datara');
+
+    const desktopNav = within(screen.getByRole('navigation', { name: 'DATARA navigation' }));
+    expect(desktopNav.queryByRole('link', { name: /registration/i })).toBeNull();
+    expect(desktopNav.getByRole('link', { name: 'Events' })).toHaveAttribute('href', '/datara/events');
+
+    const banner = within(screen.getByRole('banner'));
+    expect(banner.queryByRole('link', { name: /^register$/i })).toBeNull();
+    banner.getAllByRole('link').forEach((link) => {
+      expect(link).not.toHaveAttribute('href', '/datara/registration');
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open DATARA menu' }));
+    const mobileNav = within(screen.getByRole('navigation', { name: 'DATARA mobile navigation' }));
+    expect(mobileNav.queryByRole('link', { name: /registration/i })).toBeNull();
+    expect(mobileNav.queryByRole('link', { name: /register now/i })).toBeNull();
+    mobileNav.getAllByRole('link').forEach((link) => {
+      expect(link).not.toHaveAttribute('href', '/datara/registration');
+    });
+
+    const footer = within(screen.getByRole('contentinfo'));
+    expect(footer.queryByRole('link', { name: /registration/i })).toBeNull();
+
+    const main = within(screen.getByRole('main'));
+    expect(main.queryByRole('link', { name: /Register & Participate/i })).toBeNull();
+    expect(main.queryByRole('link', { name: /Registration Info/i })).toBeNull();
+    expect(main.getByRole('link', { name: /Explore Flagship Events/i })).toHaveAttribute('href', '/datara/events');
+    expect(main.getByRole('link', { name: /Visit hacknsky\.in/i })).toHaveAttribute('href', 'https://www.hacknsky.in/');
+  });
+});
+
+describe('public pages do not display phone numbers or tel links', () => {
+  test.each([
+    '/datara',
+    '/datara/team',
+    '/datara/contact',
+    '/datara/about',
+  ])('%s renders no tel: links or displayed coordinator phone numbers', async (path) => {
+    await visit(path);
+    const allLinks = screen.getAllByRole('link');
+    allLinks.forEach((link) => {
+      expect(link.getAttribute('href') || '').not.toMatch(/^tel:/i);
+    });
+    expect(screen.queryByText(/\+91[\s-]?\d{5}/)).toBeNull();
+  });
+
+  test('Team and Contact preserve coordinator names, email, and enquiry forms', async () => {
+    const team = await visit('/datara/team');
+    const teamMain = within(screen.getByRole('main'));
+    expect(teamMain.getByText('Ms. Jincy Denny')).toBeInTheDocument();
+    expect(teamMain.getByText('Tharun Krishna C U')).toBeInTheDocument();
+    const teamFooter = within(screen.getByRole('contentinfo'));
+    expect(teamFooter.getByText('Ms. Jincy Denny')).toBeInTheDocument();
+    expect(teamFooter.getByText('Tharun Krishna C U')).toBeInTheDocument();
+    team.unmount();
+
+    await visit('/datara/contact');
+    const contactMain = within(screen.getByRole('main'));
+    expect(contactMain.getByText('Ms. Jincy Denny')).toBeInTheDocument();
+    expect(contactMain.getByText('Tharun Krishna C U')).toBeInTheDocument();
+    expect(contactMain.getByRole('link', { name: 'delta@cce.edu.in' })).toHaveAttribute(
+      'href',
+      'mailto:delta@cce.edu.in'
+    );
+    expect(contactMain.getByRole('button', { name: 'Send Enquiry' })).toBeInTheDocument();
+    expect(contactMain.getByRole('button', { name: 'Submit Sponsorship Enquiry' })).toBeInTheDocument();
   });
 });

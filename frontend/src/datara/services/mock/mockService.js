@@ -1,9 +1,12 @@
 import {
   MOCK_ANNOUNCEMENTS,
+  MOCK_ARTISTS,
+  MOCK_AWARD_CATEGORIES,
   MOCK_EVENTS,
   MOCK_GALLERY,
   MOCK_PARTNERS,
   MOCK_SCHEDULES,
+  MOCK_TECHNICAL_PRE_EVENTS,
 } from './mockData';
 
 // MOCK implementation of the DATARA data service.
@@ -42,6 +45,21 @@ export function getGallery() {
   return respond(MOCK_GALLERY);
 }
 
+/** Raw award category rows (awardees excluded on public DISHA view). */
+export function getAwards() {
+  return respond(MOCK_AWARD_CATEGORIES);
+}
+
+/** Raw artist rows. Strictly filtered by `eventId` in selector. */
+export function getArtists() {
+  return respond(MOCK_ARTISTS);
+}
+
+/** Raw technical pre-event competition rows. */
+export function getTechnicalPreEvents() {
+  return respond(MOCK_TECHNICAL_PRE_EVENTS);
+}
+
 /**
  * Submit a contact or sponsorship enquiry. kind: 'contact' | 'sponsorship'.
  *
@@ -55,4 +73,16 @@ export function getGallery() {
 // eslint-disable-next-line no-unused-vars
 export function submitEnquiry(kind, values) {
   return Promise.resolve({ ok: false, reason: 'not_configured' });
+}
+
+/** Mock builder page lookup returns null so existing routes & mock pages work unchanged. */
+// eslint-disable-next-line no-unused-vars
+export function getBuilderPageByEventSlug(eventSlug) {
+  return Promise.resolve(null);
+}
+
+/** Mock builder card detail lookup returns null by default. */
+// eslint-disable-next-line no-unused-vars
+export function getBuilderCardDetail(eventSlug, itemSlug) {
+  return Promise.resolve(null);
 }

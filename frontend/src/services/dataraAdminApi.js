@@ -6,6 +6,8 @@ const UUID_REGEX =
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SETTING_KEY_REGEX = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_ONLY_REGEX = /^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/;
 
 const VALID_BUCKETS = new Set([
   'datara-public-media',
@@ -501,6 +503,8 @@ const EVENT_FIELD_MAP = {
   short_description: 'short_description',
   shortDescription: 'short_description',
   description: 'description',
+  additional_details: 'additional_details',
+  additionalDetails: 'additional_details',
   poster_bucket: 'poster_bucket',
   posterBucket: 'poster_bucket',
   poster_path: 'poster_path',
@@ -509,6 +513,22 @@ const EVENT_FIELD_MAP = {
   posterExternalUrl: 'poster_external_url',
   poster_alt: 'poster_alt',
   posterAlt: 'poster_alt',
+  landscape_banner_bucket: 'landscape_banner_bucket',
+  landscapeBannerBucket: 'landscape_banner_bucket',
+  landscape_banner_path: 'landscape_banner_path',
+  landscapeBannerPath: 'landscape_banner_path',
+  landscape_banner_external_url: 'landscape_banner_external_url',
+  landscapeBannerExternalUrl: 'landscape_banner_external_url',
+  landscape_banner_alt: 'landscape_banner_alt',
+  landscapeBannerAlt: 'landscape_banner_alt',
+  portrait_banner_bucket: 'portrait_banner_bucket',
+  portraitBannerBucket: 'portrait_banner_bucket',
+  portrait_banner_path: 'portrait_banner_path',
+  portraitBannerPath: 'portrait_banner_path',
+  portrait_banner_external_url: 'portrait_banner_external_url',
+  portraitBannerExternalUrl: 'portrait_banner_external_url',
+  portrait_banner_alt: 'portrait_banner_alt',
+  portraitBannerAlt: 'portrait_banner_alt',
   start_at: 'start_at',
   startAt: 'start_at',
   end_at: 'end_at',
@@ -546,8 +566,21 @@ function validateEventPayload(db, isUpdate) {
   return (
     validateEnumField(db, 'category', EVENT_CATEGORIES) ||
     validateEnumField(db, 'status', PUBLISHABLE_WITH_SCHEDULE_STATUSES) ||
-    validateBucketPathPairs(db, [['poster_bucket', 'poster_path']], db.status) ||
-    validateOptionalUrlFields(db, ['poster_external_url', 'registration_url'])
+    validateBucketPathPairs(
+      db,
+      [
+        ['poster_bucket', 'poster_path'],
+        ['landscape_banner_bucket', 'landscape_banner_path'],
+        ['portrait_banner_bucket', 'portrait_banner_path'],
+      ],
+      db.status
+    ) ||
+    validateOptionalUrlFields(db, [
+      'poster_external_url',
+      'landscape_banner_external_url',
+      'portrait_banner_external_url',
+      'registration_url',
+    ])
   );
 }
 
@@ -1918,5 +1951,268 @@ export function deleteDataraAdmin(userId) {
     pkValue: userId,
     pkLabel: 'Admin user_id',
     context: 'Failed to delete DATARA administrator',
+  });
+}
+
+// ----------------------------------------------------------------------------
+// 13. TECHNICAL PRE-EVENTS (`datara_technical_pre_events`)
+// ----------------------------------------------------------------------------
+
+const TECHNICAL_PRE_EVENT_FIELD_MAP = {
+  parent_event_id: 'parent_event_id',
+  parentEventId: 'parent_event_id',
+  title: 'title',
+  name: 'title',
+  slug: 'slug',
+  competition_type: 'competition_type',
+  competitionType: 'competition_type',
+  short_description: 'short_description',
+  shortDescription: 'short_description',
+  description: 'description',
+  poster_bucket: 'poster_bucket',
+  posterBucket: 'poster_bucket',
+  poster_path: 'poster_path',
+  posterPath: 'poster_path',
+  poster_external_url: 'poster_external_url',
+  posterExternalUrl: 'poster_external_url',
+  poster_alt: 'poster_alt',
+  posterAlt: 'poster_alt',
+  landscape_banner_bucket: 'landscape_banner_bucket',
+  landscapeBannerBucket: 'landscape_banner_bucket',
+  landscape_banner_path: 'landscape_banner_path',
+  landscapeBannerPath: 'landscape_banner_path',
+  landscape_banner_external_url: 'landscape_banner_external_url',
+  landscapeBannerExternalUrl: 'landscape_banner_external_url',
+  landscape_banner_alt: 'landscape_banner_alt',
+  landscapeBannerAlt: 'landscape_banner_alt',
+  portrait_banner_bucket: 'portrait_banner_bucket',
+  portraitBannerBucket: 'portrait_banner_bucket',
+  portrait_banner_path: 'portrait_banner_path',
+  portraitBannerPath: 'portrait_banner_path',
+  portrait_banner_external_url: 'portrait_banner_external_url',
+  portraitBannerExternalUrl: 'portrait_banner_external_url',
+  portrait_banner_alt: 'portrait_banner_alt',
+  portraitBannerAlt: 'portrait_banner_alt',
+  competition_date: 'competition_date',
+  competitionDate: 'competition_date',
+  start_time: 'start_time',
+  startTime: 'start_time',
+  end_time: 'end_time',
+  endTime: 'end_time',
+  timezone: 'timezone',
+  venue: 'venue',
+  eligibility: 'eligibility',
+  max_team_size: 'max_team_size',
+  maxTeamSize: 'max_team_size',
+  rules_and_guidelines: 'rules_and_guidelines',
+  rulesAndGuidelines: 'rules_and_guidelines',
+  participation_instructions: 'participation_instructions',
+  participationInstructions: 'participation_instructions',
+  highlights: 'highlights',
+  prize_info: 'prize_info',
+  prizeInfo: 'prize_info',
+  additional_details: 'additional_details',
+  additionalDetails: 'additional_details',
+  registration_enabled: 'registration_enabled',
+  registrationEnabled: 'registration_enabled',
+  registration_url: 'registration_url',
+  registrationUrl: 'registration_url',
+  registration_deadline: 'registration_deadline',
+  registrationDeadline: 'registration_deadline',
+  registration_instructions: 'registration_instructions',
+  registrationInstructions: 'registration_instructions',
+  coordinator_name: 'coordinator_name',
+  coordinatorName: 'coordinator_name',
+  coordinator_email: 'coordinator_email',
+  coordinatorEmail: 'coordinator_email',
+  coordinator_phone: 'coordinator_phone',
+  coordinatorPhone: 'coordinator_phone',
+  display_order: 'display_order',
+  displayOrder: 'display_order',
+  status: 'status',
+};
+
+function validateTechnicalPreEventPayload(db, isUpdate) {
+  if (!isUpdate) {
+    if (typeof db.parent_event_id !== 'string' || !db.parent_event_id.trim()) {
+      return createAdminApiError('parent_event_id is required.', 'VALIDATION_ERROR');
+    }
+    if (typeof db.title !== 'string' || db.title.trim().length < 2) {
+      return createAdminApiError('Competition Name must be at least 2 characters.', 'VALIDATION_ERROR');
+    }
+    if (typeof db.slug !== 'string' || !SLUG_REGEX.test(db.slug.trim().toLowerCase())) {
+      return createAdminApiError('Valid URL slug is required.', 'VALIDATION_ERROR');
+    }
+  }
+
+  if ('parent_event_id' in db) {
+    const { value, error } = validateUuid(db.parent_event_id, 'Parent Event ID');
+    if (error) return error;
+    db.parent_event_id = value;
+  }
+  if ('title' in db) {
+    if (typeof db.title !== 'string' || db.title.trim().length < 2) {
+      return createAdminApiError('Competition Name must be at least 2 characters.', 'VALIDATION_ERROR');
+    }
+    db.title = db.title.trim();
+  }
+  if ('slug' in db) {
+    if (typeof db.slug !== 'string' || !SLUG_REGEX.test(db.slug.trim().toLowerCase())) {
+      return createAdminApiError('Slug must contain only lowercase letters, numbers, and hyphens.', 'VALIDATION_ERROR');
+    }
+    db.slug = db.slug.trim().toLowerCase();
+  }
+
+  for (const field of [
+    'competition_type',
+    'short_description',
+    'description',
+    'poster_alt',
+    'landscape_banner_alt',
+    'portrait_banner_alt',
+    'venue',
+    'eligibility',
+    'rules_and_guidelines',
+    'participation_instructions',
+    'highlights',
+    'prize_info',
+    'additional_details',
+    'registration_instructions',
+    'coordinator_name',
+    'coordinator_email',
+    'coordinator_phone',
+  ]) {
+    if (field in db) {
+      db[field] = normalizeNullableString(db[field]);
+    }
+  }
+
+  if ('competition_date' in db) {
+    db.competition_date = normalizeNullableString(db.competition_date);
+    if (db.competition_date !== null && !DATE_ONLY_REGEX.test(db.competition_date)) {
+      return createAdminApiError('Competition Date must be YYYY-MM-DD.', 'VALIDATION_ERROR');
+    }
+  }
+
+  for (const timeField of ['start_time', 'end_time']) {
+    if (timeField in db) {
+      const cleaned = normalizeNullableString(db[timeField]);
+      if (cleaned !== null && !TIME_ONLY_REGEX.test(cleaned)) {
+        return createAdminApiError(`${timeField} must be HH:MM or HH:MM:SS.`, 'VALIDATION_ERROR');
+      }
+      db[timeField] = cleaned;
+    }
+  }
+  if (db.start_time && db.end_time && db.end_time < db.start_time) {
+    return createAdminApiError('End Time must be equal to or after Start Time.', 'VALIDATION_ERROR');
+  }
+
+  if ('max_team_size' in db && db.max_team_size !== null) {
+    if (!Number.isInteger(db.max_team_size) || db.max_team_size < 1 || db.max_team_size > 50) {
+      return createAdminApiError('Maximum Team Size must be an integer between 1 and 50.', 'VALIDATION_ERROR');
+    }
+  }
+
+  if ('coordinator_email' in db && db.coordinator_email !== null) {
+    if (!EMAIL_REGEX.test(db.coordinator_email)) {
+      return createAdminApiError('Coordinator Email format is invalid.', 'VALIDATION_ERROR');
+    }
+  }
+
+  if ('coordinator_phone' in db && db.coordinator_phone !== null) {
+    if (db.coordinator_phone.length < 7 || db.coordinator_phone.length > 30) {
+      return createAdminApiError('Coordinator Phone must be 7 to 30 characters.', 'VALIDATION_ERROR');
+    }
+  }
+
+  if ('registration_enabled' in db && typeof db.registration_enabled !== 'boolean') {
+    return createAdminApiError('registration_enabled must be a boolean.', 'VALIDATION_ERROR');
+  }
+
+  if ('display_order' in db && db.display_order !== null && !Number.isInteger(db.display_order)) {
+    return createAdminApiError('display_order must be an integer.', 'VALIDATION_ERROR');
+  }
+
+  return (
+    validateEnumField(db, 'status', SCHEDULE_STATUSES) ||
+    validateOptionalUrlFields(db, [
+      'poster_external_url',
+      'landscape_banner_external_url',
+      'portrait_banner_external_url',
+      'registration_url',
+    ]) ||
+    validateBucketPathPairs(
+      db,
+      [
+        ['poster_bucket', 'poster_path'],
+        ['landscape_banner_bucket', 'landscape_banner_path'],
+        ['portrait_banner_bucket', 'portrait_banner_path'],
+      ],
+      db.status
+    )
+  );
+}
+
+/** @param {Object} [filters] */
+export function listAdminTechnicalPreEvents(filters = {}) {
+  return runListQuery({
+    table: 'datara_technical_pre_events',
+    filters,
+    context: 'Failed to list DATARA technical pre-events',
+    defaultOrder: [
+      { column: 'display_order', ascending: true },
+      { column: 'competition_date', ascending: true },
+      { column: 'created_at', ascending: false },
+    ],
+    applyFilters: (query, f) => {
+      if (f.status !== undefined) {
+        if (!SCHEDULE_STATUSES.has(f.status)) {
+          return {
+            error: createAdminApiError('Invalid competition status filter.', 'VALIDATION_ERROR'),
+          };
+        }
+        query = query.eq('status', f.status);
+      }
+      if (f.parentEventId !== undefined) {
+        const { value, error } = validateUuid(f.parentEventId, 'parentEventId');
+        if (error) return { error };
+        query = query.eq('parent_event_id', value);
+      }
+      return { query };
+    },
+  });
+}
+
+/** @param {Object} payload */
+export function createAdminTechnicalPreEvent(payload) {
+  return runCreateMutation({
+    table: 'datara_technical_pre_events',
+    rawPayload: payload,
+    fieldMap: TECHNICAL_PRE_EVENT_FIELD_MAP,
+    validate: validateTechnicalPreEventPayload,
+    context: 'Failed to create DATARA technical competition',
+  });
+}
+
+/** @param {string} id @param {Object} payload */
+export function updateAdminTechnicalPreEvent(id, payload) {
+  return runUpdateMutation({
+    table: 'datara_technical_pre_events',
+    pkValue: id,
+    pkLabel: 'Competition ID',
+    rawPayload: payload,
+    fieldMap: TECHNICAL_PRE_EVENT_FIELD_MAP,
+    validate: validateTechnicalPreEventPayload,
+    context: 'Failed to update DATARA technical competition',
+  });
+}
+
+/** @param {string} id */
+export function deleteAdminTechnicalPreEvent(id) {
+  return runDeleteMutation({
+    table: 'datara_technical_pre_events',
+    pkValue: id,
+    pkLabel: 'Competition ID',
+    context: 'Failed to delete DATARA technical competition',
   });
 }

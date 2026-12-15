@@ -1,4 +1,5 @@
 import * as api from '../../../services/dataraApi';
+import * as builderApi from '../../../services/eventBuilderApi';
 import { PUBLISHED_STATUS } from '../../config';
 import { toISTStamp } from '../../utils/datetime';
 
@@ -25,6 +26,7 @@ const ENQUIRY_SOURCE_PAGE = '/datara/contact';
 
 // dataraApi.js fills missing text with these words. They are not real values.
 const UNKNOWN_TEXT = /^(tbd|tba|to be announced|to be decided)$/i;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function knownText(value) {
   if (typeof value !== 'string') return null;
@@ -57,17 +59,30 @@ export async function getEvents() {
     return {
       id: event.id,
       title: event.title,
+      subtitle: event.subtitle || null,
       slug: event.slug,
+      route: event.route || null,
+      short_description: event.shortDescription || event.summary || null,
       description: event.description || event.summary || null,
+      additional_details: event.additionalDetails || null,
       category: event.category || null,
       poster_url: event.poster || null,
+      poster_alt: event.posterAlt || null,
+      landscape_banner_url: event.landscapeBanner || null,
+      landscape_banner_alt: event.landscapeBannerAlt || null,
+      portrait_banner_url: event.portraitBanner || null,
+      portrait_banner_alt: event.portraitBannerAlt || null,
+      date_label: knownText(event.date),
+      start_time_label: knownText(event.time),
       start_date: start.date,
       start_time: start.time,
       // A missing end stays missing, so open-ended events show TBD, never "Completed".
       end_date: end.date,
       end_time: end.time,
       venue: knownText(event.venue),
+      eligibility: knownText(event.eligibility),
       registration_url: event.registrationUrl || null,
+      display_order: Number.isFinite(Number(event.displayOrder)) ? Number(event.displayOrder) : null,
       status: PUBLISHED_STATUS,
       featured: Boolean(event.isFeatured),
     };
@@ -141,6 +156,119 @@ export async function getGallery() {
     }));
 }
 
+function normalizeApiAwardee(awardee) {
+  return {
+    id: awardee.id,
+    category_id: awardee.categoryId || null,
+    name: awardee.name,
+    designation_or_role: awardee.designation || null,
+    organization: awardee.organisation || null,
+    bio: awardee.bio || null,
+    achievement_summary: awardee.achievementSummary || null,
+    photo_url: awardee.photoUrl || null,
+    photo_alt: awardee.photoAlt || (awardee.name ? `${awardee.name} portrait` : null),
+    edition_year: awardee.editionYear ?? null,
+    display_order: awardee.displayOrder ?? 0,
+    status: PUBLISHED_STATUS,
+  };
+}
+
+/** Raw published award category and awardee rows from public views. */
+export async function getAwards() {
+  const awards = unwrap(await api.getPublicAwards(), 'Awards');
+  const categories = awards && Array.isArray(awards.categories) ? awards.categories : [];
+  const flatAwardees = awards && Array.isArray(awards.awardees) ? awards.awardees : [];
+
+  return categories.map((row) => {
+    const rawAwardees = Array.isArray(row.awardees)
+      ? row.awardees
+      : flatAwardees.filter((awardee) => awardee.categoryId === row.id);
+
+    return {
+      id: row.id,
+      name: row.name,
+      slug: row.slug,
+      description: row.description || null,
+      badge_url: row.badgeUrl || null,
+      badge_alt: row.name ? `${row.name} badge` : null,
+      display_order: row.displayOrder ?? 0,
+      status: PUBLISHED_STATUS,
+      awardees: rawAwardees.map(normalizeApiAwardee),
+    };
+  });
+}
+
+/** Public artists for a linked published event (`eventId` required). */
+export async function getArtists({ eventId } = {}) {
+  if (!eventId) return [];
+  const options = UUID_REGEX.test(String(eventId)) ? { eventId: String(eventId) } : {};
+  const rows = unwrap(await api.getPublicArtists(options), 'Artists');
+  return (Array.isArray(rows) ? rows : []).map((artist) => ({
+    id: artist.id,
+    event_id: artist.eventId || null,
+    name: artist.name,
+    stage_name: artist.stageName || null,
+    genre_or_role: artist.genreOrRole || null,
+    bio: artist.bio || null,
+    photo_url: artist.photoUrl || null,
+    photo_alt: artist.photoAlt || null,
+    banner_url: artist.bannerUrl || null,
+    performance_start_at: artist.performanceStartAt || null,
+    performance_end_at: artist.performanceEndAt || null,
+    performance_time: knownText(artist.performanceTime),
+    venue: knownText(artist.venue),
+    social_links: artist.socialLinks || {},
+    is_headliner: Boolean(artist.isHeadliner),
+    display_order: artist.displayOrder ?? 0,
+    status: PUBLISHED_STATUS,
+  }));
+}
+
+/** Public technical pre-event competitions linked to `parentEventId`. */
+export async function getTechnicalPreEvents({ parentEventId } = {}) {
+  if (!parentEventId) return [];
+  const options = UUID_REGEX.test(String(parentEventId))
+    ? { parentEventId: String(parentEventId) }
+    : {};
+  const rows = unwrap(await api.getPublicTechnicalPreEvents(options), 'Technical Pre-Events');
+  return (Array.isArray(rows) ? rows : []).map((comp) => ({
+    id: comp.id,
+    parent_event_id: comp.parentEventId || null,
+    title: comp.title,
+    slug: comp.slug,
+    competition_type: comp.competitionType || null,
+    short_description: comp.shortDescription || null,
+    description: comp.description || null,
+    poster_url: comp.poster || null,
+    poster_alt: comp.posterAlt || null,
+    landscape_banner_url: comp.landscapeBanner || null,
+    landscape_banner_alt: comp.landscapeBannerAlt || null,
+    portrait_banner_url: comp.portraitBanner || null,
+    portrait_banner_alt: comp.portraitBannerAlt || null,
+    competition_date: comp.competitionDate || null,
+    start_time: comp.startTime || null,
+    end_time: comp.endTime || null,
+    timezone: comp.timezone || 'Asia/Kolkata',
+    venue: knownText(comp.venue),
+    eligibility: knownText(comp.eligibility),
+    max_team_size: comp.maxTeamSize ?? null,
+    rules_and_guidelines: comp.rulesAndGuidelines || null,
+    participation_instructions: comp.participationInstructions || null,
+    highlights: comp.highlights || null,
+    prize_info: comp.prizeInfo || null,
+    additional_details: comp.additionalDetails || null,
+    registration_enabled: Boolean(comp.registrationEnabled),
+    registration_url: comp.registrationUrl || null,
+    registration_deadline: comp.registrationDeadline || null,
+    registration_instructions: comp.registrationInstructions || null,
+    coordinator_name: comp.coordinatorName || null,
+    coordinator_email: comp.coordinatorEmail || null,
+    coordinator_phone: comp.coordinatorPhone || null,
+    display_order: comp.displayOrder ?? 0,
+    status: PUBLISHED_STATUS,
+  }));
+}
+
 /**
  * Submit a contact or sponsorship enquiry through the `submit-datara-enquiry`
  * Edge Function. Result: { ok: true } or
@@ -164,4 +292,20 @@ export async function submitEnquiry(kind, values) {
     return { ok: false, reason: 'validation', fieldErrors: error.fieldErrors || null };
   }
   return { ok: false, reason: error.code || 'error' };
+}
+
+/** Published builder page snapshot for `eventSlug`, or null if no published builder page exists. */
+export async function getBuilderPageByEventSlug(eventSlug) {
+  return unwrap(
+    await builderApi.getPublicBuilderPageByEventSlug(eventSlug),
+    'Event Builder Page'
+  );
+}
+
+/** Published builder card detail page for `eventSlug` + `itemSlug`, or null if unavailable. */
+export async function getBuilderCardDetail(eventSlug, itemSlug) {
+  return unwrap(
+    await builderApi.getPublicBuilderCardDetail(eventSlug, itemSlug),
+    'Event Builder Card Detail'
+  );
 }
