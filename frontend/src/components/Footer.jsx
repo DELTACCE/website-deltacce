@@ -5,7 +5,7 @@ import { Instagram, Linkedin, Mail, MapPin } from 'lucide-react';
 export default function Footer() {
   return (
     <footer className="bg-indigo/90 dark:bg-[#071936] text-paper pt-16 pb-8 px-6 border-t border-teal/30 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
         {/* Brand narrative block */}
         <div className="md:col-span-2 flex flex-col justify-between">
           <div>
@@ -49,6 +49,11 @@ export default function Footer() {
         <div>
           <h4 className="font-heading text-sm text-paper tracking-wider uppercase mb-6">Quick Links</h4>
           <ul className="space-y-3 font-body text-sm">
+            <li>
+              <Link to="/datara" className="hover:text-signal transition-colors duration-300 text-paper/80 font-semibold">
+                DATARA ’27
+              </Link>
+            </li>
             <li>
               <Link to="/about" className="hover:text-signal transition-colors duration-300 text-paper/80">
                 About DELTA

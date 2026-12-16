@@ -1,0 +1,493 @@
+/* ==========================================================================
+   DATARA '27 Admin Workspace — Scoped Operational Styles & Light/Dark Tokens
+   Strictly scoped to .datara-admin-shell so public DATARA pages are unaffected.
+   ========================================================================== */
+
+.datara-admin-shell {
+  --da-bg: #f6f3fa;
+  --da-surface: #ffffff;
+  --da-surface-alt: #faf7fd;
+  --da-surface-subtle: #eae5f0;
+  --da-text: #14091e;
+  --da-muted: #574864;
+  --da-accent: #5b1e84;
+  --da-border: #14091e;
+  --da-border-soft: #e5dfec;
+  --da-shadow: #14091e;
+  --da-sidebar-bg: #14091e;
+  --da-table-head-bg: #14091e;
+  --da-table-head-text: #ffffff;
+  --da-table-row-hover: #faf7fd;
+  --da-table-mobile-th: #f3edf9;
+  --da-input-bg: #ffffff;
+  --da-input-invalid-bg: #fff5f9;
+  --da-danger-text: #c41264;
+  --da-danger-bg-hover: #fff5f9;
+  --da-alert-error-bg: #fff5f9;
+  --da-alert-error-text: #7a093c;
+  --da-alert-error-border: #c41264;
+  --da-alert-success-bg: #f7fee7;
+  --da-alert-success-text: #365314;
+  --da-alert-success-border: #3f6212;
+  --da-alert-warn-bg: #fffbeb;
+  --da-alert-warn-text: #78350f;
+  --da-alert-warn-border: #b45309;
+  --da-alert-info-bg: #f5effb;
+  --da-alert-info-text: #3d105e;
+  --da-alert-info-border: #5b1e84;
+  --da-code-bg: #14091e;
+  --da-code-text: #f5e11b;
+
+  color-scheme: light;
+  background-color: var(--da-bg);
+  color: var(--da-text);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] {
+  --da-bg: #0f0817;
+  --da-surface: #1a1026;
+  --da-surface-alt: #241734;
+  --da-surface-subtle: #2e1f42;
+  --da-text: #f7f3fc;
+  --da-muted: #c6b7d8;
+  --da-accent: #f5e11b;
+  --da-border: #6e4e96;
+  --da-border-soft: #3a2752;
+  --da-shadow: #06030a;
+  --da-sidebar-bg: #0a0511;
+  --da-table-head-bg: #26163b;
+  --da-table-head-text: #f5e11b;
+  --da-table-row-hover: #241734;
+  --da-table-mobile-th: #2b1a40;
+  --da-input-bg: #120b1c;
+  --da-input-invalid-bg: #361224;
+  --da-danger-text: #ff86b8;
+  --da-danger-bg-hover: #3b1227;
+  --da-alert-error-bg: #3b1227;
+  --da-alert-error-text: #ffd0e3;
+  --da-alert-error-border: #e61c7a;
+  --da-alert-success-bg: #1b2f10;
+  --da-alert-success-text: #d9f99d;
+  --da-alert-success-border: #84cc16;
+  --da-alert-warn-bg: #332008;
+  --da-alert-warn-text: #fde68a;
+  --da-alert-warn-border: #f59e0b;
+  --da-alert-info-bg: #29183f;
+  --da-alert-info-text: #ead7ff;
+  --da-alert-info-border: #a855f7;
+  --da-code-bg: #09040f;
+  --da-code-text: #f5e11b;
+
+  color-scheme: dark;
+}
+
+/* Semantic surface, card, text, and button helpers bound to theme tokens */
+.da-surface {
+  background-color: var(--da-surface);
+  color: var(--da-text);
+  border-color: var(--da-border);
+}
+
+.da-card {
+  background-color: var(--da-surface);
+  color: var(--da-text);
+  border: 2px solid var(--da-border);
+  box-shadow: 4px 4px 0 var(--da-shadow);
+}
+
+.da-panel {
+  background-color: var(--da-surface);
+  color: var(--da-text);
+  border: 2px solid var(--da-border);
+}
+
+.da-inset {
+  background-color: var(--da-surface-alt);
+  color: var(--da-text);
+  border-color: var(--da-border-soft);
+}
+
+.da-subtle-pill {
+  background-color: var(--da-surface-subtle);
+  color: var(--da-accent);
+}
+
+.da-header {
+  background-color: var(--da-surface);
+  color: var(--da-text);
+  border-bottom: 2px solid var(--da-border);
+}
+
+.da-text {
+  color: var(--da-text);
+}
+
+.da-muted {
+  color: var(--da-muted);
+}
+
+.da-accent {
+  color: var(--da-accent);
+}
+
+.da-divider {
+  border-color: var(--da-border-soft);
+}
+
+.da-btn-secondary {
+  background-color: var(--da-surface);
+  color: var(--da-text);
+  border: 2px solid var(--da-border);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.da-btn-secondary:hover:not(:disabled) {
+  background-color: var(--da-surface-subtle);
+}
+
+.da-btn-primary {
+  background-color: #f5e11b;
+  color: #14091e;
+  border: 2px solid var(--da-border);
+  box-shadow: 3px 3px 0 var(--da-shadow);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.da-btn-primary:hover:not(:disabled) {
+  background-color: #e61c7a;
+  color: #ffffff;
+}
+
+.da-btn-danger {
+  background-color: var(--da-surface);
+  color: var(--da-danger-text);
+  border-color: var(--da-danger-text);
+}
+
+.da-btn-danger:hover:not(:disabled) {
+  background-color: var(--da-danger-bg-hover);
+}
+
+.da-btn-icon {
+  background-color: var(--da-surface);
+  color: var(--da-text);
+  border: 2px solid var(--da-border);
+}
+
+.da-btn-icon:hover:not(:disabled) {
+  background-color: #f5e11b;
+  color: #14091e;
+}
+
+.da-alert-error {
+  border-color: var(--da-alert-error-border);
+  background-color: var(--da-alert-error-bg);
+  color: var(--da-alert-error-text);
+}
+
+.da-alert-success {
+  border-color: var(--da-alert-success-border);
+  background-color: var(--da-alert-success-bg);
+  color: var(--da-alert-success-text);
+}
+
+.da-alert-warning {
+  border-color: var(--da-alert-warn-border);
+  background-color: var(--da-alert-warn-bg);
+  color: var(--da-alert-warn-text);
+}
+
+.da-alert-info {
+  border-color: var(--da-alert-info-border);
+  background-color: var(--da-alert-info-bg);
+  color: var(--da-alert-info-text);
+}
+
+.da-code-block {
+  background-color: var(--da-code-bg);
+  color: var(--da-code-text);
+  border: 1px solid var(--da-border);
+}
+
+/* Dark theme adjustments scoped strictly to Admin chrome LoadingState/EmptyState/ErrorState cards */
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-status-card {
+  background-color: var(--da-surface);
+  border-color: var(--da-border);
+  color: var(--da-text);
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-status-card h3,
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-status-card p {
+  color: var(--da-text);
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-status-card .rounded-full {
+  background-color: var(--da-surface-subtle);
+  color: var(--da-accent);
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-status-card .animate-spin {
+  border-color: var(--da-surface-subtle);
+  border-top-color: #e61c7a;
+}
+
+/* Preserve light public surface inside Event Builder Draft Preview regardless of Admin Light/Dark theme */
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas {
+  background-color: #fffdf7;
+  color: #14091e;
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card {
+  background-color: rgba(234, 229, 240, 0.45);
+  border-color: rgba(72, 17, 109, 0.25);
+  color: #171717;
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card h3 {
+  color: #171717;
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card p {
+  color: rgba(23, 23, 23, 0.7);
+}
+
+.datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card .rounded-full {
+  background-color: rgba(72, 17, 109, 0.1);
+  color: #48116d;
+}
+
+/* Accessible modal top-layer scroll containment per Modern Web Guidance */
+.datara-admin-dialog[open],
+.datara-admin-dialog:modal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  inset: 0;
+  margin: auto;
+  width: calc(100vw - 1.5rem);
+  max-height: calc(
+    100dvh - 1.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+  );
+  padding: 0;
+  border: 2px solid var(--da-border);
+  background-color: var(--da-surface);
+  color: var(--da-text);
+  box-shadow: 8px 8px 0 var(--da-shadow);
+}
+
+@media (min-width: 640px) {
+  .datara-admin-dialog[open],
+  .datara-admin-dialog:modal {
+    width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+  }
+}
+
+.datara-admin-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(10, 5, 17, 0.72);
+}
+
+.datara-admin-dialog-header {
+  flex-shrink: 0;
+  border-bottom: 2px solid var(--da-border);
+  background-color: var(--da-surface-alt);
+  color: var(--da-text);
+}
+
+.datara-admin-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.datara-admin-dialog-footer {
+  flex-shrink: 0;
+  border-top: 2px solid var(--da-border-soft);
+  background-color: var(--da-surface-alt);
+}
+
+/* Mobile navigation drawer dialog anchored left */
+.datara-admin-drawer[open],
+.datara-admin-drawer:modal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  margin: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(86vw, 320px);
+  max-width: 100vw;
+  border: 0;
+  border-right: 2px solid var(--da-border);
+  padding: 0;
+  background-color: var(--da-sidebar-bg);
+  color: #ffffff;
+}
+
+.datara-admin-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(10, 5, 17, 0.65);
+}
+
+/* Prevent iOS auto-zoom & keep crisp tap targets on admin controls */
+.datara-admin-input,
+.datara-admin-select,
+.datara-admin-textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.45;
+  width: 100%;
+  border: 2px solid var(--da-border);
+  background-color: var(--da-input-bg);
+  color: var(--da-text);
+  padding: 0.55rem 0.75rem;
+  min-height: 44px;
+  border-radius: 0.375rem;
+}
+
+.datara-admin-input::placeholder,
+.datara-admin-textarea::placeholder {
+  color: var(--da-muted);
+  opacity: 0.85;
+}
+
+.datara-admin-textarea {
+  min-height: 96px;
+}
+
+.datara-admin-input:user-invalid,
+.datara-admin-select:user-invalid,
+.datara-admin-textarea:user-invalid {
+  border-color: var(--da-alert-error-border);
+  background-color: var(--da-input-invalid-bg);
+}
+
+/* Shared Search Input — higher specificity prevents padding cascade override */
+.datara-admin-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.datara-admin-search-icon {
+  position: absolute;
+  inset-inline-start: 0.85rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--da-muted);
+  pointer-events: none;
+}
+
+.datara-admin-input.datara-admin-search-input {
+  padding-inline-start: 2.65rem;
+  padding-inline-end: 0.75rem;
+}
+
+/* Responsive data table container with sticky column headers */
+.datara-admin-table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(68vh, 720px);
+  container-type: inline-size;
+  border: 2px solid var(--da-border);
+  border-radius: 0.5rem;
+  background-color: var(--da-surface);
+  box-shadow: 4px 4px 0 var(--da-shadow);
+}
+
+.datara-admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.datara-admin-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--da-table-head-bg);
+  color: var(--da-table-head-text);
+  padding: 0.75rem 0.9rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--da-border);
+  white-space: nowrap;
+}
+
+.datara-admin-table tbody th,
+.datara-admin-table tbody td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--da-border-soft);
+  vertical-align: top;
+  color: var(--da-text);
+}
+
+.datara-admin-table tbody tr:hover td,
+.datara-admin-table tbody tr:hover th {
+  background-color: var(--da-table-row-hover);
+}
+
+/* Stack table cells cleanly inside narrow viewports / mobile drawers */
+@container (width < 680px) {
+  .datara-admin-table,
+  .datara-admin-table thead,
+  .datara-admin-table tbody,
+  .datara-admin-table tr,
+  .datara-admin-table th,
+  .datara-admin-table td {
+    display: block;
+  }
+
+  .datara-admin-table thead {
+    display: none;
+  }
+
+  .datara-admin-table tbody tr {
+    margin: 0.75rem;
+    border: 2px solid var(--da-border);
+    border-radius: 0.5rem;
+    background-color: var(--da-surface);
+    box-shadow: 3px 3px 0 var(--da-shadow);
+  }
+
+  .datara-admin-table tbody th {
+    background-color: var(--da-table-mobile-th);
+    border-bottom: 2px solid var(--da-border);
+    font-weight: 700;
+  }
+
+  .datara-admin-table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    border-bottom: 1px solid var(--da-border-soft);
+  }
+
+  .datara-admin-table tbody td::before {
+    content: attr(data-label);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--da-muted);
+  }
+
+  .datara-admin-table tbody td:last-child {
+    border-bottom: 0;
+  }
+}

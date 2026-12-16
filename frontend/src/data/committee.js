@@ -79,7 +79,7 @@ export const committeeData = {
     { id: "t5", name: "Abel Babu", role: "Technical Lead", batch: "S3 CSDS", driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1784950202/sbcnsfrcxubs97021deu.png", socials: { linkedin: "https://linkedin.com" } },
     { id: "t7", name: "Abel Xavi", role: "Technical Lead", batch: "S3 CSDS", driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1784950199/bp3jyzpla72c0rhieunj.jpg", socials: { linkedin: "https://linkedin.com" } },
     { id: "t6", name: "Abel Bijoy", role: "Technical Lead", batch: "S3 CSDS", driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1784950204/mwpkvwpg66gs6aq3ghcw.jpg", socials: { linkedin: "https://linkedin.com" } },
-    { id: "t7", name: "Sreehari", role: "Technical Lead", batch: "S3 CSDS", driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1784950200/i6j3tl6slscntoihecss.png", socials: { linkedin: "https://linkedin.com" } },
+    { id: "t9", name: "Sreehari", role: "Technical Lead", batch: "S3 CSDS", driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1784950200/i6j3tl6slscntoihecss.png", socials: { linkedin: "https://linkedin.com" } },
     { id: "t8", name: "Sinan", role: "Technical Lead", batch: "S3 CSDS", driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1784950207/uwmxg7pgxkaif18bvvbi.jpg", socials: { linkedin: "https://linkedin.com" } }
   ],
   media: [
