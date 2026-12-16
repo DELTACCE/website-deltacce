@@ -1,6 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Clock, MapPin } from 'lucide-react';
 import EmptyState from './EmptyState';
+import StatusBadge from './StatusBadge';
 
 /**
  * Chronological ScheduleList component.
@@ -33,12 +35,24 @@ export default function ScheduleList({ groups = [], isEmpty = false }) {
                 key={item.id || item.title}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#48116D]/15 bg-white p-5 shadow-sm"
               >
-                <div>
-                  <h3 className="datara-heading text-lg font-bold text-[#171717]">
-                    {item.title}
-                  </h3>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="datara-heading text-lg font-bold text-[#171717] break-words">
+                      {item.route ? (
+                        <Link
+                          to={item.route}
+                          className="hover:text-[#D81B81] transition-colors focus:outline-none focus-visible:underline"
+                        >
+                          {item.title}
+                        </Link>
+                      ) : (
+                        item.title
+                      )}
+                    </h3>
+                    {item.status && <StatusBadge status={item.status} />}
+                  </div>
                   {item.description && (
-                    <p className="mt-1 text-sm text-[#171717]/75">{item.description}</p>
+                    <p className="mt-1 text-sm text-[#171717]/75 break-words">{item.description}</p>
                   )}
                 </div>
 

@@ -376,9 +376,12 @@ export default function AdminContentForm({
                     onChange={(e) => setFieldValue(field.name, e.target.checked)}
                     className="mt-0.5 h-5 w-5 accent-[#5B1E84]"
                   />
-                  <label htmlFor={inputId} className="da-text text-sm font-bold cursor-pointer">
-                    {field.label}
-                  </label>
+                  <div className="min-w-0 flex-1">
+                    <label htmlFor={inputId} className="da-text block text-sm font-bold cursor-pointer">
+                      {field.label}
+                    </label>
+                    {field.help && <p className="da-muted mt-0.5 text-xs">{field.help}</p>}
+                  </div>
                 </div>
               );
             }

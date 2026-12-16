@@ -176,6 +176,13 @@ export const CONTENT_ENTITIES = {
       },
       { name: 'portrait_banner_alt', label: 'Portrait Banner Alt Text', type: 'text', maxLength: 255 },
       { name: 'is_featured', label: 'Featured on Home Page', type: 'checkbox', defaultValue: false },
+      {
+        name: 'show_in_roadmap',
+        label: 'Show in Festival Roadmap (home page)',
+        type: 'checkbox',
+        defaultValue: true,
+        help: 'Only shown when the event is published and has a date.',
+      },
       { name: 'display_order', label: 'Display Order', type: 'number', defaultValue: 0 },
       {
         name: 'status',

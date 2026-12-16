@@ -204,6 +204,7 @@ function normalizeEvent(row, index) {
     eligibility: row.eligibility || 'TBD',
     registrationUrl: sanitizeSafeUrl(row.registration_url),
     isFeatured: Boolean(row.is_featured),
+    showInRoadmap: row.show_in_roadmap !== false,
     displayOrder: row.display_order ?? index,
     publishStatus: row.status || 'published',
     publishedAt: row.published_at || null,
@@ -529,7 +530,7 @@ export async function getPublicEvents(options = {}) {
   let query = client
     .from('datara_public_events')
     .select(
-      'id, slug, title, subtitle, category, short_description, description, additional_details, poster_bucket, poster_path, poster_external_url, poster_alt, landscape_banner_bucket, landscape_banner_path, landscape_banner_external_url, landscape_banner_alt, portrait_banner_bucket, portrait_banner_path, portrait_banner_external_url, portrait_banner_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, display_order, status, published_at'
+      'id, slug, title, subtitle, category, short_description, description, additional_details, poster_bucket, poster_path, poster_external_url, poster_alt, landscape_banner_bucket, landscape_banner_path, landscape_banner_external_url, landscape_banner_alt, portrait_banner_bucket, portrait_banner_path, portrait_banner_external_url, portrait_banner_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, show_in_roadmap, display_order, status, published_at'
     )
     .order('is_featured', { ascending: false })
     .order('display_order', { ascending: true })
@@ -577,7 +578,7 @@ export async function getPublicEventBySlug(slug) {
   const { data, error } = await client
     .from('datara_public_events')
     .select(
-      'id, slug, title, subtitle, category, short_description, description, additional_details, poster_bucket, poster_path, poster_external_url, poster_alt, landscape_banner_bucket, landscape_banner_path, landscape_banner_external_url, landscape_banner_alt, portrait_banner_bucket, portrait_banner_path, portrait_banner_external_url, portrait_banner_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, display_order, status, published_at'
+      'id, slug, title, subtitle, category, short_description, description, additional_details, poster_bucket, poster_path, poster_external_url, poster_alt, landscape_banner_bucket, landscape_banner_path, landscape_banner_external_url, landscape_banner_alt, portrait_banner_bucket, portrait_banner_path, portrait_banner_external_url, portrait_banner_alt, start_at, end_at, date_label, timezone, venue, eligibility, registration_url, is_featured, show_in_roadmap, display_order, status, published_at'
     )
     .eq('slug', slug.trim())
     .maybeSingle();

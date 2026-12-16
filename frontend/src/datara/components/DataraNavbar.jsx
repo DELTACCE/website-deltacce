@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import dataraWordmark from '../assets/datara-wordmark.svg';
 
 const DATARA_NAV_LINKS = [
   { label: 'Home', to: '/datara', end: true },
@@ -20,28 +21,29 @@ export default function DataraNavbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b-[3px] border-[#14091E] bg-[#5B1E84] text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3">
         {/* Brochure-inspired DATARA '27 Brand Mark */}
         <Link
           to="/datara"
+          aria-label="DATARA '27 home"
           onClick={() => setMobileOpen(false)}
-          className="group flex items-center gap-3"
+          className="group flex min-w-0 items-center rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E11B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#5B1E84]"
         >
-          <span className="inline-flex items-center justify-center border-2 border-[#14091E] bg-[#F5E11B] px-2.5 py-1 text-xs font-extrabold tracking-wider text-[#14091E] shadow-[3px_3px_0_#14091E] transition-transform group-hover:-translate-y-0.5">
-            D’27
+          <span className="min-w-0 flex-1">
+            <img
+              src={dataraWordmark}
+              alt=""
+              width="1600"
+              height="222"
+              loading="eager"
+              decoding="async"
+              className="block h-8 sm:h-[42px] w-auto max-w-[220px] sm:max-w-[300px] lg:max-w-[320px] min-w-0 object-contain object-left"
+            />
           </span>
-          <div className="leading-none">
-            <span className="datara-display block text-lg sm:text-xl font-extrabold tracking-tight text-white">
-              DATARA <span className="text-[#F5E11B]">’27</span>
-            </span>
-            <span className="datara-mono-label hidden sm:block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F5E11B]/90">
-              Data Science Fest
-            </span>
-          </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="DATARA navigation" className="hidden lg:flex items-center gap-1.5">
+        <nav aria-label="DATARA navigation" className="hidden lg:flex shrink-0 items-center gap-1.5">
           {DATARA_NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -67,7 +69,7 @@ export default function DataraNavbar() {
           aria-expanded={mobileOpen}
           aria-controls="datara-mobile-menu"
           aria-label={mobileOpen ? 'Close DATARA menu' : 'Open DATARA menu'}
-          className="inline-flex lg:hidden items-center justify-center border-2 border-[#14091E] bg-[#F5E11B] p-2 text-[#14091E] shadow-[3px_3px_0_#14091E]"
+          className="inline-flex lg:hidden shrink-0 items-center justify-center border-2 border-[#14091E] bg-[#F5E11B] p-2 text-[#14091E] shadow-[3px_3px_0_#14091E]"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

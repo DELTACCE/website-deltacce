@@ -7,7 +7,7 @@ import { safeExternalUrl } from '../utils/url';
 
 const EVENT_KEYS = [
   'id', 'title', 'slug', 'description', 'category', 'poster_url', 'start_date', 'end_date',
-  'start_time', 'end_time', 'venue', 'registration_url', 'status', 'featured',
+  'start_time', 'end_time', 'venue', 'registration_url', 'status', 'featured', 'show_in_roadmap',
 ];
 const SCHEDULE_KEYS = [
   'id', 'event_id', 'title', 'description', 'start_datetime', 'end_datetime', 'venue', 'status', 'display_order',

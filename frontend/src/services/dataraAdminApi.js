@@ -542,6 +542,8 @@ const EVENT_FIELD_MAP = {
   registrationUrl: 'registration_url',
   is_featured: 'is_featured',
   isFeatured: 'is_featured',
+  show_in_roadmap: 'show_in_roadmap',
+  showInRoadmap: 'show_in_roadmap',
   display_order: 'display_order',
   displayOrder: 'display_order',
   status: 'status',
@@ -562,6 +564,9 @@ function validateEventPayload(db, isUpdate) {
   }
   if ('slug' in db) db.slug = db.slug.trim();
   if ('title' in db && typeof db.title === 'string') db.title = db.title.trim();
+  if ('show_in_roadmap' in db && typeof db.show_in_roadmap !== 'boolean') {
+    return createAdminApiError('show_in_roadmap must be a boolean.', 'VALIDATION_ERROR');
+  }
 
   return (
     validateEnumField(db, 'category', EVENT_CATEGORIES) ||
@@ -1041,6 +1046,8 @@ const GALLERY_FIELD_MAP = {
   permissionConfirmed: 'permission_confirmed',
   is_featured: 'is_featured',
   isFeatured: 'is_featured',
+  show_in_roadmap: 'show_in_roadmap',
+  showInRoadmap: 'show_in_roadmap',
   display_order: 'display_order',
   displayOrder: 'display_order',
   status: 'status',

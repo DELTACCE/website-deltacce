@@ -30,6 +30,7 @@ export const MOCK_EVENTS = [
     registration_url: null,
     status: 'published',
     featured: true,
+    show_in_roadmap: true,
   },
   {
     id: 'mock-event-department-day',
@@ -46,6 +47,7 @@ export const MOCK_EVENTS = [
     registration_url: null,
     status: 'published',
     featured: true,
+    show_in_roadmap: true,
   },
   {
     id: 'mock-event-women-in-excellence',
@@ -64,6 +66,7 @@ export const MOCK_EVENTS = [
     registration_url: null,
     status: 'published',
     featured: true,
+    show_in_roadmap: false,
   },
   {
     id: 'mock-event-pro-show',
@@ -80,6 +83,7 @@ export const MOCK_EVENTS = [
     registration_url: null,
     status: 'published',
     featured: true,
+    show_in_roadmap: true,
   },
   {
     id: 'mock-event-hacknsky',
@@ -97,6 +101,7 @@ export const MOCK_EVENTS = [
     registration_url: null, // external HACKnSKY URL is TBD
     status: 'published',
     featured: true,
+    show_in_roadmap: true,
   },
 ];
 

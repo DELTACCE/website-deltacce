@@ -85,6 +85,7 @@ export async function getEvents() {
       display_order: Number.isFinite(Number(event.displayOrder)) ? Number(event.displayOrder) : null,
       status: PUBLISHED_STATUS,
       featured: Boolean(event.isFeatured),
+      show_in_roadmap: event.showInRoadmap !== false,
     };
   });
 }

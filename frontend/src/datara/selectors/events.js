@@ -69,10 +69,13 @@ export function selectEvents(rows, { now = new Date() } = {}) {
       const window = getEventWindow(event);
       const timing = getEventStatus(event, now);
       const isFeatured = Boolean(event.featured ?? event.is_featured);
+      const showInRoadmap = event.show_in_roadmap !== false && event.showInRoadmap !== false;
       return {
         ...event,
         featured: isFeatured,
         isFeatured,
+        show_in_roadmap: showInRoadmap,
+        showInRoadmap,
         timing,
         timingLabel: timing ? EVENT_STATUS_LABEL[timing] : 'TBD',
         startsAt: window ? window.start : null,

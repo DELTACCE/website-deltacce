@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import DataFlowBackground from '../components/motion/DataFlowBackground';
 import DataraHome from '../pages/DataraHome';
@@ -110,6 +110,19 @@ describe('DATARA Living Data Network & Protected Route Isolation', () => {
 
     expect(document.documentElement).toHaveClass('datara-fluid-active');
     expect(screen.getAllByTestId('datara-data-flow-ecosystem')).toHaveLength(1);
+    const h1List = screen.getAllByRole('heading', { level: 1 });
+    expect(h1List).toHaveLength(1);
+    const heroLogo = within(h1List[0]).getByRole('img', {
+      name: /DATARA '27: Data Science Department Fest 2027/i,
+    });
+    expect(heroLogo).toHaveAttribute('width', '2000');
+    expect(heroLogo).toHaveAttribute('height', '2000');
+    expect(heroLogo).toHaveAttribute('loading', 'eager');
+    expect(heroLogo).toHaveAttribute('decoding', 'async');
+    expect(h1List[0]).not.toHaveTextContent(/Datara\s*’27/i);
+    expect(screen.getByText(/DELTA PRESENTS/i)).toBeInTheDocument();
+    expect(screen.getByText(/DATA SCIENCE DEPARTMENT FEST 2027/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore Flagship Events/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /HACKnSKY/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Featured Events/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /About Us/i })).toBeInTheDocument();
@@ -146,5 +159,9 @@ describe('DATARA Living Data Network & Protected Route Isolation', () => {
     // Ensure intermediate section bands fade cleanly to alpha 0 at 0% and 100% without clipped radials
     expect(cssText).not.toMatch(/\.datara-fluid-band-plum\s*\{[^}]*?radial-gradient/);
     expect(cssText).not.toMatch(/\.datara-fluid-band-deep\s*\{[^}]*?radial-gradient/);
+
+    const dataraCss = fs.readFileSync(path.resolve(__dirname, '../styles/datara.css'), 'utf8');
+    expect(dataraCss).toMatch(/\.datara-hero-logo-wrap\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*640px;/);
+    expect(dataraCss).toMatch(/\.datara-hero-logo-img\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto;/);
   });
 });

@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Sparkles, Mountain } from 'lucide-react';
-import { CountdownContainer, EventCardsContainer } from '../integration';
+import { CountdownContainer, EventCardsContainer, RoadmapContainer } from '../integration';
 import PrimaryButton from '../components/PrimaryButton';
 import SecondaryButton from '../components/SecondaryButton';
 import SectionHeading from '../components/SectionHeading';
 import DataraFluidLayout from '../components/motion/DataraFluidLayout';
+import dataraLogo from '../assets/datara.png';
 import {
   HeroItem,
   HeroStagger,
@@ -17,7 +18,6 @@ import {
   ABOUT_PILLARS,
   DATARA_META,
   HACKNSKY_INFO,
-  IMPORTANT_DATES,
 } from '../data/events';
 
 export default function DataraHome() {
@@ -27,7 +27,7 @@ export default function DataraHome() {
       <section className="relative datara-fluid-hero-surface text-white">
         <HeroStagger className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-20 sm:py-28 lg:py-32">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-7">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
               <HeroItem>
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F5E11B]/30 bg-[#F5E11B]/10 px-4 py-1.5">
                   <span className="h-2 w-2 rounded-full bg-[#E61C7A]" aria-hidden="true" />
@@ -37,18 +37,24 @@ export default function DataraHome() {
                 </div>
               </HeroItem>
 
-              {/* Monumental Editorial Hero Title integrated into The Living Data Network */}
+              {/* Monumental Hero Logo integrated into The Living Data Network */}
               <HeroItem>
                 <div className="relative">
                   <div
                     aria-hidden="true"
                     className="datara-fluid-heading-glow pointer-events-none absolute -inset-x-10 -inset-y-6 rounded-full"
                   />
-                  <h1 className="datara-display relative text-6xl sm:text-7xl lg:text-[5.75rem] font-extrabold leading-[0.94] tracking-tight text-white">
-                    Datara{' '}
-                    <span className="bg-gradient-to-r from-[#F5E11B] via-[#FFE96B] to-[#E61C7A] bg-clip-text text-transparent">
-                      ’27
-                    </span>
+                  <h1 className="datara-hero-logo-wrap relative">
+                    <img
+                      src={dataraLogo}
+                      alt="DATARA '27: Data Science Department Fest 2027"
+                      width={2000}
+                      height={2000}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="datara-hero-logo-img"
+                    />
                   </h1>
                 </div>
               </HeroItem>
@@ -156,27 +162,7 @@ export default function DataraHome() {
                 </Link>
               </div>
 
-              <StaggerGroup className="space-y-3 border-l border-[#E61C7A]/35 pl-4">
-                {IMPORTANT_DATES.map((item) => (
-                  <StaggerItem key={item.shortDate}>
-                    <div className="datara-living-card flex flex-col sm:flex-row sm:items-center overflow-hidden">
-                      <div className="sm:w-32 shrink-0 border-b sm:border-b-0 sm:border-r border-white/10 bg-[#E61C7A]/20 px-4 py-3 text-center">
-                        <span className="datara-mono-label text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#FF7FC2]">
-                          {item.shortDate}
-                        </span>
-                      </div>
-                      <div className="flex flex-1 items-center justify-between gap-3 px-4 py-3">
-                        <span className="datara-mono-label text-sm sm:text-base font-bold uppercase tracking-wide text-white">
-                          {item.title}
-                        </span>
-                        <span className="datara-mono-label hidden md:inline-block text-[11px] font-bold uppercase text-[#F5E11B]/90">
-                          {item.date}
-                        </span>
-                      </div>
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerGroup>
+              <RoadmapContainer />
             </div>
           </div>
         </RevealSection>

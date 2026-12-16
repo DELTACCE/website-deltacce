@@ -247,7 +247,8 @@ describe('DATARA event poster rendering and visibility gating', () => {
     cleanup();
 
     await visit('/datara');
-    expect(screen.getByText('Pro Show')).toBeInTheDocument();
+    expect(screen.getAllByText('Pro Show').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Department Day')).not.toBeInTheDocument();
     screen.getAllByRole('link').forEach((link) => {
       expect(link).not.toHaveAttribute('href', '/datara/events/department-day');
     });

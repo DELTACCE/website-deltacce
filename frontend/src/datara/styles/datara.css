@@ -317,3 +317,21 @@ html.datara-html {
     scroll-behavior: auto !important;
   }
 }
+
+/* Home Hero Logo: crop transparent 2000x2000 canvas padding cleanly without modifying datara.png */
+.datara-root .datara-hero-logo-wrap {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1920 / 616;
+  overflow: hidden;
+  margin: 0;
+}
+
+.datara-root .datara-hero-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-left: -2%;
+  margin-top: -34.8%;
+  object-fit: contain;
+}
