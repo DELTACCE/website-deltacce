@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
@@ -20,8 +20,23 @@ import EventLogin from './pages/EventLogin';
 import TeamDashboard from './pages/TeamDashboard';
 import EventAdminDashboard from './pages/EventAdminDashboard';
 import Contact from './pages/Contact';
+import DataraRoutes from './datara/routes/DataraRoutes';
 
 function AppContent({ showIntro, setShowIntro }) {
+  const { pathname } = useLocation();
+  const isDataraRoute = pathname === '/datara' || pathname.startsWith('/datara/');
+
+  if (isDataraRoute) {
+    return (
+      <>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/datara/*" element={<DataraRoutes />} />
+        </Routes>
+      </>
+    );
+  }
+
   return (
     <>
       <ScrollToTop />
@@ -48,6 +63,7 @@ function AppContent({ showIntro, setShowIntro }) {
             <Route path="/admin" element={<EventAdminDashboard />} />
             <Route path="/events/:slug/:daySlug" element={<EventDay />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/datara/*" element={<DataraRoutes />} />
             {/* Catch all redirect for old mentor dashboard route */}
             <Route path="/events/:slug/mentor-dashboard" element={<Navigate to="/events/agentic-ai-product-build-sprint/login" replace />} />
           </Routes>
