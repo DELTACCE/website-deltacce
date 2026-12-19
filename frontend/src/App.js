@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import CustomCursor from './components/CustomCursor';
@@ -22,9 +22,38 @@ import EventAdminDashboard from './pages/EventAdminDashboard';
 import Contact from './pages/Contact';
 import DataraRoutes from './datara/routes/DataraRoutes';
 
+const PUBLIC_URL = process.env.PUBLIC_URL || '';
+
+const FAVICON_BY_SITE = {
+  delta: {
+    icon: `${PUBLIC_URL}/assets/delta.png`,
+    touch: `${PUBLIC_URL}/assets/delta.png`,
+    theme: '#000000',
+  },
+  datara: {
+    icon: `${PUBLIC_URL}/assets/datara-icon.png`,
+    touch: `${PUBLIC_URL}/assets/datara-icon-180.png`,
+    theme: '#170C2B',
+  },
+};
+
+function useRouteFavicon(isDataraRoute) {
+  useEffect(() => {
+    const icon = document.querySelector('link[rel="icon"]');
+    const touch = document.querySelector('link[rel="apple-touch-icon"]');
+    const theme = document.querySelector('meta[name="theme-color"]');
+    const favicon = isDataraRoute ? FAVICON_BY_SITE.datara : FAVICON_BY_SITE.delta;
+    if (icon) icon.setAttribute('href', favicon.icon);
+    if (touch) touch.setAttribute('href', favicon.touch);
+    if (theme) theme.setAttribute('content', favicon.theme);
+  }, [isDataraRoute]);
+}
+
 function AppContent({ showIntro, setShowIntro }) {
   const { pathname } = useLocation();
   const isDataraRoute = pathname === '/datara' || pathname.startsWith('/datara/');
+
+  useRouteFavicon(isDataraRoute);
 
   if (isDataraRoute) {
     return (

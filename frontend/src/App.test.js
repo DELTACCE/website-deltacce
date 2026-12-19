@@ -60,6 +60,45 @@ describe('existing DELTA pages still render', () => {
   });
 });
 
+describe('tab icon follows the site', () => {
+  function seedHead() {
+    const icon = document.createElement('link');
+    icon.setAttribute('rel', 'icon');
+    icon.setAttribute('href', '/assets/delta.png');
+    const touch = document.createElement('link');
+    touch.setAttribute('rel', 'apple-touch-icon');
+    touch.setAttribute('href', '/assets/delta.png');
+    const theme = document.createElement('meta');
+    theme.setAttribute('name', 'theme-color');
+    theme.setAttribute('content', '#000000');
+    document.head.append(icon, touch, theme);
+    return () => {
+      icon.remove();
+      touch.remove();
+      theme.remove();
+    };
+  }
+
+  test('/datara swaps the favicon, touch icon and theme colour to DATARA', async () => {
+    const cleanup = seedHead();
+    const { unmount } = await open('/datara');
+    expect(document.querySelector('link[rel="icon"]')).toHaveAttribute('href', '/assets/datara-icon.png');
+    expect(document.querySelector('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/assets/datara-icon-180.png');
+    expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#170C2B');
+    unmount();
+    cleanup();
+  });
+
+  test('the main DELTA site keeps its own favicon', async () => {
+    const cleanup = seedHead();
+    const { unmount } = await open('/');
+    expect(document.querySelector('link[rel="icon"]')).toHaveAttribute('href', '/assets/delta.png');
+    expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
+    unmount();
+    cleanup();
+  });
+});
+
 describe('the DATARA section is mounted inside the app', () => {
   test('/datara shows the DATARA home page with a countdown', async () => {
     const { unmount } = await open('/datara');
