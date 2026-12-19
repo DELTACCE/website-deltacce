@@ -1745,7 +1745,7 @@ export function deleteEnquiry(id) {
 }
 
 // ----------------------------------------------------------------------------
-// 11. AUDIT LOGS (`datara_audit_logs` — READ-ONLY)
+// 11. AUDIT LOGS (`datara_audit_logs` - READ-ONLY)
 // ----------------------------------------------------------------------------
 
 /**
@@ -1782,7 +1782,7 @@ export function listAuditLogs(options = {}) {
 }
 
 // ----------------------------------------------------------------------------
-// 12. ADMIN ALLOWLIST MANAGEMENT (`datara_admins` — PK: `user_id`)
+// 12. ADMIN ALLOWLIST MANAGEMENT (`datara_admins` - PK: `user_id`)
 // ----------------------------------------------------------------------------
 
 /**

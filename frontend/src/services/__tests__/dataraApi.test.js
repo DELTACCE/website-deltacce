@@ -57,7 +57,7 @@ describe('dataraApi event status normalization', () => {
         {
           id: '00000000-0000-4027-8000-000000000109',
           slug: 'seed-test-event-scheduled-due',
-          title: 'SEED TEST EVENT — Scheduled Due',
+          title: 'SEED TEST EVENT - Scheduled Due',
           subtitle: null,
           category: 'general',
           short_description: null,
