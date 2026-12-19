@@ -95,7 +95,7 @@ export default function TeamCard({ member, featured = false }) {
     const driveImageUrl = getDriveImageUrl(member.driveId);
 
     if (!driveImageUrl) {
-      setImgSrc(`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(member.name)}&backgroundColor=0e3061,065964&textColor=f7f1e4`);
+      setImgSrc(`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(member.name)}&backgroundColor=170C2B,087A93&textColor=F3E8CF`);
       return;
     }
 
@@ -104,7 +104,7 @@ export default function TeamCard({ member, featured = false }) {
 
   const handleImageError = () => {
     // Fallback seed avatar in case the Google Drive link fails
-    setImgSrc(`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(member.name)}&backgroundColor=0e3061,065964&textColor=f7f1e4`);
+    setImgSrc(`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(member.name)}&backgroundColor=170C2B,087A93&textColor=F3E8CF`);
   };
 
   return (

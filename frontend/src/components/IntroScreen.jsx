@@ -73,7 +73,7 @@ export default function IntroScreen({ onComplete }) {
                 layout: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
               }}
               className="inline-flex origin-center text-6xl sm:text-7xl md:text-8xl font-extrabold leading-none text-signal shrink-0"
-              style={{ color: '#fe572a' }}
+              style={{ color: '#E6177C' }}
             >
               {"\u03B4"}
             </motion.span>
@@ -87,7 +87,7 @@ export default function IntroScreen({ onComplete }) {
                   exit={{ opacity: 0, x: -20, filter: 'blur(4px)' }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                   className="flex items-center justify-center gap-[0.16em] sm:gap-[0.2em] text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-indigo leading-none tracking-wider"
-                  style={{ color: '#0e3061' }}
+                  style={{ color: '#170C2B' }}
                 >
                   <svg viewBox="0 0 100 100" className="h-[0.82em] w-auto text-indigo shrink-0" fill="currentColor">
                     <path fillRule="evenodd" d="M 20 10 L 80 45 C 85 48, 85 52, 80 55 L 20 90 C 15 93, 10 90, 10 83 L 10 17 C 10 10, 15 7, 20 10 Z M 32 37 L 58 50 L 32 63 Z" />

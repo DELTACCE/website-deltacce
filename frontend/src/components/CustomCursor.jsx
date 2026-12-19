@@ -33,7 +33,14 @@ function hasOrangeBgClass(node) {
     if (cls.includes(':') && !cls.startsWith('sm:') && !cls.startsWith('md:') && !cls.startsWith('lg:')) {
       return false;
     }
-    if (cls === 'bg-signal' || cls.endsWith(':bg-signal') || cls === 'bg-[#fe572a]' || cls === 'bg-[#FE572A]') {
+    if (
+      cls === 'bg-signal' ||
+      cls.endsWith(':bg-signal') ||
+      cls === 'bg-[#fe572a]' ||
+      cls === 'bg-[#FE572A]' ||
+      cls === 'bg-[#E6177C]' ||
+      cls === 'bg-[#e6177c]'
+    ) {
       return true;
     }
     return false;
@@ -49,7 +56,13 @@ function isNodeOrange(node) {
 
   if (node.style && node.style.backgroundColor) {
     const bg = node.style.backgroundColor;
-    if (bg.includes('fe572a') || bg.includes('254, 87, 42') || bg.includes('var(--color-signal)')) {
+    if (
+      bg.includes('fe572a') ||
+      bg.includes('254, 87, 42') ||
+      bg.includes('e6177c') ||
+      bg.includes('230, 23, 124') ||
+      bg.includes('var(--color-signal)')
+    ) {
       return true;
     }
   }

@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    --color-indigo: #0e3061;
-    --color-signal: #fe572a;
-    --color-teal: #065964;
-    --color-ink: #2a2a28;
-    --color-paper: #f7f1e4;
+    --color-indigo: #170C2B;
+    --color-signal: #E6177C;
+    --color-teal: #087A93;
+    --color-ink: #170C2B;
+    --color-paper: #F3E8CF;
   }
 
   html {
@@ -43,12 +43,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f1e4; /* paper */
+  background: #F3E8CF; /* expedition paper */
 }
 ::-webkit-scrollbar-thumb {
-  background: #0e3061; /* indigo */
+  background: #170C2B; /* expedition ink */
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #fe572a; /* signal */
+  background: #E6177C; /* expedition magenta */
 }

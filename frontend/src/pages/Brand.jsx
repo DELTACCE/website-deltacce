@@ -6,11 +6,11 @@ import { Download } from 'lucide-react';
 
 export default function Brand() {
   const brandColors = [
-    { name: "Deep Indigo", hex: "#0e3061", role: "Primary heading text, brand logo mark, navigation anchor base." },
-    { name: "Signal Orange", hex: "#fe572a", role: "Interactive highlights, primary CTAs, hover glows, and node connection vectors." },
-    { name: "Teal Green", hex: "#065964", role: "Secondary labels, structural dividers, numeric tags, and sub-anchors." },
-    { name: "Charcoal Ink", hex: "#2a2a28", role: "Charcoal body copy text, paragraphs, descriptions, and inputs." },
-    { name: "Paper Cream", hex: "#f7f1e4", role: "Primary canvas background, panels, layouts, and cards." }
+    { name: "Expedition Ink", hex: "#170C2B", role: "Primary heading text, brand logo mark, navigation anchor base." },
+    { name: "Expedition Magenta", hex: "#E6177C", role: "Interactive highlights, primary CTAs, hover glows, and node connection vectors." },
+    { name: "Expedition Teal", hex: "#087A93", role: "Secondary labels, structural dividers, numeric tags, and sub-anchors." },
+    { name: "Expedition Ink Body", hex: "#170C2B", role: "Body copy text, paragraphs, descriptions, and inputs." },
+    { name: "Expedition Paper", hex: "#F3E8CF", role: "Primary canvas background, panels, layouts, and cards." }
   ];
 
   const designPrinciples = [
