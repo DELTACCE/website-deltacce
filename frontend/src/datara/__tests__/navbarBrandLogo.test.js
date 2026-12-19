@@ -7,7 +7,7 @@ import DataraNavbar from '../components/DataraNavbar';
 import DataraLayout from '../components/DataraLayout';
 
 describe('DATARA navbar SVG wordmark integration', () => {
-  test('renders accessible brand link to /datara with the SVG logo image and without D’27 badge or old lockup text', () => {
+  test('renders accessible brand link to /datara with the SVG logo image beside the DATARA wordmark text', () => {
     render(
       <MemoryRouter initialEntries={['/datara/events']}>
         <DataraNavbar />
@@ -27,9 +27,9 @@ describe('DATARA navbar SVG wordmark integration', () => {
     expect(logoImg).toHaveAttribute('loading', 'eager');
     expect(logoImg).toHaveAttribute('decoding', 'async');
 
+    expect(within(brandLink).getByText(/DATARA\s*’27/i)).toBeInTheDocument();
     expect(within(header).queryByText(/D’27|D'27/)).not.toBeInTheDocument();
     expect(within(header).queryByText(/Data Science Fest/i)).not.toBeInTheDocument();
-    expect(within(header).queryByText(/DATARA\s*’27/i)).not.toBeInTheDocument();
 
     const navLinks = within(within(header).getByRole('navigation', { name: 'DATARA navigation' })).getAllByRole('link');
     expect(navLinks.map((a) => a.textContent.trim())).toEqual([
