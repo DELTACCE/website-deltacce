@@ -301,7 +301,7 @@ export const events = [
           {
             title: 'Resource Persons',
             type: 'paragraph',
-            items: ['Alen Babu — S3 CSDS', 'Sreehari C M — S3 CSDS']
+            items: ['Alen Babu - S3 CSDS', 'Sreehari C M - S3 CSDS']
           }
         ]
       },

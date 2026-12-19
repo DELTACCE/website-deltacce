@@ -119,7 +119,7 @@ export default function Gallery() {
           {/* Left spacer column on desktop only to match nav width */}
           <div className="hidden md:block w-44 lg:w-52 shrink-0" />
 
-          {/* Content — full width on mobile, right column on desktop */}
+          {/* Content - full width on mobile, right column on desktop */}
           <div className="flex-1 min-w-0 flex flex-col gap-16 md:gap-32">
             {events.map((item) => {
               const sectionId = getGallerySectionId(item.tag);

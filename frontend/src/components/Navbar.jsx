@@ -29,7 +29,7 @@ const MORE_ITEMS = [
   { name: 'Gallery', path: '/gallery', icon: Images }
 ];
 
-// Mobile shows every destination in one flat list — no artificial "More" split.
+// Mobile shows every destination in one flat list - no artificial "More" split.
 const MOBILE_ITEMS = [...NAV_ITEMS, ...MORE_ITEMS];
 
 const COLORS = {
@@ -41,7 +41,7 @@ const COLORS = {
 
 const MOTION = {
   item: { type: 'spring', stiffness: 420, damping: 34 },
-  // Lightweight opacity fade — no transform/spring on the hot mobile path.
+  // Lightweight opacity fade - no transform/spring on the hot mobile path.
   panel: { duration: 0.18, ease: 'easeOut' },
 };
 

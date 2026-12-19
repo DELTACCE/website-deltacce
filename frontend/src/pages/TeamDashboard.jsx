@@ -306,7 +306,7 @@ export default function TeamDashboard() {
                   {"// REGISTERED SPECIFICATION"}
                 </span>
                 <h2 className="text-xl md:text-2xl font-extrabold text-indigo uppercase">
-                  {team.teamName} — Project Brief
+                  {team.teamName} - Project Brief
                 </h2>
               </div>
               {team.mentor && (

@@ -88,7 +88,7 @@ export default function Footer() {
                 <br />
                 Irinjalakuda, Thrissur,
                 <br />
-                Kerala — 680125
+                Kerala - 680125
               </span>
             </li>
             <li className="flex items-center gap-3">
@@ -104,7 +104,7 @@ export default function Footer() {
       {/* Footer Bottom */}
       <div className="max-w-7xl mx-auto pt-8 border-t border-paper/15 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
         <p className="font-heading text-paper/60">
-          © 2026 DELTA — "Connecting the dots, driving the change."
+          © 2026 DELTA - "Connecting the dots, driving the change."
         </p>
       </div>
     </footer>

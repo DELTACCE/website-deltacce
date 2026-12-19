@@ -249,7 +249,7 @@ export default function EventAdminDashboard() {
                           <span className="text-[10px] text-ink/60 font-normal">Team {t.teamNumber}</span>
                         </td>
                         <td className="py-4 px-4 font-heading text-xs text-indigo">
-                          {t.mentor || <span className="text-ink/40">—</span>}
+                          {t.mentor || <span className="text-ink/40">-</span>}
                         </td>
                         <td className="py-4 px-4 text-ink/80 max-w-xs">
                           {t.members.join(', ')}
@@ -277,7 +277,7 @@ export default function EventAdminDashboard() {
                               View GitHub <ExternalLink className="w-3 h-3" />
                             </a>
                           ) : (
-                            <span className="text-ink/40">—</span>
+                            <span className="text-ink/40">-</span>
                           )}
                         </td>
                         <td className="py-4 px-4">
@@ -329,7 +329,7 @@ export default function EventAdminDashboard() {
                               </span>
                             )
                           ) : (
-                            <span className="text-ink/40">—</span>
+                            <span className="text-ink/40">-</span>
                           )}
                         </td>
                         <td className="py-4 px-4">
@@ -343,10 +343,10 @@ export default function EventAdminDashboard() {
                           </a>
                         </td>
                         <td className="py-4 px-4 text-ink/70 font-mono text-[11px]">
-                          {sub && sub.submittedAt ? new Date(sub.submittedAt).toLocaleString() : '—'}
+                          {sub && sub.submittedAt ? new Date(sub.submittedAt).toLocaleString() : '-'}
                         </td>
                         <td className="py-4 px-4 text-ink/70 font-mono text-[11px]">
-                          {sub && sub.updatedAt ? new Date(sub.updatedAt).toLocaleString() : '—'}
+                          {sub && sub.updatedAt ? new Date(sub.updatedAt).toLocaleString() : '-'}
                         </td>
                       </tr>
                     );

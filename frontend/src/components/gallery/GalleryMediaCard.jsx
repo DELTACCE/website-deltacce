@@ -117,7 +117,7 @@ function GalleryMediaVideo({ media, label, scrollRootRef, canAutoplay }) {
           isLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
-      {/* Play affordance — shown when paused. Hidden on hover devices via CSS. */}
+      {/* Play affordance - shown when paused. Hidden on hover devices via CSS. */}
       {!isPlaying && (
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center [@media(hover:hover)_and_(pointer:fine)]:hidden"
@@ -192,7 +192,7 @@ function ImageModal({ src, alt, onClose }) {
         </svg>
       </button>
 
-      {/* Image — centred, constrained so it never bleeds into chrome */}
+      {/* Image - centred, constrained so it never bleeds into chrome */}
       <div
         style={{
           maxWidth: 'min(92vw, 1100px)',
@@ -250,7 +250,7 @@ function GalleryMediaImage({ media, label }) {
       {isModalOpen && (
         <ImageModal
           src={hdUrl}
-          alt={`HD — ${media.alt || label}`}
+          alt={`HD - ${media.alt || label}`}
           onClose={() => setIsModalOpen(false)}
         />
       )}

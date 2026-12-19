@@ -12,7 +12,7 @@ export default function Contact() {
         <span>
           Christ College of Engineering,<br />
           Irinjalakuda, Thrissur,<br />
-          Kerala — 680125
+          Kerala - 680125
         </span>
       ),
       actionLabel: "View on Google Maps",
