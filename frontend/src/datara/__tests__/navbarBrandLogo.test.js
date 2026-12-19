@@ -27,7 +27,7 @@ describe('DATARA navbar SVG wordmark integration', () => {
     expect(logoImg).toHaveAttribute('loading', 'eager');
     expect(logoImg).toHaveAttribute('decoding', 'async');
 
-    expect(within(brandLink).getByText(/DATARA\s*’27/i)).toBeInTheDocument();
+    expect(brandLink).toHaveTextContent(/DATARA\s*’27/i);
     expect(within(header).queryByText(/D’27|D'27/)).not.toBeInTheDocument();
     expect(within(header).queryByText(/Data Science Fest/i)).not.toBeInTheDocument();
 
