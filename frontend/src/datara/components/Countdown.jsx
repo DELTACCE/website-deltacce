@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Brochure-styled Countdown display component.
+ * Departure-board countdown for DATARA '27 Main Day.
  * Props contract: { parts: { days, hours, minutes, seconds }, phase: 'before' | 'during' | 'after' }
  */
 export default function Countdown({
@@ -12,10 +12,10 @@ export default function Countdown({
     return (
       <div
         role="status"
-        className="inline-flex items-center gap-3 border-2 border-[#14091E] bg-[#9AC21E] px-6 py-4 text-[#14091E] shadow-[5px_5px_0_#14091E]"
+        className="inline-flex items-center gap-3 rounded-full border-2 border-[#170C2B] bg-[#A4E22B] px-6 py-4 text-[#170C2B] shadow-[6px_6px_0_#170C2B]"
       >
-        <span className="h-3 w-3 rounded-full bg-[#E61C7A] animate-pulse" aria-hidden="true" />
-        <span className="datara-display text-lg font-extrabold tracking-wide uppercase">
+        <span className="h-3 w-3 animate-pulse rounded-full bg-[#E6177C]" aria-hidden="true" />
+        <span className="datara-display text-base font-extrabold sm:text-lg">
           DATARA ’27 Main Day is Live Now!
         </span>
       </div>
@@ -26,9 +26,9 @@ export default function Countdown({
     return (
       <div
         role="status"
-        className="inline-flex items-center gap-3 border-2 border-[#14091E] bg-white px-6 py-4 text-[#14091E] shadow-[5px_5px_0_#14091E]"
+        className="inline-flex items-center gap-3 rounded-2xl border-2 border-[#170C2B] bg-[#FFF8E6] px-6 py-4 text-[#170C2B] shadow-[6px_6px_0_#170C2B]"
       >
-        <span className="datara-display text-base font-bold">
+        <span className="datara-display text-sm font-bold sm:text-base">
           DATARA ’27 Main Day has concluded. Thank you for being part of it.
         </span>
       </div>
@@ -43,16 +43,20 @@ export default function Countdown({
   ];
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" aria-label="Countdown to Main Day">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" aria-label="Countdown to Main Day">
       {units.map((unit) => (
         <div
           key={unit.label}
-          className="border-2 border-[#14091E] bg-white px-4 py-4 text-center shadow-[4px_4px_0_#14091E]"
+          className="relative overflow-hidden rounded-[18px] border-2 border-[#170C2B] bg-[#170C2B] px-4 py-4 text-center shadow-[6px_6px_0_#E6177C]"
         >
-          <div className="datara-display text-3xl sm:text-4xl font-extrabold text-[#5B1E84] tabular-nums">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-[#0A0415]"
+          />
+          <div className="datara-display text-3xl font-extrabold tabular-nums text-[#FFE02E] sm:text-4xl">
             {String(unit.value ?? 0).padStart(2, '0')}
           </div>
-          <div className="datara-mono-label mt-1 text-xs font-extrabold uppercase tracking-widest text-[#E61C7A]">
+          <div className="datara-mono-label mt-1 text-[11px] uppercase tracking-[0.16em] text-[#A4E22B]">
             {unit.label}
           </div>
         </div>

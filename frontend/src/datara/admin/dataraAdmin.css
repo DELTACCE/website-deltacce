@@ -1,42 +1,42 @@
 /* ==========================================================================
-   DATARA '27 Admin Workspace — Scoped Operational Styles & Light/Dark Tokens
+   DATARA '27 Admin Workspace - Scoped Operational Styles & Light/Dark Tokens
    Strictly scoped to .datara-admin-shell so public DATARA pages are unaffected.
    ========================================================================== */
 
 .datara-admin-shell {
-  --da-bg: #f6f3fa;
+  --da-bg: #F3E8CF;
   --da-surface: #ffffff;
-  --da-surface-alt: #faf7fd;
-  --da-surface-subtle: #eae5f0;
-  --da-text: #14091e;
-  --da-muted: #574864;
-  --da-accent: #5b1e84;
-  --da-border: #14091e;
-  --da-border-soft: #e5dfec;
-  --da-shadow: #14091e;
-  --da-sidebar-bg: #14091e;
-  --da-table-head-bg: #14091e;
+  --da-surface-alt: #F8EEDA;
+  --da-surface-subtle: #E9DAB4;
+  --da-text: #170C2B;
+  --da-muted: #5A4D6B;
+  --da-accent: #5E1A93;
+  --da-border: #170C2B;
+  --da-border-soft: #E9DAB4;
+  --da-shadow: #170C2B;
+  --da-sidebar-bg: #170C2B;
+  --da-table-head-bg: #170C2B;
   --da-table-head-text: #ffffff;
-  --da-table-row-hover: #faf7fd;
-  --da-table-mobile-th: #f3edf9;
+  --da-table-row-hover: #F8EEDA;
+  --da-table-mobile-th: #F0E3C4;
   --da-input-bg: #ffffff;
   --da-input-invalid-bg: #fff5f9;
-  --da-danger-text: #c41264;
+  --da-danger-text: #B30F63;
   --da-danger-bg-hover: #fff5f9;
   --da-alert-error-bg: #fff5f9;
   --da-alert-error-text: #7a093c;
-  --da-alert-error-border: #c41264;
+  --da-alert-error-border: #B30F63;
   --da-alert-success-bg: #f7fee7;
   --da-alert-success-text: #365314;
   --da-alert-success-border: #3f6212;
   --da-alert-warn-bg: #fffbeb;
   --da-alert-warn-text: #78350f;
   --da-alert-warn-border: #b45309;
-  --da-alert-info-bg: #f5effb;
-  --da-alert-info-text: #3d105e;
-  --da-alert-info-border: #5b1e84;
-  --da-code-bg: #14091e;
-  --da-code-text: #f5e11b;
+  --da-alert-info-bg: #F0E3C4;
+  --da-alert-info-text: #3A1260;
+  --da-alert-info-border: #5E1A93;
+  --da-code-bg: #170C2B;
+  --da-code-text: #FFE02E;
 
   color-scheme: light;
   background-color: var(--da-bg);
@@ -45,28 +45,28 @@
 }
 
 .datara-admin-shell[data-datara-admin-theme='dark'] {
-  --da-bg: #0f0817;
+  --da-bg: #170C2B;
   --da-surface: #1a1026;
-  --da-surface-alt: #241734;
+  --da-surface-alt: #241638;
   --da-surface-subtle: #2e1f42;
-  --da-text: #f7f3fc;
+  --da-text: #FFF7E6;
   --da-muted: #c6b7d8;
-  --da-accent: #f5e11b;
+  --da-accent: #FFE02E;
   --da-border: #6e4e96;
   --da-border-soft: #3a2752;
   --da-shadow: #06030a;
   --da-sidebar-bg: #0a0511;
   --da-table-head-bg: #26163b;
-  --da-table-head-text: #f5e11b;
-  --da-table-row-hover: #241734;
+  --da-table-head-text: #FFE02E;
+  --da-table-row-hover: #241638;
   --da-table-mobile-th: #2b1a40;
   --da-input-bg: #120b1c;
   --da-input-invalid-bg: #361224;
-  --da-danger-text: #ff86b8;
+  --da-danger-text: #FF6FB0;
   --da-danger-bg-hover: #3b1227;
   --da-alert-error-bg: #3b1227;
   --da-alert-error-text: #ffd0e3;
-  --da-alert-error-border: #e61c7a;
+  --da-alert-error-border: #E6177C;
   --da-alert-success-bg: #1b2f10;
   --da-alert-success-text: #d9f99d;
   --da-alert-success-border: #84cc16;
@@ -77,7 +77,7 @@
   --da-alert-info-text: #ead7ff;
   --da-alert-info-border: #a855f7;
   --da-code-bg: #09040f;
-  --da-code-text: #f5e11b;
+  --da-code-text: #FFE02E;
 
   color-scheme: dark;
 }
@@ -147,15 +147,15 @@
 }
 
 .da-btn-primary {
-  background-color: #f5e11b;
-  color: #14091e;
+  background-color: #FFE02E;
+  color: #170C2B;
   border: 2px solid var(--da-border);
   box-shadow: 3px 3px 0 var(--da-shadow);
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .da-btn-primary:hover:not(:disabled) {
-  background-color: #e61c7a;
+  background-color: #E6177C;
   color: #ffffff;
 }
 
@@ -176,8 +176,8 @@
 }
 
 .da-btn-icon:hover:not(:disabled) {
-  background-color: #f5e11b;
-  color: #14091e;
+  background-color: #FFE02E;
+  color: #170C2B;
 }
 
 .da-alert-error {
@@ -229,23 +229,23 @@
 
 .datara-admin-shell[data-datara-admin-theme='dark'] .datara-status-card .animate-spin {
   border-color: var(--da-surface-subtle);
-  border-top-color: #e61c7a;
+  border-top-color: #E6177C;
 }
 
 /* Preserve light public surface inside Event Builder Draft Preview regardless of Admin Light/Dark theme */
 .datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas {
-  background-color: #fffdf7;
-  color: #14091e;
+  background-color: #F3E8CF;
+  color: #170C2B;
 }
 
 .datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card {
   background-color: rgba(234, 229, 240, 0.45);
   border-color: rgba(72, 17, 109, 0.25);
-  color: #171717;
+  color: #170C2B;
 }
 
 .datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card h3 {
-  color: #171717;
+  color: #170C2B;
 }
 
 .datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card p {
@@ -254,7 +254,7 @@
 
 .datara-admin-shell[data-datara-admin-theme='dark'] .datara-builder-preview-canvas .datara-status-card .rounded-full {
   background-color: rgba(72, 17, 109, 0.1);
-  color: #48116d;
+  color: #5E1A93;
 }
 
 /* Accessible modal top-layer scroll containment per Modern Web Guidance */
@@ -371,7 +371,7 @@
   background-color: var(--da-input-invalid-bg);
 }
 
-/* Shared Search Input — higher specificity prevents padding cascade override */
+/* Shared Search Input - higher specificity prevents padding cascade override */
 .datara-admin-search-box {
   position: relative;
   display: flex;
@@ -490,4 +490,86 @@
   .datara-admin-table tbody td:last-child {
     border-bottom: 0;
   }
+}
+
+/* ==========================================================================
+   Expedition re-theme (beyond the palette remap): station-sign typography,
+   pill controls, ticket chrome and perforated dividers across the workspace.
+   ========================================================================== */
+
+.datara-admin-shell {
+  font-family: var(--font-body);
+}
+
+.datara-admin-shell h1,
+.datara-admin-shell h2,
+.datara-admin-shell h3,
+.datara-admin-shell h4,
+.datara-admin-shell h5,
+.datara-admin-shell h6 {
+  font-family: var(--font-disp);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.da-btn-primary,
+.da-btn-secondary,
+.da-btn-danger,
+.da-btn-icon {
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.da-card {
+  border-radius: 20px;
+}
+
+.da-panel {
+  border-radius: 16px;
+}
+
+.da-inset {
+  border-radius: 14px;
+}
+
+.da-subtle-pill {
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.da-header {
+  background-color: var(--da-surface);
+}
+
+.datara-admin-input,
+.datara-admin-select,
+.datara-admin-textarea {
+  border-radius: 12px;
+  font-family: var(--font-body);
+}
+
+.datara-admin-table thead th {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+.datara-admin-dialog[open],
+.datara-admin-dialog:modal {
+  border-radius: 20px;
+}
+
+.datara-admin-shell .datara-mono-label {
+  font-family: var(--font-mono);
+}
+
+/* Perforated divider between stacked admin sections, like a torn ticket stub */
+.datara-admin-shell .da-section-divider {
+  border-top: 2px dashed var(--da-border-soft);
 }

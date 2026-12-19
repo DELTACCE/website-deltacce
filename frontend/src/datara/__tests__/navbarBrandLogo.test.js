@@ -21,9 +21,9 @@ describe('DATARA navbar SVG wordmark integration', () => {
     // Presentational img inside labelled link: use hidden: true so empty-alt img is inspected cleanly
     const logoImg = within(brandLink).getByRole('presentation', { hidden: true });
     expect(logoImg).toHaveAttribute('alt', '');
-    expect(logoImg).toHaveAttribute('src', expect.stringMatching(/datara-wordmark/));
-    expect(logoImg).toHaveAttribute('width', '1600');
-    expect(logoImg).toHaveAttribute('height', '222');
+    expect(logoImg).toHaveAttribute('src', expect.stringMatching(/datara-icon/));
+    expect(logoImg).toHaveAttribute('width', '320');
+    expect(logoImg).toHaveAttribute('height', '320');
     expect(logoImg).toHaveAttribute('loading', 'eager');
     expect(logoImg).toHaveAttribute('decoding', 'async');
 
@@ -33,7 +33,7 @@ describe('DATARA navbar SVG wordmark integration', () => {
 
     const navLinks = within(within(header).getByRole('navigation', { name: 'DATARA navigation' })).getAllByRole('link');
     expect(navLinks.map((a) => a.textContent.trim())).toEqual([
-      'Home', 'About', 'Events', 'Schedule', 'Team', 'Contact',
+      'Home', 'About', 'Events', 'Schedule', 'Team', 'Contact', 'Partner',
     ]);
   });
 

@@ -7,8 +7,8 @@ export default function EventPoster({ src, alt, title }) {
   if (!src) return null;
 
   return (
-    <figure className="datara-card overflow-hidden bg-[#14091E]">
-      <div className="flex justify-center bg-[#14091E]">
+    <figure className="datara-card overflow-hidden bg-[#170C2B]">
+      <div className="flex justify-center bg-[#170C2B]">
         <img
           src={src}
           alt={alt || `${title || 'Event'} poster`}

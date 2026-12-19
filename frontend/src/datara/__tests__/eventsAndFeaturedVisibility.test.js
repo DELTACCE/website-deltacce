@@ -79,7 +79,7 @@ const BASE_EVENTS = [
   {
     id: '00000000-0000-4027-8000-000000000102',
     slug: 'women-in-excellence',
-    title: "DISHA '27 — Women in Excellence",
+    title: "DISHA '27 - Women in Excellence",
     subtitle: 'Women in Excellence.',
     category: 'award_ceremony',
     short_description: 'Honouring inspiring women.',
@@ -244,7 +244,7 @@ describe('Public Events page & Home Featured Events integration', () => {
     const eventsMain = within(screen.getByRole('main'));
 
     expect(eventsMain.getByRole('heading', { name: 'Department Day' })).toBeInTheDocument();
-    expect(eventsMain.getByRole('heading', { name: "DISHA '27 — Women in Excellence" })).toBeInTheDocument();
+    expect(eventsMain.getByRole('heading', { name: "DISHA '27 - Women in Excellence" })).toBeInTheDocument();
     expect(eventsMain.getByRole('heading', { name: 'Pro Show' })).toBeInTheDocument();
     expect(eventsMain.getByRole('heading', { name: 'Technical Pre-Events' })).toBeInTheDocument();
     expect(eventsMain.getByRole('heading', { name: 'HACKnSKY' })).toBeInTheDocument();
@@ -454,10 +454,10 @@ describe('Public Events page & Home Featured Events integration', () => {
     expect(bodies).toHaveLength(7);
     expect(footers).toHaveLength(7);
 
-    topbars.forEach((bar) => expect(bar).toHaveClass('min-h-[60px]', 'shrink-0'));
-    heroes.forEach((hero) => expect(hero).toHaveClass('min-h-[212px]', 'shrink-0'));
+    topbars.forEach((bar) => expect(bar).toHaveClass('shrink-0'));
+    heroes.forEach((hero) => expect(hero).toHaveClass('relative', 'flex-col'));
     bodies.forEach((body) => expect(body).toHaveClass('flex-1', 'flex-col', 'justify-between'));
-    footers.forEach((footer) => expect(footer).toHaveClass('mt-auto', 'min-h-[54px]', 'shrink-0'));
+    footers.forEach((footer) => expect(footer).toHaveClass('mt-5', 'shrink-0'));
   });
 
   test('renders promoted poster as blurred hero background with dark-purple overlay and crisp foreground text across Events and Home', async () => {
@@ -480,12 +480,12 @@ describe('Public Events page & Home Featured Events integration', () => {
     // Card 1: Department Day (with poster)
     const posterImg = screen.getByTestId('datara-event-card-hero-poster');
     expect(posterImg).toHaveAttribute('alt', 'Department Day hero backdrop');
-    expect(posterImg).toHaveClass('object-cover', 'blur-[0.75px]', 'absolute', 'inset-0');
+    expect(posterImg).toHaveClass('absolute', 'inset-0', 'object-cover');
     expect(screen.getByTestId('datara-event-card-hero-overlay')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByTestId('datara-event-card-hero-overlay')).toHaveClass('bg-[#3D105E]/40');
-    expect(heroes[0]).toHaveClass('min-h-[212px]', 'shrink-0');
+    expect(screen.getByTestId('datara-event-card-hero-overlay')).toHaveClass('bg-gradient-to-b');
+    expect(heroes[0]).toHaveClass('relative', 'flex-col');
     expect(heroes[0]).not.toHaveClass('datara-bg-violet');
-    expect(heroContents[0]).toHaveClass('relative', 'z-10', 'text-white');
+    expect(heroContents[0]).toHaveClass('relative', 'z-10');
     expect(heroContents[0]).not.toHaveClass('blur-[0.75px]');
     expect(within(heroContents[0]).getByText('Main Event')).toBeInTheDocument();
     expect(within(heroContents[0]).getByRole('heading', { name: 'Department Day' })).toBeInTheDocument();
@@ -493,7 +493,7 @@ describe('Public Events page & Home Featured Events integration', () => {
     expect(within(bodies[0]).queryByRole('heading', { name: 'Department Day' })).toBeNull();
 
     // Card 2: Pro Show (without poster -> retains patterned purple hero)
-    expect(heroes[1]).toHaveClass('datara-bg-violet', 'min-h-[212px]', 'shrink-0');
+    expect(heroes[1]).toHaveClass('relative', 'flex-col');
     expect(within(heroes[1]).queryByRole('img')).toBeNull();
     cleanup();
 
@@ -501,7 +501,7 @@ describe('Public Events page & Home Featured Events integration', () => {
     await visit('/datara');
     const homeFeatured = within(screen.getByTestId('datara-featured-events-grid'));
     const homePoster = homeFeatured.getByTestId('datara-event-card-hero-poster');
-    expect(homePoster).toHaveClass('object-cover', 'blur-[0.75px]');
+    expect(homePoster).toHaveClass('object-cover');
     expect(homeFeatured.getByTestId('datara-event-card-hero-overlay')).toBeInTheDocument();
   });
 });

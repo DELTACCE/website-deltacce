@@ -11,7 +11,7 @@ import { filterFeaturedEvents, toEventCard } from '../selectors/events';
  *
  * When `cards` is omitted (standard mode used by Events and Home), every
  * published event returned by `useEvents()` is eligible and converted via
- * `toEventCard`—without restricting to a hardcoded slug allowlist.
+ * `toEventCard` - without restricting to a hardcoded slug allowlist.
  *
  * When `featuredOnly` is true (Home page Featured Events section), only
  * published events with `featured === true` (`is_featured` in Supabase) appear.

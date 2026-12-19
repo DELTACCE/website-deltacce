@@ -16,7 +16,7 @@ export const LEGACY_CUSTOM_PAGE_REGISTRY = Object.freeze({
   },
   'women-in-excellence': {
     type: 'flagship_custom',
-    label: "DISHA '27 — Women in Excellence (Dedicated Custom Page)",
+    label: "DISHA '27 - Women in Excellence (Dedicated Custom Page)",
     componentName: 'WomenInExcellence',
   },
   proshow: {

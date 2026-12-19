@@ -17,7 +17,7 @@ function CompetitionCard({ competition }) {
     <article className="datara-card group w-full sm:w-[calc((100%_-_1.5rem)/2)] lg:w-[calc((100%_-_3rem)/3)] flex flex-col justify-between overflow-hidden bg-white">
       <div>
         {competition.posterUrl ? (
-          <div className="border-b-2 border-[#14091E] bg-[#14091E] aspect-[16/9] overflow-hidden">
+          <div className="border-b-2 border-[#170C2B] bg-[#170C2B] aspect-[16/9] overflow-hidden">
             <img
               src={competition.posterUrl}
               alt={competition.posterAlt || `${competition.title} poster`}
@@ -25,13 +25,13 @@ function CompetitionCard({ competition }) {
             />
           </div>
         ) : (
-          <div className="border-b-2 border-[#14091E] datara-bg-violet px-5 py-7 flex flex-col justify-end min-h-[140px]">
+          <div className="border-b-2 border-[#170C2B] datara-bg-violet px-5 py-7 flex flex-col justify-end min-h-[140px]">
             {competition.competitionType && (
-              <span className="datara-mono-label inline-block self-start bg-[#E61C7A] border border-[#14091E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white mb-2">
+              <span className="datara-mono-label inline-block self-start bg-[#E6177C] border border-[#170C2B] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white mb-2">
                 {competition.competitionType}
               </span>
             )}
-            <h2 className="datara-display text-2xl font-extrabold text-[#F5E11B] leading-tight break-words">
+            <h2 className="datara-display text-2xl font-extrabold text-[#FFE02E] leading-tight break-words">
               {competition.title}
             </h2>
           </div>
@@ -41,41 +41,41 @@ function CompetitionCard({ competition }) {
           {competition.posterUrl && (
             <div className="space-y-1.5">
               {competition.competitionType && (
-                <span className="datara-mono-label inline-block bg-[#E61C7A] border border-[#14091E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                <span className="datara-mono-label inline-block bg-[#E6177C] border border-[#170C2B] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
                   {competition.competitionType}
                 </span>
               )}
-              <h2 className="datara-display text-xl font-extrabold text-[#14091E] leading-tight break-words">
+              <h2 className="datara-display text-xl font-extrabold text-[#170C2B] leading-tight break-words">
                 {competition.title}
               </h2>
             </div>
           )}
 
           {competition.shortDescription && (
-            <p className="text-sm leading-relaxed text-[#574864] break-words">
+            <p className="text-sm leading-relaxed text-[#5A4D6B] break-words">
               {competition.shortDescription}
             </p>
           )}
 
           {(scheduleParts.length > 0 || competition.venue) && (
-            <dl className="pt-1 space-y-1.5 text-xs font-semibold text-[#574864]">
+            <dl className="pt-1 space-y-1.5 text-xs font-semibold text-[#5A4D6B]">
               {competition.dateDisplay && (
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <Calendar className="h-3.5 w-3.5 text-[#E6177C] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Date</dt>
                   <dd className="break-words">{competition.dateDisplay}</dd>
                 </div>
               )}
               {competition.timeDisplay && (
                 <div className="flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <Clock className="h-3.5 w-3.5 text-[#E6177C] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Time</dt>
                   <dd className="break-words">{competition.timeDisplay}</dd>
                 </div>
               )}
               {competition.venue && (
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-[#E6177C] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Venue</dt>
                   <dd className="break-words">{competition.venue}</dd>
                 </div>
@@ -85,10 +85,10 @@ function CompetitionCard({ competition }) {
         </div>
       </div>
 
-      <div className="px-5 sm:px-6 pb-5 pt-3 border-t-2 border-[#14091E]/10 flex items-center justify-between">
+      <div className="px-5 sm:px-6 pb-5 pt-3 border-t-2 border-[#170C2B]/10 flex items-center justify-between">
         <Link
           to={competition.route}
-          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A] transition-colors"
+          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C] transition-colors"
         >
           View Details
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -202,7 +202,7 @@ export default function CardDetailPageEditor({
       {/* Detail Page Hero Banners for this card */}
       <div className="da-panel rounded-lg p-4 space-y-3">
         <p className="da-muted text-xs font-extrabold uppercase tracking-wider">
-          Detail Page Hero Banners (Optional — falls back to card poster if omitted)
+          Detail Page Hero Banners (Optional - falls back to card poster if omitted)
         </p>
         <div className="grid gap-3 lg:grid-cols-2">
           <MediaSlotManager
@@ -255,7 +255,7 @@ export default function CardDetailPageEditor({
                     onDrop={() => handleDropOn(idx)}
                     className={`rounded-lg border p-3 transition-colors ${
                       isSelected
-                        ? 'border-[#5B1E84] bg-[#F5E11B]/20 ring-2 ring-[#5B1E84]/30'
+                        ? 'border-[#5E1A93] bg-[#FFE02E]/20 ring-2 ring-[#5E1A93]/30'
                         : 'da-card'
                     }`}
                   >
@@ -366,7 +366,7 @@ export default function CardDetailPageEditor({
                 type="button"
                 disabled={disabled}
                 onClick={() => handleAddSection(lib)}
-                className="da-card rounded-lg p-3.5 text-left hover:border-[#E61C7A] disabled:opacity-45"
+                className="da-card rounded-lg p-3.5 text-left hover:border-[#E6177C] disabled:opacity-45"
               >
                 <span className="da-accent text-[10px] font-extrabold uppercase tracking-wider">
                   {lib.category}

@@ -26,7 +26,7 @@ export default function GalleryGrid({ images = [], onOpen }) {
             key={image.id || index}
             type="button"
             onClick={() => onOpen && onOpen(image, index)}
-            className="group relative overflow-hidden rounded-2xl border border-[#48116D]/15 bg-[#EAE5F0] aspect-[4/3] text-left focus-visible:ring-2 focus-visible:ring-[#D81B81]"
+            className="group relative overflow-hidden rounded-2xl border border-[#5E1A93]/15 bg-[#E9DAB4] aspect-[4/3] text-left focus-visible:ring-2 focus-visible:ring-[#E6177C]"
             aria-label={`Open image: ${image.alt || image.title || `Gallery photo ${index + 1}`}`}
           >
             <img
@@ -35,8 +35,8 @@ export default function GalleryGrid({ images = [], onOpen }) {
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end p-4">
-              <span className="text-sm font-semibold text-[#FAF8F5]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#170C2B]/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end p-4">
+              <span className="text-sm font-semibold text-[#F8EEDA]">
                 {image.title || image.alt}
               </span>
             </div>

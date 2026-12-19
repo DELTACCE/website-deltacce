@@ -59,13 +59,13 @@ export default function PublishedEventGate({ slug, children }) {
     return (
       <DataraLayout>
         <section className="mx-auto max-w-3xl px-4 sm:px-6 py-24 text-center">
-          <p className="datara-mono-label text-xs font-extrabold uppercase tracking-widest text-[#E61C7A] mb-3">
+          <p className="datara-mono-label text-xs font-extrabold uppercase tracking-widest text-[#E6177C] mb-3">
             Unavailable
           </p>
-          <h1 className="datara-display text-4xl font-extrabold text-[#14091E] mb-4">
+          <h1 className="datara-display text-4xl font-extrabold text-[#170C2B] mb-4">
             Event Not Available
           </h1>
-          <p className="text-base text-[#574864] mb-8">
+          <p className="text-base text-[#5A4D6B] mb-8">
             This event is not currently published or does not exist.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">

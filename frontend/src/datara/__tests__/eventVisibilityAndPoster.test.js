@@ -193,7 +193,7 @@ describe('DATARA event poster rendering and visibility gating', () => {
       'src',
       'https://local.supabase.test/storage/v1/object/public/datara-public-media/events/00000000-0000-4027-8000-000000000101/poster/acd4754e-b061-4e54-9767-7a2a2429522c.png'
     );
-    expect(screen.getAllByRole('img')).toHaveLength(1);
+    expect(within(screen.getByRole('main')).getAllByRole('img')).toHaveLength(1);
   });
 
   test('renders promoted poster on /datara/events/department-day when published', async () => {
@@ -223,7 +223,7 @@ describe('DATARA event poster rendering and visibility gating', () => {
 
     await visit('/datara/events/proshow');
     expect(screen.getByRole('heading', { level: 1, name: 'Pro Show' })).toBeInTheDocument();
-    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(within(screen.getByRole('main')).queryByRole('img')).not.toBeInTheDocument();
   });
 
   test('hides unpublished Department Day across /datara/events/department-day, /datara/events, /datara, and /datara/registration redirect', async () => {
@@ -248,7 +248,10 @@ describe('DATARA event poster rendering and visibility gating', () => {
 
     await visit('/datara');
     expect(screen.getAllByText('Pro Show').length).toBeGreaterThan(0);
-    expect(screen.queryByText('Department Day')).not.toBeInTheDocument();
+    // Static editorial copy (tapes, flight plan) may name the day; the live
+    // listings must never surface an unpublished event.
+    expect(within(screen.getByTestId('datara-featured-events-grid')).queryByText('Department Day')).not.toBeInTheDocument();
+    expect(within(screen.getByLabelText('Festival Roadmap')).queryByText('Department Day')).not.toBeInTheDocument();
     screen.getAllByRole('link').forEach((link) => {
       expect(link).not.toHaveAttribute('href', '/datara/events/department-day');
     });

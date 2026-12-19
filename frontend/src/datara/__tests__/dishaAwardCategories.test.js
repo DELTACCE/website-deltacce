@@ -61,7 +61,7 @@ const { supabase } = require('../../lib/supabaseClient');
 const PUBLISHED_DISHA_EVENT = {
   id: '00000000-0000-4027-8000-000000000102',
   slug: 'women-in-excellence',
-  title: "DISHA '27 — Women in Excellence",
+  title: "DISHA '27 - Women in Excellence",
   category: 'award_ceremony',
   short_description: 'Award ceremony honouring inspiring women.',
   description: 'Award ceremony honouring inspiring women.',

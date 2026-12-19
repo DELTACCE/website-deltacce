@@ -48,7 +48,7 @@ export default function EventHeroBanner({ event, title }) {
   let imgClassName = 'block h-auto w-full object-contain';
   if (portraitUrl && desktopIsPoster) {
     imgClassName =
-      'block h-auto max-h-[720px] w-full object-contain sm:max-h-[540px] sm:bg-[#14091E]';
+      'block h-auto max-h-[720px] w-full object-contain sm:max-h-[540px] sm:bg-[#170C2B]';
   } else if (portraitUrl) {
     imgClassName = 'block h-auto max-h-[720px] w-full object-contain sm:max-h-none';
   }

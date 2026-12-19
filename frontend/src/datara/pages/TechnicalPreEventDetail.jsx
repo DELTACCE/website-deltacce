@@ -75,7 +75,7 @@ function CompetitionDetailBody({ competition }) {
       <div>
         <Link
           to="/datara/events/pre-events"
-          className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+          className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to Technical Pre-Events
@@ -85,11 +85,11 @@ function CompetitionDetailBody({ competition }) {
       {/* A. Hero */}
       <header className="space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="datara-mono-label inline-block border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#14091E]">
+          <span className="datara-mono-label inline-block border-2 border-[#170C2B] bg-[#E6177C] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#170C2B]">
             {competition.competitionType || 'Technical Pre-Event'}
           </span>
           {(competition.dateDisplay || competition.timeDisplay) && (
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E6177C]">
               {[competition.dateDisplay, competition.timeDisplay].filter(Boolean).join(' · ')}
             </span>
           )}
@@ -106,34 +106,34 @@ function CompetitionDetailBody({ competition }) {
         {(competition.dateDisplay || competition.timeDisplay || competition.venue) && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {competition.dateDisplay && (
-              <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+              <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Date</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#171717] break-words">
+                <div className="mt-1 font-semibold text-[#170C2B] break-words">
                   {competition.dateDisplay}
                 </div>
               </div>
             )}
             {competition.timeDisplay && (
-              <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+              <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Time</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#171717] break-words">
+                <div className="mt-1 font-semibold text-[#170C2B] break-words">
                   {competition.timeDisplay}
                 </div>
               </div>
             )}
             {competition.venue && (
-              <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+              <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Venue</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#171717] break-words">
+                <div className="mt-1 font-semibold text-[#170C2B] break-words">
                   {competition.venue}
                 </div>
               </div>
@@ -165,17 +165,17 @@ function CompetitionDetailBody({ competition }) {
           />
           <div className="datara-card bg-white p-6 sm:p-8 space-y-5">
             {competition.description && (
-              <p className="text-base leading-relaxed text-[#574864] whitespace-pre-line break-words">
+              <p className="text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
                 {competition.description}
               </p>
             )}
             {competition.highlights && (
-              <div className={competition.description ? 'border-t border-[#48116D]/15 pt-4' : ''}>
-                <h3 className="datara-mono-label flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#48116D] mb-2">
-                  <Sparkles className="h-3.5 w-3.5 text-[#E61C7A]" aria-hidden="true" />
+              <div className={competition.description ? 'border-t border-[#5E1A93]/15 pt-4' : ''}>
+                <h3 className="datara-mono-label flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] mb-2">
+                  <Sparkles className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
                   Highlights
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line break-words">
+                <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
                   {competition.highlights}
                 </p>
               </div>
@@ -194,12 +194,12 @@ function CompetitionDetailBody({ competition }) {
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {infoItems.map(({ label, value, icon: Icon }) => (
-              <div key={label} className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+              <div key={label} className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{label}</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#171717] break-words">{value}</div>
+                <div className="mt-1 font-semibold text-[#170C2B] break-words">{value}</div>
               </div>
             ))}
           </div>
@@ -216,20 +216,20 @@ function CompetitionDetailBody({ competition }) {
           />
           <div className="datara-card bg-white p-6 sm:p-8 space-y-5">
             {competition.rulesAndGuidelines && (
-              <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line break-words">
+              <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
                 {competition.rulesAndGuidelines}
               </p>
             )}
             {competition.participationInstructions && (
               <div
                 className={
-                  competition.rulesAndGuidelines ? 'border-t border-[#48116D]/15 pt-4' : ''
+                  competition.rulesAndGuidelines ? 'border-t border-[#5E1A93]/15 pt-4' : ''
                 }
               >
-                <h3 className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#48116D] mb-2">
+                <h3 className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] mb-2">
                   Participation Instructions
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line break-words">
+                <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
                   {competition.participationInstructions}
                 </p>
               </div>
@@ -238,14 +238,14 @@ function CompetitionDetailBody({ competition }) {
               <div
                 className={
                   competition.rulesAndGuidelines || competition.participationInstructions
-                    ? 'border-t border-[#48116D]/15 pt-4'
+                    ? 'border-t border-[#5E1A93]/15 pt-4'
                     : ''
                 }
               >
-                <h3 className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#48116D] mb-2">
+                <h3 className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] mb-2">
                   Additional Details
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line break-words">
+                <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
                   {competition.additionalDetails}
                 </p>
               </div>
@@ -264,10 +264,10 @@ function CompetitionDetailBody({ competition }) {
           />
           <div className="datara-card bg-white p-6 sm:p-8">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5E11B] border-2 border-[#14091E] text-[#14091E]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFE02E] border-2 border-[#170C2B] text-[#170C2B]">
                 <Trophy className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line break-words">
+              <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
                 {competition.prizeInfo}
               </p>
             </div>
@@ -285,15 +285,15 @@ function CompetitionDetailBody({ competition }) {
           />
           <div className="datara-card bg-white p-6 sm:p-8 space-y-4">
             {competition.deadlineDisplay && (
-              <div className="text-sm font-semibold text-[#171717]">
-                <span className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#D81B81] mr-2">
+              <div className="text-sm font-semibold text-[#170C2B]">
+                <span className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#E6177C] mr-2">
                   Deadline:
                 </span>
                 <span>{competition.deadlineDisplay}</span>
               </div>
             )}
             {competition.registrationInstructions && (
-              <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line break-words">
+              <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
                 {competition.registrationInstructions}
               </p>
             )}
@@ -321,19 +321,19 @@ function CompetitionDetailBody({ competition }) {
             eyebrow="Queries"
             title="Contact Coordinator"
           />
-          <div className="datara-card bg-white p-6 space-y-2.5 text-sm text-[#171717]">
+          <div className="datara-card bg-white p-6 space-y-2.5 text-sm text-[#170C2B]">
             {competition.coordinatorName && (
-              <div className="flex items-center gap-2 font-bold text-[#14091E]">
-                <User className="h-4 w-4 text-[#48116D] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-bold text-[#170C2B]">
+                <User className="h-4 w-4 text-[#5E1A93] shrink-0" aria-hidden="true" />
                 <span>{competition.coordinatorName}</span>
               </div>
             )}
             {competition.coordinatorEmail && (
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#E6177C] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${competition.coordinatorEmail}`}
-                  className="font-medium text-[#5B1E84] hover:text-[#E61C7A] underline break-all"
+                  className="font-medium text-[#5E1A93] hover:text-[#E6177C] underline break-all"
                 >
                   {competition.coordinatorEmail}
                 </a>
@@ -386,13 +386,13 @@ function TechnicalPreEventDetailContent({ liveEvent, slug }) {
     return (
       <DataraLayout>
         <section className="mx-auto max-w-3xl px-4 sm:px-6 py-24 text-center">
-          <p className="datara-mono-label text-xs font-extrabold uppercase tracking-widest text-[#E61C7A] mb-3">
+          <p className="datara-mono-label text-xs font-extrabold uppercase tracking-widest text-[#E6177C] mb-3">
             Unavailable
           </p>
-          <h1 className="datara-display text-4xl font-extrabold text-[#14091E] mb-4">
+          <h1 className="datara-display text-4xl font-extrabold text-[#170C2B] mb-4">
             Competition Not Available
           </h1>
-          <p className="text-base text-[#574864] mb-8">
+          <p className="text-base text-[#5A4D6B] mb-8">
             This technical competition is not currently published or does not exist.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">

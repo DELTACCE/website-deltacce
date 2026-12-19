@@ -104,7 +104,7 @@ export default function DataraEventDetail() {
         <div>
           <Link
             to="/datara/events"
-            className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+            className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Events
@@ -113,12 +113,12 @@ export default function DataraEventDetail() {
 
         <header className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="datara-mono-label inline-block border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#14091E]">
+            <span className="datara-mono-label inline-block border-2 border-[#170C2B] bg-[#E6177C] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#170C2B]">
               {categoryLabel}
             </span>
             <EventStatusBadge slug={liveEvent.slug} />
             {(dateLabel !== 'TBD' || timeLabel) && (
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#E6177C]">
                 {[dateLabel !== 'TBD' ? dateLabel : null, timeLabel].filter(Boolean).join(' · ')}
               </span>
             )}
@@ -135,13 +135,13 @@ export default function DataraEventDetail() {
             return (
               <div
                 key={item.label}
-                className="rounded-2xl border border-[#48116D]/15 bg-white p-5"
+                className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5"
               >
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#171717] break-words">
+                <div className="mt-1 font-semibold text-[#170C2B] break-words">
                   {item.value}
                 </div>
               </div>
@@ -153,10 +153,10 @@ export default function DataraEventDetail() {
           <div className="space-y-6">
             {fullDescription && (
               <article className="datara-card bg-white p-6 sm:p-8 space-y-3">
-                <h2 className="datara-display text-2xl font-extrabold text-[#5B1E84]">
+                <h2 className="datara-display text-2xl font-extrabold text-[#5E1A93]">
                   About This Event
                 </h2>
-                <p className="text-sm sm:text-base leading-relaxed text-[#14091E]/85 whitespace-pre-line">
+                <p className="text-sm sm:text-base leading-relaxed text-[#170C2B]/85 whitespace-pre-line">
                   {fullDescription}
                 </p>
               </article>
@@ -164,10 +164,10 @@ export default function DataraEventDetail() {
 
             {liveEvent.additional_details && (
               <article className="datara-card bg-white p-6 sm:p-8 space-y-3">
-                <h2 className="datara-display text-2xl font-extrabold text-[#5B1E84]">
+                <h2 className="datara-display text-2xl font-extrabold text-[#5E1A93]">
                   Additional Information
                 </h2>
-                <p className="text-sm sm:text-base leading-relaxed text-[#14091E]/85 whitespace-pre-line">
+                <p className="text-sm sm:text-base leading-relaxed text-[#170C2B]/85 whitespace-pre-line">
                   {liveEvent.additional_details}
                 </p>
               </article>

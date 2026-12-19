@@ -31,8 +31,8 @@ export default function ContactForm({
       </div>
 
       <div>
-        <label htmlFor="contact-name" className="block text-sm font-semibold text-[#171717] mb-1.5">
-          Full Name <span className="text-[#D81B81]">*</span>
+        <label htmlFor="contact-name" className="block text-sm font-semibold text-[#170C2B] mb-1.5">
+          Full Name <span className="text-[#E6177C]">*</span>
         </label>
         <input
           id="contact-name"
@@ -43,19 +43,19 @@ export default function ContactForm({
           onChange={onChange}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? 'contact-name-error' : undefined}
-          className="w-full rounded-xl border border-[#48116D]/25 bg-white px-4 py-2.5 text-sm text-[#171717] focus:border-[#48116D]"
+          className="w-full rounded-xl border border-[#5E1A93]/25 bg-white px-4 py-2.5 text-sm text-[#170C2B] focus:border-[#5E1A93]"
           placeholder="Your name"
         />
         {errors.name && (
-          <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-[#D81B81]">
+          <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-[#E6177C]">
             {errors.name}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="contact-email" className="block text-sm font-semibold text-[#171717] mb-1.5">
-          Email Address <span className="text-[#D81B81]">*</span>
+        <label htmlFor="contact-email" className="block text-sm font-semibold text-[#170C2B] mb-1.5">
+          Email Address <span className="text-[#E6177C]">*</span>
         </label>
         <input
           id="contact-email"
@@ -66,19 +66,19 @@ export default function ContactForm({
           onChange={onChange}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? 'contact-email-error' : undefined}
-          className="w-full rounded-xl border border-[#48116D]/25 bg-white px-4 py-2.5 text-sm text-[#171717] focus:border-[#48116D]"
+          className="w-full rounded-xl border border-[#5E1A93]/25 bg-white px-4 py-2.5 text-sm text-[#170C2B] focus:border-[#5E1A93]"
           placeholder="you@example.com"
         />
         {errors.email && (
-          <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-[#D81B81]">
+          <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-[#E6177C]">
             {errors.email}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="block text-sm font-semibold text-[#171717] mb-1.5">
-          Subject <span className="text-[#D81B81]">*</span>
+        <label htmlFor="contact-subject" className="block text-sm font-semibold text-[#170C2B] mb-1.5">
+          Subject <span className="text-[#E6177C]">*</span>
         </label>
         <input
           id="contact-subject"
@@ -89,19 +89,19 @@ export default function ContactForm({
           onChange={onChange}
           aria-invalid={Boolean(errors.subject)}
           aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-          className="w-full rounded-xl border border-[#48116D]/25 bg-white px-4 py-2.5 text-sm text-[#171717] focus:border-[#48116D]"
+          className="w-full rounded-xl border border-[#5E1A93]/25 bg-white px-4 py-2.5 text-sm text-[#170C2B] focus:border-[#5E1A93]"
           placeholder="General enquiry / Event question"
         />
         {errors.subject && (
-          <p id="contact-subject-error" role="alert" className="mt-1 text-xs font-medium text-[#D81B81]">
+          <p id="contact-subject-error" role="alert" className="mt-1 text-xs font-medium text-[#E6177C]">
             {errors.subject}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-semibold text-[#171717] mb-1.5">
-          Message <span className="text-[#D81B81]">*</span>
+        <label htmlFor="contact-message" className="block text-sm font-semibold text-[#170C2B] mb-1.5">
+          Message <span className="text-[#E6177C]">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -112,19 +112,19 @@ export default function ContactForm({
           onChange={onChange}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
-          className="w-full rounded-xl border border-[#48116D]/25 bg-white px-4 py-2.5 text-sm text-[#171717] focus:border-[#48116D]"
+          className="w-full rounded-xl border border-[#5E1A93]/25 bg-white px-4 py-2.5 text-sm text-[#170C2B] focus:border-[#5E1A93]"
           placeholder="How can we help?"
         />
         {errors.message && (
-          <p id="contact-message-error" role="alert" className="mt-1 text-xs font-medium text-[#D81B81]">
+          <p id="contact-message-error" role="alert" className="mt-1 text-xs font-medium text-[#E6177C]">
             {errors.message}
           </p>
         )}
       </div>
 
       {status === 'pending_backend' && (
-        <div role="status" className="rounded-xl bg-[#F5E11B]/30 border border-[#14091E]/25 px-4 py-3 text-sm font-medium text-[#14091E]">
-          Backend integration is pending — this form is not yet connected to a server. Please send your enquiry to{' '}
+        <div role="status" className="rounded-xl bg-[#FFE02E]/30 border border-[#170C2B]/25 px-4 py-3 text-sm font-medium text-[#170C2B]">
+          Backend integration is pending - this form is not yet connected to a server. Please send your enquiry to{' '}
           <a href="mailto:delta@cce.edu.in" className="font-bold underline">
             delta@cce.edu.in
           </a>
@@ -133,7 +133,7 @@ export default function ContactForm({
       )}
 
       {status === 'error' && (
-        <div role="alert" className="rounded-xl bg-[#D81B81]/10 border border-[#D81B81]/30 px-4 py-3 text-sm font-medium text-[#D81B81]">
+        <div role="alert" className="rounded-xl bg-[#E6177C]/10 border border-[#E6177C]/30 px-4 py-3 text-sm font-medium text-[#E6177C]">
           Unable to submit your enquiry right now. Please try again.
         </div>
       )}

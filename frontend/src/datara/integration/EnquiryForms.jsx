@@ -17,7 +17,7 @@ function Feedback({ status, message, successText }) {
         </p>
       ) : null}
       {status === 'error' && message ? (
-        <p role="alert" className="mt-4 text-sm font-medium text-[#D81B81]">
+        <p role="alert" className="mt-4 text-sm font-medium text-[#E6177C]">
           {message}
         </p>
       ) : null}

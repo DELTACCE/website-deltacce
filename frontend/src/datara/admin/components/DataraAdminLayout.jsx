@@ -74,7 +74,7 @@ function SidebarNavContent({ groups, adminProfile, role, onNavigate, onSignOut, 
       <div className="border-b border-white/15 px-5 py-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="datara-mono-label text-[10px] font-bold uppercase tracking-[0.2em] text-[#F5E11B]">
+            <p className="datara-mono-label text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFE02E]">
               DATARA &apos;27
             </p>
             <h1 className="datara-heading text-lg font-extrabold tracking-tight text-white">
@@ -109,7 +109,7 @@ function SidebarNavContent({ groups, adminProfile, role, onNavigate, onSignOut, 
                       className={({ isActive }) =>
                         `flex min-h-[42px] items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                           isActive || extraActive
-                            ? 'bg-[#F5E11B] text-[#14091E] shadow-[2px_2px_0_#E61C7A]'
+                            ? 'bg-[#FFE02E] text-[#170C2B] shadow-[2px_2px_0_#E6177C]'
                             : 'text-white/85 hover:bg-white/10 hover:text-white'
                         }`
                       }
@@ -137,7 +137,7 @@ function SidebarNavContent({ groups, adminProfile, role, onNavigate, onSignOut, 
           type="button"
           disabled={signingOut}
           onClick={onSignOut}
-          className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border-2 border-[#E61C7A] bg-[#E61C7A]/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#E61C7A] disabled:opacity-50"
+          className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border-2 border-[#E6177C] bg-[#E6177C]/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#E6177C] disabled:opacity-50"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           {signingOut ? 'Signing out...' : 'Sign Out'}
@@ -233,7 +233,7 @@ export default function DataraAdminLayout({
             type="button"
             onClick={() => setDrawerOpen(false)}
             aria-label="Close navigation menu"
-            className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded border border-white/30 bg-[#241236] text-white hover:bg-[#E61C7A]"
+            className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded border border-white/30 bg-[#241236] text-white hover:bg-[#E6177C]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -255,7 +255,7 @@ export default function DataraAdminLayout({
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded border-2 border-[var(--da-border)] bg-[#F5E11B] text-[#14091E] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded border-2 border-[var(--da-border)] bg-[#FFE02E] text-[#170C2B] lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>

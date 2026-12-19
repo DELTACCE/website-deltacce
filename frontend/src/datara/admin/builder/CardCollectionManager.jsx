@@ -217,7 +217,7 @@ function CardItemModal({
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="da-muted mb-1 block text-xs font-bold uppercase tracking-wider">
-                Card Title <span className="text-[#E61C7A]">*</span>
+                Card Title <span className="text-[#E6177C]">*</span>
               </label>
               <input
                 type="text"
@@ -362,7 +362,7 @@ function CardItemModal({
                 type="checkbox"
                 checked={form.detail_page_enabled}
                 onChange={(e) => handleDetailToggle(e.target.checked)}
-                className="h-4 w-4 accent-[#5B1E84]"
+                className="h-4 w-4 accent-[#5E1A93]"
               />
               Enable Individual Detail Page (ON / OFF)
             </label>
@@ -372,7 +372,7 @@ function CardItemModal({
             {form.detail_page_enabled && (
               <div>
                 <label className="da-muted mb-1 block text-xs font-bold uppercase tracking-wider">
-                  Detail Page URL Slug <span className="text-[#E61C7A]">*</span>
+                  Detail Page URL Slug <span className="text-[#E6177C]">*</span>
                 </label>
                 <input
                   type="text"
@@ -1090,7 +1090,7 @@ export default function CardCollectionManager({
                 type="checkbox"
                 checked={layout.equalHeight !== false}
                 onChange={(e) => setLayout((p) => ({ ...p, equalHeight: e.target.checked }))}
-                className="h-4 w-4 accent-[#5B1E84]"
+                className="h-4 w-4 accent-[#5E1A93]"
               />
               Equal-height cards per row
             </label>
@@ -1099,7 +1099,7 @@ export default function CardCollectionManager({
                 type="checkbox"
                 checked={layout.showBadge !== false}
                 onChange={(e) => setLayout((p) => ({ ...p, showBadge: e.target.checked }))}
-                className="h-4 w-4 accent-[#5B1E84]"
+                className="h-4 w-4 accent-[#5E1A93]"
               />
               Show card badge
             </label>
@@ -1108,7 +1108,7 @@ export default function CardCollectionManager({
                 type="checkbox"
                 checked={layout.showAction !== false}
                 onChange={(e) => setLayout((p) => ({ ...p, showAction: e.target.checked }))}
-                className="h-4 w-4 accent-[#5B1E84]"
+                className="h-4 w-4 accent-[#5E1A93]"
               />
               Show card actions
             </label>
@@ -1191,7 +1191,7 @@ export default function CardCollectionManager({
                           </span>
                         )}
                         {card.detail_page_enabled && (
-                          <span className="rounded bg-[#F5E11B] px-2 py-0.5 text-[10px] font-extrabold text-[#14091E]">
+                          <span className="rounded bg-[#FFE02E] px-2 py-0.5 text-[10px] font-extrabold text-[#170C2B]">
                             Detail Page ON
                           </span>
                         )}
@@ -1239,7 +1239,7 @@ export default function CardCollectionManager({
                       <button
                         type="button"
                         onClick={() => setDetailItemId(card.id)}
-                        className="inline-flex min-h-[32px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#5B1E84] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#E61C7A]"
+                        className="inline-flex min-h-[32px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#5E1A93] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#E6177C]"
                       >
                         <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                         Detail Page

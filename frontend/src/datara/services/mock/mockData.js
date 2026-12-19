@@ -114,7 +114,7 @@ export const MOCK_SCHEDULES = [
     id: 'mock-schedule-launch',
     event_id: null,
     title: 'DATARA \u201927 Official Launch',
-    description: 'Official launch of DATARA \u201927 \u2014 Data Science Department Fest 2027.',
+    description: 'Official launch of DATARA \u201927 - Data Science Department Fest 2027.',
     start_datetime: '2026-12-14',
     end_datetime: null,
     venue: CCE,
@@ -168,7 +168,7 @@ export const MOCK_SCHEDULES = [
   {
     id: 'mock-schedule-pro-show',
     event_id: 'mock-event-pro-show',
-    title: 'Pro Show \u2014 Live Musical Performance',
+    title: 'Pro Show - Live Musical Performance',
     description: 'An electrifying live musical experience celebrating creativity, entertainment and the vibrant spirit of DATARA \u201927.',
     start_datetime: '2027-01-16T14:00:00+05:30',
     end_datetime: '2027-01-16T15:30:00+05:30',
@@ -179,7 +179,7 @@ export const MOCK_SCHEDULES = [
   {
     id: 'mock-schedule-hacknsky',
     event_id: 'mock-event-hacknsky',
-    title: 'HACKnSKY \u2014 Innovation Beyond Boundaries',
+    title: 'HACKnSKY - Innovation Beyond Boundaries',
     description: 'National-level overnight destination hackathon featuring 20 teams across 2 destinations, a 50,000 prize pool, and a signature cable-car final phase.',
     start_datetime: '2027-01-22',
     end_datetime: null,

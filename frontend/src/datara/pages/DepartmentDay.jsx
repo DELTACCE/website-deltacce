@@ -16,7 +16,7 @@ export default function DepartmentDay() {
           <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
             <div className="flex flex-wrap items-center gap-3">
               <EventStatusBadge slug="department-day" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#E6177C]">
                 16 January 2027 · 10:00 AM – 1:00 PM
               </span>
             </div>
@@ -33,17 +33,17 @@ export default function DepartmentDay() {
             />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#48116D]">Date</div>
-            <div className="mt-1 font-semibold text-[#171717]">16 January 2027</div>
+          <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#5E1A93]">Date</div>
+            <div className="mt-1 font-semibold text-[#170C2B]">16 January 2027</div>
           </div>
-          <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#48116D]">Time</div>
-            <div className="mt-1 font-semibold text-[#171717]">10:00 AM – 1:00 PM (IST)</div>
+          <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#5E1A93]">Time</div>
+            <div className="mt-1 font-semibold text-[#170C2B]">10:00 AM – 1:00 PM (IST)</div>
           </div>
-          <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#48116D]">Venue</div>
-            <div className="mt-1 font-semibold text-[#171717]">Christ College of Engineering</div>
+          <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#5E1A93]">Venue</div>
+            <div className="mt-1 font-semibold text-[#170C2B]">Christ College of Engineering</div>
           </div>
         </div>
 

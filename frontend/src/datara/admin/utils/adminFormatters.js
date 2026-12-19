@@ -4,9 +4,9 @@ export const KOLKATA_TIMEZONE = 'Asia/Kolkata';
  * Formats an ISO timestamp string for display in Asia/Kolkata (IST).
  */
 export function formatKolkataDateTime(isoString, { includeTime = true } = {}) {
-  if (!isoString) return '—';
+  if (!isoString) return '-';
   const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return '-';
 
   const options = includeTime
     ? {
@@ -81,14 +81,14 @@ export function slugifyText(value) {
 }
 
 export function formatFileSize(bytes) {
-  if (typeof bytes !== 'number' || Number.isNaN(bytes) || bytes < 0) return '—';
+  if (typeof bytes !== 'number' || Number.isNaN(bytes) || bytes < 0) return '-';
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
 export function prettifyEnum(value) {
-  if (!value || typeof value !== 'string') return '—';
+  if (!value || typeof value !== 'string') return '-';
   return value
     .split('_')
     .filter(Boolean)

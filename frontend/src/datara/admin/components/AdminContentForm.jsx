@@ -374,7 +374,7 @@ export default function AdminContentForm({
                     disabled={formReadOnly}
                     checked={Boolean(values[field.name])}
                     onChange={(e) => setFieldValue(field.name, e.target.checked)}
-                    className="mt-0.5 h-5 w-5 accent-[#5B1E84]"
+                    className="mt-0.5 h-5 w-5 accent-[#5E1A93]"
                   />
                   <div className="min-w-0 flex-1">
                     <label htmlFor={inputId} className="da-text block text-sm font-bold cursor-pointer">
@@ -391,7 +391,7 @@ export default function AdminContentForm({
                 <div className="mb-1 flex items-center justify-between gap-2">
                   <label htmlFor={inputId} className="da-text text-xs font-bold uppercase tracking-wide">
                     {field.label}
-                    {field.required && <span className="ml-1 text-[#E61C7A]">*</span>}
+                    {field.required && <span className="ml-1 text-[#E6177C]">*</span>}
                   </label>
                   {field.type === 'slug' && field.slugSource && !formReadOnly && (
                     <button
@@ -399,7 +399,7 @@ export default function AdminContentForm({
                       onClick={() =>
                         setFieldValue(field.name, slugifyText(values[field.slugSource] || ''))
                       }
-                      className="inline-flex items-center gap-1 rounded border border-[var(--da-border)] bg-[#F5E11B] px-2 py-0.5 text-[11px] font-bold text-[#14091E]"
+                      className="inline-flex items-center gap-1 rounded border border-[var(--da-border)] bg-[#FFE02E] px-2 py-0.5 text-[11px] font-bold text-[#170C2B]"
                     >
                       <Sparkles className="h-3 w-3" aria-hidden="true" />
                       Generate

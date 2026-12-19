@@ -312,7 +312,7 @@ export default function AdminContentSection({ role }) {
                     setPage(0);
                     setFilters((prev) => ({ ...prev, [f.name]: e.target.checked }));
                   }}
-                  className="h-4 w-4 accent-[#5B1E84]"
+                  className="h-4 w-4 accent-[#5E1A93]"
                 />
                 {f.label}
               </label>
@@ -499,7 +499,7 @@ export default function AdminContentSection({ role }) {
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <AdminStatusBadge value={builderPage.status} />
                                 {builderPage.has_unpublished_changes && (
-                                  <span className="rounded bg-[#F5E11B] px-1.5 py-0.5 text-[10px] font-extrabold text-[#14091E]">
+                                  <span className="rounded bg-[#FFE02E] px-1.5 py-0.5 text-[10px] font-extrabold text-[#170C2B]">
                                     Draft Changes
                                   </span>
                                 )}
@@ -556,7 +556,7 @@ export default function AdminContentSection({ role }) {
                             <button
                               type="button"
                               onClick={() => setFormModal({ open: true, record: row })}
-                              className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#F5E11B] px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#E61C7A] hover:text-white"
+                              className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#FFE02E] px-2.5 py-1 text-xs font-bold text-[#170C2B] hover:bg-[#E6177C] hover:text-white"
                             >
                               <Edit2 className="h-3.5 w-3.5" aria-hidden="true" />
                               Edit
@@ -667,7 +667,7 @@ export default function AdminContentSection({ role }) {
                   </dt>
                   <dd className="da-text mt-1 break-words text-xs font-medium">
                     {val === null || val === undefined || val === ''
-                      ? '—'
+                      ? '-'
                       : typeof val === 'object'
                       ? JSON.stringify(val)
                       : String(val)}

@@ -467,7 +467,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
       <AdminDialog
         open={editModal.open}
         onClose={() => !editModal.busy && setEditModal((prev) => ({ ...prev, open: false }))}
-        title={`Edit Administrator — ${editModal.target?.full_name || ''}`}
+        title={`Edit Administrator - ${editModal.target?.full_name || ''}`}
         subtitle={editModal.target ? `User UUID: ${editModal.target.user_id} (immutable)` : ''}
         maxWidthClass="w-full max-w-lg"
       >
@@ -556,7 +556,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
               onChange={(e) =>
                 setEditModal((prev) => ({ ...prev, isActive: e.target.checked }))
               }
-              className="h-5 w-5 accent-[#5B1E84]"
+              className="h-5 w-5 accent-[#5E1A93]"
             />
             <span className="da-text text-sm font-bold">
               Account Active (Inactive accounts cannot enter dashboard)

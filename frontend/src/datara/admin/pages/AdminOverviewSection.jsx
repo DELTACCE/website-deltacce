@@ -106,13 +106,13 @@ export default function AdminOverviewSection({ role, adminProfile }) {
     {
       label: 'Total Events',
       value: totalEvents,
-      accent: 'bg-[#F5E11B] text-[#14091E]',
+      accent: 'bg-[#FFE02E] text-[#170C2B]',
       to: '/datara/admin/content/events',
     },
     {
       label: 'Published Events',
       value: publishedEvents,
-      accent: 'bg-[#9AC21E] text-[#14091E]',
+      accent: 'bg-[#A4E22B] text-[#170C2B]',
       to: '/datara/admin/content/events',
     },
     {
@@ -133,7 +133,7 @@ export default function AdminOverviewSection({ role, adminProfile }) {
     stats.push({
       label: 'New Enquiries',
       value: newEnquiriesCount,
-      accent: 'bg-[#E61C7A] text-white',
+      accent: 'bg-[#E6177C] text-white',
       to: '/datara/admin/enquiries',
     });
   }
@@ -182,7 +182,7 @@ export default function AdminOverviewSection({ role, adminProfile }) {
         <button
           type="button"
           onClick={loadDashboard}
-          className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-4 py-2 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
+          className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-4 py-2 text-xs font-bold hover:!bg-[#FFE02E] hover:!text-[#170C2B]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Refresh Stats
@@ -227,7 +227,7 @@ export default function AdminOverviewSection({ role, adminProfile }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="da-inset flex min-h-[46px] items-center justify-between gap-2 rounded border-2 border-[var(--da-border)] px-3.5 py-2 text-sm font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
+                  className="da-inset flex min-h-[46px] items-center justify-between gap-2 rounded border-2 border-[var(--da-border)] px-3.5 py-2 text-sm font-bold hover:!bg-[#FFE02E] hover:!text-[#170C2B]"
                 >
                   <span className="flex items-center gap-2">
                     <Icon className="da-accent h-4 w-4 shrink-0" aria-hidden="true" />
@@ -253,7 +253,7 @@ export default function AdminOverviewSection({ role, adminProfile }) {
               </div>
               <Link
                 to="/datara/admin/enquiries"
-                className="da-accent text-xs font-bold hover:text-[#E61C7A]"
+                className="da-accent text-xs font-bold hover:text-[#E6177C]"
               >
                 View All &rarr;
               </Link>

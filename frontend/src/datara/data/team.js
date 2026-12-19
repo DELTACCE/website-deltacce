@@ -1,7 +1,7 @@
 // Verified organising team & coordinator details from the official DATARA '27 brochure.
 
 export const ORGANISING_BODY = {
-  association: "DELTA — Data Oriented Thinkers' Association",
+  association: "DELTA - Data Oriented Thinkers' Association",
   department: 'Department of Computer Science and Engineering (Data Science)',
   institution: 'Christ College of Engineering (Autonomous), Irinjalakuda, Thrissur',
   partnerLogos: [

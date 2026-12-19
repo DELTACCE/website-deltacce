@@ -59,13 +59,13 @@ function ArtistCard({ artist, fallbackVenue }) {
   return (
     <article
       className={`datara-card overflow-hidden bg-white flex flex-col ${
-        artist.isHeadliner ? 'border-[#D81B81] ring-2 ring-[#F5E11B]' : ''
+        artist.isHeadliner ? 'border-[#E6177C] ring-2 ring-[#FFE02E]' : ''
       }`}
     >
       {artist.bannerUrl && (
         <div
           data-testid="artist-stage-banner"
-          className="aspect-video w-full overflow-hidden border-b border-[#48116D]/12 bg-[#14091E]"
+          className="aspect-video w-full overflow-hidden border-b border-[#5E1A93]/12 bg-[#170C2B]"
         >
           <img
             src={artist.bannerUrl}
@@ -79,7 +79,7 @@ function ArtistCard({ artist, fallbackVenue }) {
         {artist.photoUrl ? (
           <div
             data-testid="artist-photo-frame"
-            className="mx-auto flex aspect-[3/4] w-full max-w-[200px] items-center justify-center overflow-hidden rounded-xl border border-[#48116D]/15 bg-[#F3EEF8]"
+            className="mx-auto flex aspect-[3/4] w-full max-w-[200px] items-center justify-center overflow-hidden rounded-xl border border-[#5E1A93]/15 bg-[#F0E3C4]"
           >
             <img
               src={artist.photoUrl}
@@ -92,7 +92,7 @@ function ArtistCard({ artist, fallbackVenue }) {
             <div
               aria-hidden="true"
               data-testid="artist-fallback-frame"
-              className="mx-auto flex aspect-[3/4] w-full max-w-[200px] items-center justify-center rounded-xl border border-[#48116D]/15 bg-[#EAE5F0]/60 text-[#48116D]"
+              className="mx-auto flex aspect-[3/4] w-full max-w-[200px] items-center justify-center rounded-xl border border-[#5E1A93]/15 bg-[#E9DAB4]/60 text-[#5E1A93]"
             >
               <Music className="h-10 w-10" />
             </div>
@@ -102,42 +102,42 @@ function ArtistCard({ artist, fallbackVenue }) {
         <div className="space-y-2 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             {artist.isHeadliner && (
-              <span className="datara-mono-label inline-flex items-center gap-1 border-2 border-[#14091E] bg-[#F5E11B] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#14091E]">
+              <span className="datara-mono-label inline-flex items-center gap-1 border-2 border-[#170C2B] bg-[#FFE02E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#170C2B]">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 Headliner
               </span>
             )}
             {artist.genreOrRole && (
-              <span className="datara-mono-label inline-block border border-[#48116D]/25 bg-[#F4EFF8] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#48116D]">
+              <span className="datara-mono-label inline-block border border-[#5E1A93]/25 bg-[#F0E3C4] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#5E1A93]">
                 {artist.genreOrRole}
               </span>
             )}
           </div>
 
-          <h3 className="datara-display text-2xl font-extrabold text-[#14091E] break-words">
+          <h3 className="datara-display text-2xl font-extrabold text-[#170C2B] break-words">
             {displayName}
           </h3>
           {secondaryName && (
-            <p className="text-sm font-medium text-[#574864] break-words">{secondaryName}</p>
+            <p className="text-sm font-medium text-[#5A4D6B] break-words">{secondaryName}</p>
           )}
         </div>
 
         {artist.bio && (
-          <p className="text-sm leading-relaxed text-[#574864] whitespace-pre-line break-words">
+          <p className="text-sm leading-relaxed text-[#5A4D6B] whitespace-pre-line break-words">
             {artist.bio}
           </p>
         )}
 
-        <div className="mt-auto space-y-2 border-t border-[#48116D]/12 pt-4 text-sm text-[#171717]">
+        <div className="mt-auto space-y-2 border-t border-[#5E1A93]/12 pt-4 text-sm text-[#170C2B]">
           {scheduleDisplay !== 'To Be Announced' && (
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 shrink-0 text-[#D81B81]" aria-hidden="true" />
+              <Clock className="h-4 w-4 shrink-0 text-[#E6177C]" aria-hidden="true" />
               <span className="font-medium">{scheduleDisplay}</span>
             </div>
           )}
           {stageVenue && (
             <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-[#48116D]" aria-hidden="true" />
+              <MapPin className="h-4 w-4 shrink-0 text-[#5E1A93]" aria-hidden="true" />
               <span className="font-medium">{stageVenue}</span>
             </div>
           )}
@@ -151,7 +151,7 @@ function ArtistCard({ artist, fallbackVenue }) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="datara-mono-label inline-flex items-center gap-1.5 border border-[#14091E] bg-[#FFFDF7] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#14091E] transition-colors hover:bg-[#48116D] hover:text-white"
+                className="datara-mono-label inline-flex items-center gap-1.5 border border-[#170C2B] bg-[#F3E8CF] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#170C2B] transition-colors hover:bg-[#5E1A93] hover:text-white"
               >
                 {SOCIAL_LABELS[key]}
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -195,7 +195,7 @@ function ProShowContent({ liveEvent }) {
           <div className="flex flex-wrap items-center gap-3">
             <EventStatusBadge slug="proshow" />
             {headerMetaParts.length > 0 && (
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#E6177C]">
                 {headerMetaParts.join(' · ')}
               </span>
             )}
@@ -206,26 +206,26 @@ function ProShowContent({ liveEvent }) {
           <EventHeroBanner event={liveEvent} title={title} />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+            <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Date</span>
               </div>
-              <div className="mt-1 font-semibold text-[#171717]">{dateDisplay}</div>
+              <div className="mt-1 font-semibold text-[#170C2B]">{dateDisplay}</div>
             </div>
-            <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+            <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Time</span>
               </div>
-              <div className="mt-1 font-semibold text-[#171717]">{timeDisplay}</div>
+              <div className="mt-1 font-semibold text-[#170C2B]">{timeDisplay}</div>
             </div>
-            <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+            <div className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Venue</span>
               </div>
-              <div className="mt-1 font-semibold text-[#171717]">{venueDisplay}</div>
+              <div className="mt-1 font-semibold text-[#170C2B]">{venueDisplay}</div>
             </div>
           </div>
 
@@ -248,21 +248,21 @@ function ProShowContent({ liveEvent }) {
           <section aria-labelledby="proshow-about-heading" className="datara-card bg-white p-6 sm:p-8 space-y-5">
             <h2
               id="proshow-about-heading"
-              className="datara-display text-2xl font-extrabold text-[#14091E]"
+              className="datara-display text-2xl font-extrabold text-[#170C2B]"
             >
               About {title}
             </h2>
             {fullDescription && (
-              <p className="text-base leading-relaxed text-[#574864] whitespace-pre-line">
+              <p className="text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
                 {fullDescription}
               </p>
             )}
             {liveEvent.additional_details && (
-              <div className="border-t border-[#48116D]/15 pt-4">
-                <h3 className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#48116D] mb-2">
+              <div className="border-t border-[#5E1A93]/15 pt-4">
+                <h3 className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] mb-2">
                   Additional Details
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+                <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
                   {liveEvent.additional_details}
                 </p>
               </div>
@@ -272,12 +272,12 @@ function ProShowContent({ liveEvent }) {
 
         <section aria-labelledby="proshow-lineup-heading" className="space-y-6">
           <div className="space-y-1">
-            <p className="datara-mono-label text-xs font-extrabold uppercase tracking-[0.18em] text-[#E61C7A]">
+            <p className="datara-mono-label text-xs font-extrabold uppercase tracking-[0.18em] text-[#E6177C]">
               Live Performance
             </p>
             <h2
               id="proshow-lineup-heading"
-              className="datara-display text-2xl sm:text-3xl font-extrabold text-[#14091E]"
+              className="datara-display text-2xl sm:text-3xl font-extrabold text-[#170C2B]"
             >
               Artist Lineup
             </h2>

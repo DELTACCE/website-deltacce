@@ -13,7 +13,7 @@ export const INITIAL_SCHEDULE = {
           startTime: 'To Be Announced',
           endTime: 'To Be Announced',
           venue: 'Christ College of Engineering (Autonomous), Irinjalakuda',
-          description: 'Official launch of DATARA ’27 — Data Science Department Fest 2027.',
+          description: 'Official launch of DATARA ’27 - Data Science Department Fest 2027.',
         },
       ],
     },
@@ -57,7 +57,7 @@ export const INITIAL_SCHEDULE = {
       ],
     },
     {
-      dateLabel: '16 January 2027 — Main Day',
+      dateLabel: '16 January 2027 - Main Day',
       items: [
         {
           id: 'sched-dept-day',
@@ -70,7 +70,7 @@ export const INITIAL_SCHEDULE = {
         },
         {
           id: 'sched-proshow',
-          title: 'Pro Show — Live Musical Performance',
+          title: 'Pro Show - Live Musical Performance',
           startTime: '2:00 PM',
           endTime: '3:30 PM',
           venue: 'Christ College of Engineering',
@@ -80,11 +80,11 @@ export const INITIAL_SCHEDULE = {
       ],
     },
     {
-      dateLabel: '22–23 January 2027 — Destination Hackathon',
+      dateLabel: '22–23 January 2027 - Destination Hackathon',
       items: [
         {
           id: 'sched-hacknsky',
-          title: 'HACKnSKY — Innovation Beyond Boundaries',
+          title: 'HACKnSKY - Innovation Beyond Boundaries',
           startTime: 'Overnight',
           endTime: '23 Jan 2027',
           venue: 'Riveredge Resort & Sky Storm',

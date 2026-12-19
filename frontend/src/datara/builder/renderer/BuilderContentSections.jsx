@@ -32,8 +32,8 @@ function renderCtaButton(label, url, primary = true) {
       rel="noopener noreferrer"
       className={
         primary
-          ? 'datara-btn datara-mono-label inline-flex items-center gap-2 bg-[#5B1E84] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#E61C7A]'
-          : 'datara-btn datara-mono-label inline-flex items-center gap-2 bg-white px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#14091E] hover:bg-[#F5E11B]'
+          ? 'datara-btn datara-mono-label inline-flex items-center gap-2 bg-[#5E1A93] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#E6177C]'
+          : 'datara-btn datara-mono-label inline-flex items-center gap-2 bg-white px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#170C2B] hover:bg-[#FFE02E]'
       }
     >
       {label}
@@ -123,7 +123,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={onPreviewBack}
-              className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+              className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {backLabel}
@@ -131,7 +131,7 @@ export function HeroSection({
           ) : (
             <Link
               to={backTo}
-              className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+              className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {backLabel}
@@ -142,7 +142,7 @@ export function HeroSection({
 
       <div className="flex flex-wrap items-center gap-3">
         {badgeText && (
-          <span className="datara-mono-label inline-block border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#14091E]">
+          <span className="datara-mono-label inline-block border-2 border-[#170C2B] bg-[#E6177C] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#170C2B]">
             {badgeText}
           </span>
         )}
@@ -150,7 +150,7 @@ export function HeroSection({
           <EventStatusBadge slug={event.slug} />
         )}
         {((dateLabel && dateLabel !== 'TBD') || timeLabel) && (
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#E6177C]">
             {[dateLabel && dateLabel !== 'TBD' ? dateLabel : null, timeLabel]
               .filter(Boolean)
               .join(' · ')}
@@ -161,7 +161,7 @@ export function HeroSection({
       <SectionHeading as="h1" title={fallbackTitle} subtitle={fallbackSubtitle || undefined} />
 
       {section?.content && (
-        <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -180,7 +180,7 @@ export function HeroSection({
         !bannerEvent.landscape_banner_url &&
         !bannerEvent.portrait_banner_url &&
         !bannerEvent.poster_url && (
-          <div className="rounded-xl border-2 border-dashed border-[#D81B81]/40 bg-[#FAF7FD] px-4 py-3 text-xs font-semibold text-[#5B1E84]">
+          <div className="rounded-xl border-2 border-dashed border-[#E6177C]/40 bg-[#F8EEDA] px-4 py-3 text-xs font-semibold text-[#5E1A93]">
             Hero media is currently in private staging and must be promoted before publishing.
           </div>
         )}
@@ -195,7 +195,7 @@ export function RichTextSection({ section }) {
       <BuilderSectionHeader section={section} />
       {section.content ? (
         <article className="datara-card bg-white p-6 sm:p-8">
-          <div className="text-sm sm:text-base leading-relaxed text-[#14091E]/85 whitespace-pre-line break-words">
+          <div className="text-sm sm:text-base leading-relaxed text-[#170C2B]/85 whitespace-pre-line break-words">
             {section.content}
           </div>
         </article>
@@ -217,15 +217,15 @@ export function BannerSection({ section }) {
 
   const toneClass =
     tone === 'yellow'
-      ? 'datara-card-yellow bg-[#F5E11B] text-[#14091E]'
+      ? 'datara-card-yellow bg-[#FFE02E] text-[#170C2B]'
       : tone === 'magenta'
-      ? 'datara-card-magenta bg-[#E61C7A] text-white'
-      : 'datara-card-violet datara-bg-violet bg-[#5B1E84] text-white';
+      ? 'datara-card-magenta bg-[#E6177C] text-white'
+      : 'datara-card-violet datara-bg-violet bg-[#5E1A93] text-white';
 
   return (
     <div data-testid="builder-banner-card" className={`overflow-hidden ${toneClass}`}>
       {bannerImg && (
-        <div className="border-b-2 border-[#14091E] bg-[#14091E] aspect-[16/9] max-h-[360px] w-full overflow-hidden">
+        <div className="border-b-2 border-[#170C2B] bg-[#170C2B] aspect-[16/9] max-h-[360px] w-full overflow-hidden">
           <img
             src={bannerImg}
             alt={section?.landscape_banner_alt || section?.media_alt || section?.heading || 'Banner'}
@@ -274,10 +274,10 @@ export function MediaSplitSection({ section, imageFirst = true }) {
             alt={section?.media_alt || section?.heading || 'Section visual'}
             ratioClass={ratioClass || 'aspect-[4/3]'}
             fit="contain"
-            className="rounded-xl border border-[#48116D]/15"
+            className="rounded-xl border border-[#5E1A93]/15"
           />
           {!mediaUrl && !section?.mediaIsStaged && (
-            <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-[#48116D]/25 bg-[#FAF7FD] text-xs font-semibold text-[#574864]">
+            <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-[#5E1A93]/25 bg-[#F8EEDA] text-xs font-semibold text-[#5A4D6B]">
               Media image not uploaded yet.
             </div>
           )}
@@ -285,7 +285,7 @@ export function MediaSplitSection({ section, imageFirst = true }) {
         <div className={`min-w-0 space-y-4 ${imageFirst ? 'order-2' : 'order-1 lg:order-1'}`}>
           <BuilderSectionHeader section={section} />
           {section?.content && (
-            <p className="datara-wrap-anywhere text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+            <p className="datara-wrap-anywhere text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
               {section.content}
             </p>
           )}
@@ -318,13 +318,13 @@ export function StatisticsSection({ section }) {
               key={`${st.label}-${idx}`}
               className="datara-card w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)] bg-white p-6 text-center space-y-1.5"
             >
-              <div className="datara-display datara-wrap-anywhere text-3xl sm:text-4xl font-extrabold text-[#5B1E84]">
+              <div className="datara-display datara-wrap-anywhere text-3xl sm:text-4xl font-extrabold text-[#5E1A93]">
                 {st.value}
               </div>
-              <div className="datara-mono-label datara-wrap-anywhere text-xs font-extrabold uppercase tracking-wider text-[#E61C7A]">
+              <div className="datara-mono-label datara-wrap-anywhere text-xs font-extrabold uppercase tracking-wider text-[#E6177C]">
                 {st.label}
               </div>
-              {st.note && <p className="datara-wrap-anywhere text-xs text-[#574864]">{st.note}</p>}
+              {st.note && <p className="datara-wrap-anywhere text-xs text-[#5A4D6B]">{st.note}</p>}
             </div>
           ))}
         </div>
@@ -338,13 +338,13 @@ export function QuoteSection({ section }) {
   return (
     <div className="space-y-4 min-w-0">
       <BuilderSectionHeader section={section} />
-      <blockquote className="datara-card-yellow bg-[#F5E11B] p-6 sm:p-8 text-[#14091E] space-y-3">
+      <blockquote className="datara-card-yellow bg-[#FFE02E] p-6 sm:p-8 text-[#170C2B] space-y-3">
         <p className="datara-display datara-wrap-anywhere text-xl sm:text-2xl font-extrabold leading-snug whitespace-pre-line">
           &ldquo;{section.content || section.subheading || 'Quote text'}&rdquo;
         </p>
         {(data.author || data.role) && (
-          <footer className="datara-mono-label datara-wrap-anywhere text-xs font-extrabold uppercase tracking-wider text-[#5B1E84]">
-            {[data.author, data.role].filter(Boolean).join(' — ')}
+          <footer className="datara-mono-label datara-wrap-anywhere text-xs font-extrabold uppercase tracking-wider text-[#5E1A93]">
+            {[data.author, data.role].filter(Boolean).join(' - ')}
           </footer>
         )}
       </blockquote>
@@ -367,15 +367,15 @@ export function CustomInfoCardsSection({ section }) {
               className="datara-card w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)] bg-white p-6 space-y-2.5"
             >
               {card.badge && (
-                <span className="datara-mono-label datara-wrap-anywhere inline-block max-w-full border border-[#14091E] bg-[#F5E11B] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#14091E]">
+                <span className="datara-mono-label datara-wrap-anywhere inline-block max-w-full border border-[#170C2B] bg-[#FFE02E] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#170C2B]">
                   {card.badge}
                 </span>
               )}
-              <h3 className="datara-display datara-wrap-anywhere text-lg font-extrabold text-[#5B1E84]">
+              <h3 className="datara-display datara-wrap-anywhere text-lg font-extrabold text-[#5E1A93]">
                 {card.title}
               </h3>
               {card.description && (
-                <p className="datara-wrap-anywhere text-sm text-[#574864] leading-relaxed whitespace-pre-line">
+                <p className="datara-wrap-anywhere text-sm text-[#5A4D6B] leading-relaxed whitespace-pre-line">
                   {card.description}
                 </p>
               )}
@@ -407,21 +407,21 @@ export function SpeakersGuestsSection({ section }) {
               key={`${sp.name}-${idx}`}
               className="datara-card w-full sm:w-[calc((100%_-_1.5rem)/2)] lg:w-[calc((100%_-_3rem)/3)] bg-white p-6 space-y-2.5"
             >
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAE5F0] text-[#5B1E84]">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9DAB4] text-[#5E1A93]">
                 <User className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="datara-display text-xl font-extrabold text-[#14091E]">{sp.name}</h3>
+              <h3 className="datara-display text-xl font-extrabold text-[#170C2B]">{sp.name}</h3>
               {(sp.role || sp.organization) && (
-                <p className="text-xs font-bold uppercase tracking-wider text-[#E61C7A]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#E6177C]">
                   {[sp.role, sp.organization].filter(Boolean).join(' · ')}
                 </p>
               )}
               {sp.topic && (
-                <p className="text-sm font-semibold text-[#5B1E84]">Session: {sp.topic}</p>
+                <p className="text-sm font-semibold text-[#5E1A93]">Session: {sp.topic}</p>
               )}
-              {sp.bio && <p className="text-sm text-[#574864]">{sp.bio}</p>}
+              {sp.bio && <p className="text-sm text-[#5A4D6B]">{sp.bio}</p>}
               {sp.timeLabel && (
-                <p className="text-xs font-semibold text-[#574864]">{sp.timeLabel}</p>
+                <p className="text-xs font-semibold text-[#5A4D6B]">{sp.timeLabel}</p>
               )}
             </article>
           ))}
@@ -441,13 +441,13 @@ export function RulesEligibilitySection({ section }) {
         {(data.eligibility || data.teamSize) && (
           <div className="flex flex-wrap gap-3">
             {data.eligibility && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#48116D]/20 bg-[#FAF7FD] px-3 py-1.5 text-xs font-bold text-[#48116D]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#5E1A93]/20 bg-[#F8EEDA] px-3 py-1.5 text-xs font-bold text-[#5E1A93]">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 Eligibility: {data.eligibility}
               </span>
             )}
             {data.teamSize && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#48116D]/20 bg-[#FAF7FD] px-3 py-1.5 text-xs font-bold text-[#48116D]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#5E1A93]/20 bg-[#F8EEDA] px-3 py-1.5 text-xs font-bold text-[#5E1A93]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Team Size: {data.teamSize}
               </span>
@@ -455,12 +455,12 @@ export function RulesEligibilitySection({ section }) {
           </div>
         )}
         {section.content && (
-          <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+          <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
             {section.content}
           </p>
         )}
         {rules.length > 0 && (
-          <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-[#14091E]/85">
+          <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-[#170C2B]/85">
             {rules.map((rule, idx) => (
               <li key={idx}>{rule}</li>
             ))}
@@ -477,7 +477,7 @@ export function PrizesSection({ section }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -488,16 +488,16 @@ export function PrizesSection({ section }) {
               key={`${pr.rank}-${idx}`}
               className="datara-card w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)] bg-white p-6 space-y-2"
             >
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5E11B] border border-[#14091E] text-[#14091E]">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFE02E] border border-[#170C2B] text-[#170C2B]">
                 <Trophy className="h-5 w-5" aria-hidden="true" />
               </div>
-              <div className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#E61C7A]">
+              <div className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#E6177C]">
                 {pr.rank}
               </div>
-              <div className="datara-display text-2xl font-extrabold text-[#5B1E84]">
+              <div className="datara-display text-2xl font-extrabold text-[#5E1A93]">
                 {pr.reward}
               </div>
-              {pr.note && <p className="text-sm text-[#574864]">{pr.note}</p>}
+              {pr.note && <p className="text-sm text-[#5A4D6B]">{pr.note}</p>}
             </div>
           ))}
         </div>
@@ -530,12 +530,12 @@ export function FaqsSection({ section }) {
           {items.map((item, idx) => (
             <details
               key={`${item.question}-${idx}`}
-              className="datara-card group bg-white p-5 open:ring-2 open:ring-[#5B1E84]/20"
+              className="datara-card group bg-white p-5 open:ring-2 open:ring-[#5E1A93]/20"
             >
-              <summary className="cursor-pointer font-bold text-[#14091E] text-sm sm:text-base">
+              <summary className="cursor-pointer font-bold text-[#170C2B] text-sm sm:text-base">
                 {item.question}
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-[#574864] whitespace-pre-line">
+              <p className="mt-3 text-sm leading-relaxed text-[#5A4D6B] whitespace-pre-line">
                 {item.answer}
               </p>
             </details>
@@ -555,16 +555,16 @@ export function VideoSection({ section }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {uploadedVideoUrl ? (
-        <div className="datara-card overflow-hidden bg-[#14091E]">
+        <div className="datara-card overflow-hidden bg-[#170C2B]">
           <video controls className="w-full max-h-[540px]" src={uploadedVideoUrl} />
         </div>
       ) : externalVideoUrl ? (
         <div className="datara-card bg-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1 min-w-0 flex-1">
-            <h3 className="datara-display datara-wrap-anywhere text-lg font-extrabold text-[#5B1E84]">
+            <h3 className="datara-display datara-wrap-anywhere text-lg font-extrabold text-[#5E1A93]">
               Watch Event Video
             </h3>
-            {caption && <p className="datara-wrap-anywhere text-sm text-[#574864]">{caption}</p>}
+            {caption && <p className="datara-wrap-anywhere text-sm text-[#5A4D6B]">{caption}</p>}
           </div>
           {renderCtaButton('Open Video Link', externalVideoUrl, true)}
         </div>
@@ -613,7 +613,7 @@ export function ImageCarouselSection({ section }) {
         <EmptyState title="No Slides Available" description="Images for this carousel will appear once published." />
       ) : (
         <div className="datara-card overflow-hidden bg-white">
-          <div className="relative aspect-[16/9] bg-[#14091E] flex items-center justify-center">
+          <div className="relative aspect-[16/9] bg-[#170C2B] flex items-center justify-center">
             <img
               src={current.url}
               alt={current.alt}
@@ -627,7 +627,7 @@ export function ImageCarouselSection({ section }) {
                   onClick={() =>
                     setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length)
                   }
-                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border-2 border-[#14091E] bg-[#F5E11B] p-2 text-[#14091E] shadow"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border-2 border-[#170C2B] bg-[#FFE02E] p-2 text-[#170C2B] shadow"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -635,7 +635,7 @@ export function ImageCarouselSection({ section }) {
                   type="button"
                   aria-label="Next slide"
                   onClick={() => setActiveIndex((prev) => (prev + 1) % slides.length)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border-2 border-[#14091E] bg-[#F5E11B] p-2 text-[#14091E] shadow"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border-2 border-[#170C2B] bg-[#FFE02E] p-2 text-[#170C2B] shadow"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -643,7 +643,7 @@ export function ImageCarouselSection({ section }) {
             )}
           </div>
           {(current.caption || slides.length > 1) && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#14091E]/10 px-5 py-3 text-xs font-semibold text-[#574864]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#170C2B]/10 px-5 py-3 text-xs font-semibold text-[#5A4D6B]">
               <span>{current.caption || `Slide ${safeIndex + 1}`}</span>
               {slides.length > 1 && (
                 <span>
@@ -669,11 +669,11 @@ export function RegistrationSection({ section, event }) {
       <div className="datara-card bg-white p-5 sm:p-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-2 max-w-2xl min-w-0">
           {data.statusLabel && (
-            <span className="datara-mono-label datara-wrap-anywhere inline-block max-w-full border border-[#14091E] bg-[#F5E11B] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#14091E]">
+            <span className="datara-mono-label datara-wrap-anywhere inline-block max-w-full border border-[#170C2B] bg-[#FFE02E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#170C2B]">
               {data.statusLabel}
             </span>
           )}
-          <p className="datara-wrap-anywhere text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+          <p className="datara-wrap-anywhere text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
             {data.instructions ||
               section.content ||
               (registrationUrl
@@ -681,7 +681,7 @@ export function RegistrationSection({ section, event }) {
                 : 'Registration details will be announced soon.')}
           </p>
           {data.deadlineLabel && (
-            <p className="datara-wrap-anywhere text-xs font-bold uppercase tracking-wider text-[#E61C7A]">
+            <p className="datara-wrap-anywhere text-xs font-bold uppercase tracking-wider text-[#E6177C]">
               Deadline: {data.deadlineLabel}
             </p>
           )}
@@ -692,13 +692,13 @@ export function RegistrationSection({ section, event }) {
             href={registrationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="datara-btn datara-mono-label inline-flex items-center justify-center gap-2 bg-[#5B1E84] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#E61C7A] shrink-0"
+            className="datara-btn datara-mono-label inline-flex items-center justify-center gap-2 bg-[#5E1A93] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#E6177C] shrink-0"
           >
             {buttonLabel}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         ) : (
-          <span className="datara-mono-label inline-flex items-center border-2 border-[#14091E]/25 bg-[#FAF7FD] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#574864] shrink-0">
+          <span className="datara-mono-label inline-flex items-center border-2 border-[#170C2B]/25 bg-[#F8EEDA] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#5A4D6B] shrink-0">
             Registration Link Pending
           </span>
         )}
@@ -725,17 +725,17 @@ export function ExternalLinksSection({ section }) {
               href={safeExternalUrl(link.url)}
               target="_blank"
               rel="noopener noreferrer"
-              className="datara-card datara-link-card bg-white p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 hover:border-[#E61C7A]"
+              className="datara-card datara-link-card bg-white p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 hover:border-[#E6177C]"
             >
               <div className="datara-link-card-body space-y-1 min-w-0 flex-1">
-                <h3 className="datara-display datara-link-card-title text-base font-extrabold text-[#5B1E84]">
+                <h3 className="datara-display datara-link-card-title text-base font-extrabold text-[#5E1A93]">
                   {link.label || link.url}
                 </h3>
                 {link.description && (
-                  <p className="datara-link-card-desc text-xs text-[#574864]">{link.description}</p>
+                  <p className="datara-link-card-desc text-xs text-[#5A4D6B]">{link.description}</p>
                 )}
               </div>
-              <ExternalLink className="h-4 w-4 text-[#E61C7A] shrink-0" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4 text-[#E6177C] shrink-0" aria-hidden="true" />
             </a>
           ))}
         </div>
@@ -770,17 +770,17 @@ export function DownloadsSection({ section }) {
               href={safeExternalUrl(file.url)}
               target="_blank"
               rel="noopener noreferrer"
-              className="datara-card datara-link-card bg-white p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 hover:border-[#E61C7A]"
+              className="datara-card datara-link-card bg-white p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 hover:border-[#E6177C]"
             >
               <div className="datara-link-card-body space-y-1 min-w-0 flex-1">
-                <h3 className="datara-display datara-link-card-title text-base font-extrabold text-[#14091E]">
+                <h3 className="datara-display datara-link-card-title text-base font-extrabold text-[#170C2B]">
                   {file.label}
                 </h3>
                 {file.description && (
-                  <p className="datara-link-card-desc text-xs text-[#574864]">{file.description}</p>
+                  <p className="datara-link-card-desc text-xs text-[#5A4D6B]">{file.description}</p>
                 )}
               </div>
-              <Download className="h-4 w-4 text-[#5B1E84] shrink-0" aria-hidden="true" />
+              <Download className="h-4 w-4 text-[#5E1A93] shrink-0" aria-hidden="true" />
             </a>
           ))}
         </div>
@@ -799,31 +799,31 @@ export function ImportantInstructionsSection({ section }) {
       <BuilderSectionHeader section={section} />
       <div className="datara-card bg-white p-5 sm:p-8 space-y-4">
         {section.content && (
-          <p className="datara-wrap-anywhere text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+          <p className="datara-wrap-anywhere text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
             {section.content}
           </p>
         )}
         {list.length > 0 && (
-          <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-[#14091E]/85">
+          <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-[#170C2B]/85">
             {list.map((line, idx) => (
               <li key={idx} className="datara-wrap-anywhere">{line}</li>
             ))}
           </ul>
         )}
         {hasCoord && (
-          <div className="pt-4 border-t border-[#14091E]/10 space-y-2 text-sm min-w-0">
-            <p className="datara-mono-label text-[11px] font-extrabold uppercase tracking-wider text-[#5B1E84]">
+          <div className="pt-4 border-t border-[#170C2B]/10 space-y-2 text-sm min-w-0">
+            <p className="datara-mono-label text-[11px] font-extrabold uppercase tracking-wider text-[#5E1A93]">
               Coordinator Contact
             </p>
             {data.coordinatorName && (
-              <p className="datara-wrap-anywhere font-bold text-[#14091E]">{data.coordinatorName}</p>
+              <p className="datara-wrap-anywhere font-bold text-[#170C2B]">{data.coordinatorName}</p>
             )}
             {data.coordinatorEmail && (
               <p className="inline-flex max-w-full items-center gap-2 min-w-0">
-                <Mail className="h-4 w-4 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#E6177C] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${data.coordinatorEmail}`}
-                  className="datara-wrap-anywhere font-medium text-[#5B1E84] hover:text-[#E61C7A] underline"
+                  className="datara-wrap-anywhere font-medium text-[#5E1A93] hover:text-[#E6177C] underline"
                 >
                   {data.coordinatorEmail}
                 </a>
@@ -838,10 +838,10 @@ export function ImportantInstructionsSection({ section }) {
 
 export function UnknownSectionFallback({ section }) {
   return (
-    <div className="datara-card bg-[#FAF7FD] p-6 space-y-2">
+    <div className="datara-card bg-[#F8EEDA] p-6 space-y-2">
       <BuilderSectionHeader section={section} />
       {section?.content && (
-        <p className="text-sm text-[#574864] whitespace-pre-line">{section.content}</p>
+        <p className="text-sm text-[#5A4D6B] whitespace-pre-line">{section.content}</p>
       )}
     </div>
   );

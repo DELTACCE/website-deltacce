@@ -12,18 +12,18 @@ import {
 } from 'lucide-react';
 
 const STATUS_BADGE_MAP = {
-  published: 'bg-[#9AC21E] text-[#14091E] border-[#14091E]',
-  draft: 'bg-[#EAE5F0] text-[#14091E] border-[#14091E]',
-  unpublished: 'bg-[#FFF3CD] text-[#5C4300] border-[#14091E]',
-  scheduled: 'bg-[#F5E11B] text-[#14091E] border-[#14091E]',
+  published: 'bg-[#A4E22B] text-[#170C2B] border-[#170C2B]',
+  draft: 'bg-[#E9DAB4] text-[#170C2B] border-[#170C2B]',
+  unpublished: 'bg-[#FFF3CD] text-[#5C4300] border-[#170C2B]',
+  scheduled: 'bg-[#FFE02E] text-[#170C2B] border-[#170C2B]',
   archived: 'bg-[#E2E8F0] text-[#475569] border-[#475569]',
-  new: 'bg-[#E61C7A] text-white border-[#14091E]',
-  in_review: 'bg-[#F26D1F] text-white border-[#14091E]',
-  handled: 'bg-[#9AC21E] text-[#14091E] border-[#14091E]',
-  super_admin: 'bg-[#5B1E84] text-[#F5E11B] border-[#14091E]',
-  admin: 'bg-[#E61C7A] text-white border-[#14091E]',
-  editor: 'bg-[#F5E11B] text-[#14091E] border-[#14091E]',
-  active: 'bg-[#9AC21E] text-[#14091E] border-[#14091E]',
+  new: 'bg-[#E6177C] text-white border-[#170C2B]',
+  in_review: 'bg-[#F26D1F] text-white border-[#170C2B]',
+  handled: 'bg-[#A4E22B] text-[#170C2B] border-[#170C2B]',
+  super_admin: 'bg-[#5E1A93] text-[#FFE02E] border-[#170C2B]',
+  admin: 'bg-[#E6177C] text-white border-[#170C2B]',
+  editor: 'bg-[#FFE02E] text-[#170C2B] border-[#170C2B]',
+  active: 'bg-[#A4E22B] text-[#170C2B] border-[#170C2B]',
   inactive: 'bg-[#FEE2E2] text-[#991B1B] border-[#991B1B]',
 };
 
@@ -31,7 +31,7 @@ export function AdminStatusBadge({ value, label, className = '' }) {
   const key = typeof value === 'string' ? value.toLowerCase() : '';
   const style =
     STATUS_BADGE_MAP[key] || 'da-inset da-text border-[var(--da-border)]';
-  const text = label || (typeof value === 'string' ? value.replace(/_/g, ' ') : '—');
+  const text = label || (typeof value === 'string' ? value.replace(/_/g, ' ') : '-');
   return (
     <span
       className={`datara-mono-label inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${style} ${className}`}
@@ -53,9 +53,9 @@ export function AdminThemeToggle({ theme = 'light', onToggle, className = '' }) 
       className={`da-btn-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded px-2.5 sm:px-3 py-1.5 text-xs font-bold ${className}`}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 text-[#F5E11B]" aria-hidden="true" />
+        <Sun className="h-4 w-4 text-[#FFE02E]" aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4 text-[#5B1E84]" aria-hidden="true" />
+        <Moon className="h-4 w-4 text-[#5E1A93]" aria-hidden="true" />
       )}
       <span className="hidden md:inline">{isDark ? 'Light' : 'Dark'}</span>
     </button>
@@ -311,7 +311,7 @@ export function ConfirmDialog({
             onClick={onConfirm}
             className={`inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[var(--da-border)] px-4 py-2 text-sm font-bold shadow-[3px_3px_0_var(--da-shadow)] disabled:opacity-50 ${
               destructive
-                ? 'bg-[#C41264] text-white hover:bg-[#9E0B4E]'
+                ? 'bg-[#B30F63] text-white hover:bg-[#9E0B4E]'
                 : 'da-btn-primary'
             }`}
           >
@@ -338,7 +338,7 @@ export function PaginationBar({ page, pageSize, itemCount, hasMore, onPageChange
           type="button"
           onClick={() => onPageChange(Math.max(0, page - 1))}
           disabled={page === 0}
-          className="da-btn-secondary inline-flex min-h-[40px] items-center gap-1 rounded px-3 py-1.5 font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E] disabled:opacity-40 disabled:pointer-events-none"
+          className="da-btn-secondary inline-flex min-h-[40px] items-center gap-1 rounded px-3 py-1.5 font-bold hover:!bg-[#FFE02E] hover:!text-[#170C2B] disabled:opacity-40 disabled:pointer-events-none"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           Previous
@@ -347,7 +347,7 @@ export function PaginationBar({ page, pageSize, itemCount, hasMore, onPageChange
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={!hasMore}
-          className="da-btn-secondary inline-flex min-h-[40px] items-center gap-1 rounded px-3 py-1.5 font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E] disabled:opacity-40 disabled:pointer-events-none"
+          className="da-btn-secondary inline-flex min-h-[40px] items-center gap-1 rounded px-3 py-1.5 font-bold hover:!bg-[#FFE02E] hover:!text-[#170C2B] disabled:opacity-40 disabled:pointer-events-none"
         >
           Next
           <ChevronRight className="h-4 w-4" aria-hidden="true" />

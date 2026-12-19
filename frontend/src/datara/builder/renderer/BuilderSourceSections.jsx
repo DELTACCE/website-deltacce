@@ -55,7 +55,7 @@ export function EventDetailsSection({ section, event }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -67,13 +67,13 @@ export function EventDetailsSection({ section, event }) {
               <div
                 key={`${item.label}-${item.value}`}
                 data-testid="event-detail-card"
-                className="rounded-2xl border border-[#48116D]/15 bg-white p-5"
+                className="rounded-2xl border border-[#5E1A93]/15 bg-white p-5"
               >
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#171717] break-words">
+                <div className="mt-1 font-semibold text-[#170C2B] break-words">
                   {item.value}
                 </div>
               </div>
@@ -110,7 +110,7 @@ export function ScheduleSection({ section, event }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -126,27 +126,27 @@ export function ScheduleSection({ section, event }) {
             {customEntries.map((entry, idx) => (
               <div key={`${entry.title}-${idx}`} className="datara-card bg-white p-5 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="datara-display text-lg font-extrabold text-[#5B1E84]">
+                  <h3 className="datara-display text-lg font-extrabold text-[#5E1A93]">
                     {entry.title}
                   </h3>
                   <div className="flex flex-wrap items-center gap-2">
                     {entry.dateLabel && (
-                      <span className="datara-mono-label border border-[#48116D]/25 bg-[#F4EFF8] px-2.5 py-0.5 text-xs font-bold text-[#48116D]">
+                      <span className="datara-mono-label border border-[#5E1A93]/25 bg-[#F0E3C4] px-2.5 py-0.5 text-xs font-bold text-[#5E1A93]">
                         {entry.dateLabel}
                       </span>
                     )}
                     {entry.timeLabel && (
-                      <span className="datara-mono-label border border-[#14091E] bg-[#F5E11B] px-2.5 py-0.5 text-xs font-extrabold text-[#14091E]">
+                      <span className="datara-mono-label border border-[#170C2B] bg-[#FFE02E] px-2.5 py-0.5 text-xs font-extrabold text-[#170C2B]">
                         {entry.timeLabel}
                       </span>
                     )}
                   </div>
                 </div>
                 {entry.description && (
-                  <p className="text-sm text-[#574864] whitespace-pre-line">{entry.description}</p>
+                  <p className="text-sm text-[#5A4D6B] whitespace-pre-line">{entry.description}</p>
                 )}
                 {(entry.venue || entry.speaker) && (
-                  <p className="text-xs font-semibold text-[#E61C7A]">
+                  <p className="text-xs font-semibold text-[#E6177C]">
                     {[entry.speaker, entry.venue].filter(Boolean).join(' · ')}
                   </p>
                 )}
@@ -217,7 +217,7 @@ export function ArtistsSection({ section, event }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -250,11 +250,11 @@ export function ArtistsSection({ section, event }) {
               <article
                 key={artist.id}
                 className={`datara-card min-w-0 overflow-hidden bg-white flex flex-col ${
-                  artist.isHeadliner ? 'border-[#D81B81] ring-2 ring-[#F5E11B]' : ''
+                  artist.isHeadliner ? 'border-[#E6177C] ring-2 ring-[#FFE02E]' : ''
                 }`}
               >
                 {artist.bannerUrl && (
-                  <div className="aspect-video w-full overflow-hidden border-b border-[#48116D]/12 bg-[#14091E]">
+                  <div className="aspect-video w-full overflow-hidden border-b border-[#5E1A93]/12 bg-[#170C2B]">
                     <img
                       src={artist.bannerUrl}
                       alt={artist.bannerAlt || `${name} stage banner`}
@@ -264,7 +264,7 @@ export function ArtistsSection({ section, event }) {
                 )}
                 <div className="flex flex-1 flex-col gap-4 p-6">
                   {artist.photoUrl && (
-                    <div className="mx-auto flex aspect-[3/4] w-full max-w-[200px] items-center justify-center overflow-hidden rounded-xl border border-[#48116D]/15 bg-[#F3EEF8]">
+                    <div className="mx-auto flex aspect-[3/4] w-full max-w-[200px] items-center justify-center overflow-hidden rounded-xl border border-[#5E1A93]/15 bg-[#F0E3C4]">
                       <img
                         src={artist.photoUrl}
                         alt={artist.photoAlt || `${name} photo`}
@@ -275,24 +275,24 @@ export function ArtistsSection({ section, event }) {
                   <div className="space-y-2">
                     <div className="flex flex-wrap gap-2">
                       {artist.isHeadliner && (
-                        <span className="datara-mono-label inline-flex items-center gap-1 border-2 border-[#14091E] bg-[#F5E11B] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#14091E]">
+                        <span className="datara-mono-label inline-flex items-center gap-1 border-2 border-[#170C2B] bg-[#FFE02E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#170C2B]">
                           Headliner
                         </span>
                       )}
                       {artist.genreOrRole && (
-                        <span className="datara-mono-label border border-[#48116D]/25 bg-[#F4EFF8] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#48116D]">
+                        <span className="datara-mono-label border border-[#5E1A93]/25 bg-[#F0E3C4] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#5E1A93]">
                           {artist.genreOrRole}
                         </span>
                       )}
                     </div>
-                    <h3 className="datara-display text-2xl font-extrabold text-[#14091E]">
+                    <h3 className="datara-display text-2xl font-extrabold text-[#170C2B]">
                       {name}
                     </h3>
                     {artist.bio && (
-                      <p className="text-sm text-[#574864] whitespace-pre-line">{artist.bio}</p>
+                      <p className="text-sm text-[#5A4D6B] whitespace-pre-line">{artist.bio}</p>
                     )}
                     {(dateText || win || artist.venue) && (
-                      <p className="text-xs font-semibold text-[#5B1E84]">
+                      <p className="text-xs font-semibold text-[#5E1A93]">
                         {[dateText, win, artist.venue].filter(Boolean).join(' · ')}
                       </p>
                     )}
@@ -304,7 +304,7 @@ export function ArtistsSection({ section, event }) {
                             href={safeExternalUrl(url)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded border border-[#14091E] bg-[#FAF7FD] px-2.5 py-1 text-xs font-bold text-[#5B1E84] hover:bg-[#5B1E84] hover:text-white"
+                            className="inline-flex items-center gap-1 rounded border border-[#170C2B] bg-[#F8EEDA] px-2.5 py-1 text-xs font-bold text-[#5E1A93] hover:bg-[#5E1A93] hover:text-white"
                           >
                             {SOCIAL_LABELS[k]}
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -346,7 +346,7 @@ export function AwardsSection({ section }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -370,10 +370,10 @@ export function AwardsSection({ section }) {
             <article
               key={category.id || category.slug || category.name}
               aria-label={category.name}
-              className="w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)] rounded-2xl border border-[#48116D]/15 bg-white p-6 flex flex-col gap-3"
+              className="w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)] rounded-2xl border border-[#5E1A93]/15 bg-white p-6 flex flex-col gap-3"
             >
               {category.badgeUrl ? (
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-[#48116D]/15 bg-[#EAE5F0]/40 p-1">
+                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-[#5E1A93]/15 bg-[#E9DAB4]/40 p-1">
                   <img
                     src={category.badgeUrl}
                     alt={category.badgeAlt || `${category.name} badge`}
@@ -381,28 +381,28 @@ export function AwardsSection({ section }) {
                   />
                 </div>
               ) : (
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAE5F0] text-[#48116D]">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9DAB4] text-[#5E1A93]">
                   <Award className="h-5 w-5" aria-hidden="true" />
                 </div>
               )}
-              <h3 className="text-lg font-extrabold text-[#171717]">{category.name}</h3>
+              <h3 className="text-lg font-extrabold text-[#170C2B]">{category.name}</h3>
               {category.description && (
-                <p className="text-sm text-[#574864] leading-relaxed">{category.description}</p>
+                <p className="text-sm text-[#5A4D6B] leading-relaxed">{category.description}</p>
               )}
               {Array.isArray(category.awardees) && category.awardees.length > 0 && (
-                <div className="pt-3 border-t border-[#48116D]/12 space-y-2">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B1E84]">
+                <div className="pt-3 border-t border-[#5E1A93]/12 space-y-2">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#5E1A93]">
                     Honourees
                   </p>
                   {category.awardees.map((aw) => (
                     <div
                       key={aw.id || aw.name}
                       data-testid="award-honouree-box"
-                      className="rounded-lg bg-[#FAF7FD] p-2.5 text-xs"
+                      className="rounded-lg bg-[#F8EEDA] p-2.5 text-xs"
                     >
-                      <p className="font-bold text-[#14091E]">{aw.name}</p>
+                      <p className="font-bold text-[#170C2B]">{aw.name}</p>
                       {(aw.designationOrRole || aw.organization) && (
-                        <p className="text-[#574864]">
+                        <p className="text-[#5A4D6B]">
                           {[aw.designationOrRole, aw.organization].filter(Boolean).join(', ')}
                         </p>
                       )}
@@ -444,7 +444,7 @@ export function AwardeesSection({ section }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -470,7 +470,7 @@ export function AwardeesSection({ section }) {
               className="datara-card w-full sm:w-[calc((100%_-_1.5rem)/2)] lg:w-[calc((100%_-_3rem)/3)] bg-white p-5 flex flex-col gap-3"
             >
               {aw.photoUrl && (
-                <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden rounded-xl border border-[#48116D]/15 bg-[#F3EEF8]">
+                <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden rounded-xl border border-[#5E1A93]/15 bg-[#F0E3C4]">
                   <img
                     src={aw.photoUrl}
                     alt={aw.photoAlt || aw.name}
@@ -478,17 +478,17 @@ export function AwardeesSection({ section }) {
                   />
                 </div>
               )}
-              <span className="datara-mono-label self-start border border-[#14091E] bg-[#F5E11B] px-2 py-0.5 text-[10px] font-extrabold uppercase text-[#14091E]">
+              <span className="datara-mono-label self-start border border-[#170C2B] bg-[#FFE02E] px-2 py-0.5 text-[10px] font-extrabold uppercase text-[#170C2B]">
                 {aw.categoryName}
               </span>
-              <h3 className="datara-display text-lg font-extrabold text-[#14091E]">{aw.name}</h3>
+              <h3 className="datara-display text-lg font-extrabold text-[#170C2B]">{aw.name}</h3>
               {(aw.designationOrRole || aw.organization) && (
-                <p className="text-xs font-semibold text-[#5B1E84]">
+                <p className="text-xs font-semibold text-[#5E1A93]">
                   {[aw.designationOrRole, aw.organization].filter(Boolean).join(' · ')}
                 </p>
               )}
               {(aw.achievementSummary || aw.bio) && (
-                <p className="text-sm text-[#574864]">{aw.achievementSummary || aw.bio}</p>
+                <p className="text-sm text-[#5A4D6B]">{aw.achievementSummary || aw.bio}</p>
               )}
             </article>
           ))}
@@ -528,7 +528,7 @@ export function GallerySection({ section, event }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}
@@ -585,7 +585,7 @@ export function PartnersSection({ section }) {
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] whitespace-pre-line">
           {section.content}
         </p>
       )}

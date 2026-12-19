@@ -1,27 +1,27 @@
 import React from 'react';
 
 const STATUS_STYLES = {
-  Upcoming: 'bg-[#F5E11B] text-[#14091E] border-[#14091E]',
-  Live: 'bg-[#9AC21E] text-[#14091E] border-[#14091E]',
-  Completed: 'bg-white/80 text-[#574864] border-[#14091E]',
-  TBD: 'bg-[#F26D1F] text-white border-[#14091E]',
-  'To Be Announced': 'bg-[#F26D1F] text-white border-[#14091E]',
-  Pinned: 'bg-[#E61C7A] text-white border-[#14091E]',
-  'Main Day': 'bg-[#E61C7A] text-white border-[#14091E]',
-  Flagship: 'bg-[#5B1E84] text-[#F5E11B] border-[#14091E]',
+  Upcoming: 'bg-[#FFE02E] text-[#170C2B] border-[#170C2B]',
+  Live: 'bg-[#A4E22B] text-[#170C2B] border-[#170C2B]',
+  Completed: 'bg-[#F3E8CF] text-[#5A4D6B] border-[#170C2B]',
+  TBD: 'bg-[#F26D1F] text-[#170C2B] border-[#170C2B]',
+  'To Be Announced': 'bg-[#F26D1F] text-[#170C2B] border-[#170C2B]',
+  Pinned: 'bg-[#E6177C] text-white border-[#E6177C]',
+  'Main Day': 'bg-[#E6177C] text-white border-[#170C2B]',
+  Flagship: 'bg-[#170C2B] text-[#FFE02E] border-[#170C2B]',
 };
 
 /**
- * Brochure-style status tag.
+ * Pill status tag in the Expedition palette.
  */
 export default function StatusBadge({ status = 'Upcoming', className = '' }) {
   const style = STATUS_STYLES[status] || STATUS_STYLES.Upcoming;
   return (
     <span
-      className={`datara-mono-label inline-flex items-center gap-1.5 border-2 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${style} ${className}`}
+      className={`datara-mono-label inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-2.5 py-0.5 text-[11px] uppercase tracking-[0.12em] ${style} ${className}`}
     >
       {status === 'Live' && (
-        <span className="h-2 w-2 rounded-full bg-[#14091E] animate-pulse" aria-hidden="true" />
+        <span className="h-2 w-2 animate-pulse rounded-full bg-[#170C2B]" aria-hidden="true" />
       )}
       {status}
     </span>

@@ -21,7 +21,7 @@ export default function DataraAnnouncements() {
         </HeroStagger>
       </section>
 
-      <section className="relative datara-fluid-band-open py-14 sm:py-20 text-[#14091E]">
+      <section className="relative datara-fluid-band-open py-14 sm:py-20 text-[#170C2B]">
         <RevealSection className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
           <AnnouncementsContainer />
         </RevealSection>

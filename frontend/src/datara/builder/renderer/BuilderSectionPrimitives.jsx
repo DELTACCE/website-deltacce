@@ -32,16 +32,16 @@ export function MediaPreviewOrFallback({
   if (!url && isStaged) {
     return (
       <div
-        className={`flex ${ratioClass} w-full flex-col items-center justify-center border border-[#D81B81]/30 bg-[#FAF7FD] px-4 py-6 text-center text-xs font-semibold text-[#5B1E84] ${className}`}
+        className={`flex ${ratioClass} w-full flex-col items-center justify-center border border-[#E6177C]/30 bg-[#F8EEDA] px-4 py-6 text-center text-xs font-semibold text-[#5E1A93] ${className}`}
       >
-        <Lock className="mb-1.5 h-5 w-5 text-[#E61C7A]" aria-hidden="true" />
+        <Lock className="mb-1.5 h-5 w-5 text-[#E6177C]" aria-hidden="true" />
         <span>Staged media pending promotion to public media.</span>
       </div>
     );
   }
   if (!url) return null;
   return (
-    <div className={`overflow-hidden bg-[#F4EFF8] ${ratioClass} ${className}`}>
+    <div className={`overflow-hidden bg-[#F0E3C4] ${ratioClass} ${className}`}>
       <img
         src={url}
         alt={alt || ''}
@@ -129,7 +129,7 @@ function BuilderCardAction({ item, eventSlug, isPreview, onPreviewItemDetail, sh
       return (
         <Link
           to={item.sourceRoute}
-          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
         >
           {item.action_label || 'View Details'}
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -144,7 +144,7 @@ function BuilderCardAction({ item, eventSlug, isPreview, onPreviewItemDetail, sh
         <button
           type="button"
           onClick={() => onPreviewItemDetail(item)}
-          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
         >
           {item.action_label || 'Preview Detail Page'}
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -155,7 +155,7 @@ function BuilderCardAction({ item, eventSlug, isPreview, onPreviewItemDetail, sh
     return (
       <Link
         to={`/datara/events/${eventSlug}/${item.slug}`}
-        className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+        className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
       >
         {item.action_label || 'View Details'}
         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -177,7 +177,7 @@ function BuilderCardAction({ item, eventSlug, isPreview, onPreviewItemDetail, sh
             }
           }
         }}
-        className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+        className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
       >
         {item.action_label || 'Jump to Section'}
         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -193,7 +193,7 @@ function BuilderCardAction({ item, eventSlug, isPreview, onPreviewItemDetail, sh
         href={safeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+        className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5E1A93] hover:text-[#E6177C]"
       >
         {item.action_label || (actionType === 'registration_url' ? 'Register' : 'Open Link')}
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -245,36 +245,36 @@ function BuilderCardItem({
       >
         <div className="space-y-2">
           {showBadge && item.badge && (
-            <span className="datara-mono-label inline-block border border-[#14091E] bg-[#F5E11B] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#14091E]">
+            <span className="datara-mono-label inline-block border border-[#170C2B] bg-[#FFE02E] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#170C2B]">
               {item.badge}
             </span>
           )}
-          <h3 className="datara-display text-lg font-extrabold text-[#14091E] break-words">
+          <h3 className="datara-display text-lg font-extrabold text-[#170C2B] break-words">
             {item.title}
           </h3>
           {item.subtitle && (
-            <p className="text-xs font-semibold text-[#5B1E84] break-words">{item.subtitle}</p>
+            <p className="text-xs font-semibold text-[#5E1A93] break-words">{item.subtitle}</p>
           )}
           {item.short_description && (
-            <p className="text-sm text-[#574864] break-words">{item.short_description}</p>
+            <p className="text-sm text-[#5A4D6B] break-words">{item.short_description}</p>
           )}
           {(dateLabel || timeLabel || item.venue) && (
-            <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[11px] font-semibold text-[#574864]">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[11px] font-semibold text-[#5A4D6B]">
               {dateLabel && (
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="h-3 w-3 text-[#E61C7A]" aria-hidden="true" />
+                  <Calendar className="h-3 w-3 text-[#E6177C]" aria-hidden="true" />
                   {dateLabel}
                 </span>
               )}
               {timeLabel && (
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3 w-3 text-[#E61C7A]" aria-hidden="true" />
+                  <Clock className="h-3 w-3 text-[#E6177C]" aria-hidden="true" />
                   {timeLabel}
                 </span>
               )}
               {item.venue && (
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-[#E61C7A]" aria-hidden="true" />
+                  <MapPin className="h-3 w-3 text-[#E6177C]" aria-hidden="true" />
                   {item.venue}
                 </span>
               )}
@@ -285,7 +285,7 @@ function BuilderCardItem({
               {metaEntries.slice(0, 2).map(([k, v]) => (
                 <span
                   key={k}
-                  className="inline-block rounded border border-[#48116D]/20 bg-[#FAF7FD] px-1.5 py-0.5 text-[10px] font-semibold text-[#48116D]"
+                  className="inline-block rounded border border-[#5E1A93]/20 bg-[#F8EEDA] px-1.5 py-0.5 text-[10px] font-semibold text-[#5E1A93]"
                 >
                   {k}: {String(v)}
                 </span>
@@ -293,7 +293,7 @@ function BuilderCardItem({
             </div>
           )}
         </div>
-        {actionEl && <div className="pt-3 mt-3 border-t border-[#14091E]/10">{actionEl}</div>}
+        {actionEl && <div className="pt-3 mt-3 border-t border-[#170C2B]/10">{actionEl}</div>}
       </article>
     );
   }
@@ -304,7 +304,7 @@ function BuilderCardItem({
         className={`datara-card ${widthClass} ${equalHeight ? 'self-stretch' : ''} flex flex-col sm:flex-row overflow-hidden bg-white`}
       >
         {(imgUrl || item.imageIsStaged) && (
-          <div className="sm:w-2/5 shrink-0 border-b-2 sm:border-b-0 sm:border-r-2 border-[#14091E] bg-[#F4EFF8]">
+          <div className="sm:w-2/5 shrink-0 border-b-2 sm:border-b-0 sm:border-r-2 border-[#170C2B] bg-[#F0E3C4]">
             <MediaPreviewOrFallback
               url={imgUrl}
               isStaged={item.imageIsStaged}
@@ -317,38 +317,38 @@ function BuilderCardItem({
         <div className="flex flex-1 flex-col justify-between p-5 gap-3">
           <div className="space-y-2">
             {showBadge && item.badge && (
-              <span className="datara-mono-label inline-block border border-[#14091E] bg-[#E61C7A] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+              <span className="datara-mono-label inline-block border border-[#170C2B] bg-[#E6177C] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
                 {item.badge}
               </span>
             )}
-            <h3 className="datara-display text-xl font-extrabold text-[#14091E] break-words">
+            <h3 className="datara-display text-xl font-extrabold text-[#170C2B] break-words">
               {item.title}
             </h3>
             {item.subtitle && (
-              <p className="text-xs font-semibold text-[#5B1E84] break-words">{item.subtitle}</p>
+              <p className="text-xs font-semibold text-[#5E1A93] break-words">{item.subtitle}</p>
             )}
             {item.short_description && (
-              <p className="text-sm leading-relaxed text-[#574864] break-words">
+              <p className="text-sm leading-relaxed text-[#5A4D6B] break-words">
                 {item.short_description}
               </p>
             )}
             {(dateLabel || timeLabel || item.venue) && (
-              <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs font-semibold text-[#574864]">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs font-semibold text-[#5A4D6B]">
                 {dateLabel && (
                   <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-[#E61C7A]" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
                     {dateLabel}
                   </span>
                 )}
                 {timeLabel && (
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-[#E61C7A]" aria-hidden="true" />
+                    <Clock className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
                     {timeLabel}
                   </span>
                 )}
                 {item.venue && (
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-[#E61C7A]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
                     {item.venue}
                   </span>
                 )}
@@ -359,7 +359,7 @@ function BuilderCardItem({
                 {metaEntries.slice(0, 4).map(([k, v]) => (
                   <span
                     key={k}
-                    className="inline-block rounded border border-[#48116D]/20 bg-[#FAF7FD] px-2 py-0.5 text-[11px] font-semibold text-[#48116D]"
+                    className="inline-block rounded border border-[#5E1A93]/20 bg-[#F8EEDA] px-2 py-0.5 text-[11px] font-semibold text-[#5E1A93]"
                   >
                     {k}: {String(v)}
                   </span>
@@ -367,7 +367,7 @@ function BuilderCardItem({
               </div>
             )}
           </div>
-          {actionEl && <div className="pt-3 border-t border-[#14091E]/10">{actionEl}</div>}
+          {actionEl && <div className="pt-3 border-t border-[#170C2B]/10">{actionEl}</div>}
         </div>
       </article>
     );
@@ -379,12 +379,12 @@ function BuilderCardItem({
       className={`datara-card group ${widthClass} ${
         equalHeight ? 'self-stretch' : ''
       } flex flex-col justify-between overflow-hidden bg-white ${
-        isFeaturedStyle ? 'ring-2 ring-[#F5E11B]' : ''
+        isFeaturedStyle ? 'ring-2 ring-[#FFE02E]' : ''
       }`}
     >
       <div>
         {imagePlacement === 'background' && imgUrl ? (
-          <div className="relative overflow-hidden border-b-2 border-[#14091E] bg-[#14091E] px-5 py-7 min-h-[168px] flex flex-col justify-end">
+          <div className="relative overflow-hidden border-b-2 border-[#170C2B] bg-[#170C2B] px-5 py-7 min-h-[168px] flex flex-col justify-end">
             <img
               src={imgUrl}
               alt={item.image_alt || `${item.title} poster`}
@@ -396,7 +396,7 @@ function BuilderCardItem({
             />
             <div className="relative z-10 space-y-1.5">
               {showBadge && item.badge && (
-                <span className="datara-mono-label inline-block border border-[#14091E] bg-[#E61C7A] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                <span className="datara-mono-label inline-block border border-[#170C2B] bg-[#E6177C] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
                   {item.badge}
                 </span>
               )}
@@ -404,12 +404,12 @@ function BuilderCardItem({
                 {item.title}
               </h3>
               {item.subtitle && (
-                <p className="text-xs font-medium text-[#F5E11B] break-words">{item.subtitle}</p>
+                <p className="text-xs font-medium text-[#FFE02E] break-words">{item.subtitle}</p>
               )}
             </div>
           </div>
         ) : imgUrl || item.imageIsStaged ? (
-          <div className="border-b-2 border-[#14091E] bg-[#F4EFF8]">
+          <div className="border-b-2 border-[#170C2B] bg-[#F0E3C4]">
             <MediaPreviewOrFallback
               url={imgUrl}
               isStaged={item.imageIsStaged}
@@ -419,13 +419,13 @@ function BuilderCardItem({
             />
           </div>
         ) : (
-          <div className="border-b-2 border-[#14091E] datara-bg-violet px-5 py-6 flex flex-col justify-end min-h-[132px]">
+          <div className="border-b-2 border-[#170C2B] datara-bg-violet px-5 py-6 flex flex-col justify-end min-h-[132px]">
             {showBadge && item.badge && (
-              <span className="datara-mono-label inline-block self-start border border-[#14091E] bg-[#E61C7A] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white mb-2">
+              <span className="datara-mono-label inline-block self-start border border-[#170C2B] bg-[#E6177C] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white mb-2">
                 {item.badge}
               </span>
             )}
-            <h3 className="datara-display text-2xl font-extrabold text-[#F5E11B] leading-tight break-words">
+            <h3 className="datara-display text-2xl font-extrabold text-[#FFE02E] leading-tight break-words">
               {item.title}
             </h3>
             {item.subtitle && (
@@ -438,44 +438,44 @@ function BuilderCardItem({
           {(imgUrl || item.imageIsStaged) && imagePlacement !== 'background' && (
             <div className="space-y-1.5">
               {showBadge && item.badge && (
-                <span className="datara-mono-label inline-block border border-[#14091E] bg-[#E61C7A] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                <span className="datara-mono-label inline-block border border-[#170C2B] bg-[#E6177C] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
                   {item.badge}
                 </span>
               )}
-              <h3 className="datara-display text-xl font-extrabold text-[#14091E] leading-tight break-words">
+              <h3 className="datara-display text-xl font-extrabold text-[#170C2B] leading-tight break-words">
                 {item.title}
               </h3>
               {item.subtitle && (
-                <p className="text-xs font-semibold text-[#5B1E84] break-words">{item.subtitle}</p>
+                <p className="text-xs font-semibold text-[#5E1A93] break-words">{item.subtitle}</p>
               )}
             </div>
           )}
 
           {item.short_description && (
-            <p className="text-sm leading-relaxed text-[#574864] break-words">
+            <p className="text-sm leading-relaxed text-[#5A4D6B] break-words">
               {item.short_description}
             </p>
           )}
 
           {(dateLabel || timeLabel || item.venue) && (
-            <dl className="pt-1 space-y-1.5 text-xs font-semibold text-[#574864]">
+            <dl className="pt-1 space-y-1.5 text-xs font-semibold text-[#5A4D6B]">
               {dateLabel && (
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <Calendar className="h-3.5 w-3.5 text-[#E6177C] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Date</dt>
                   <dd className="break-words">{dateLabel}</dd>
                 </div>
               )}
               {timeLabel && (
                 <div className="flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <Clock className="h-3.5 w-3.5 text-[#E6177C] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Time</dt>
                   <dd className="break-words">{timeLabel}</dd>
                 </div>
               )}
               {item.venue && (
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-[#E6177C] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Venue</dt>
                   <dd className="break-words">{item.venue}</dd>
                 </div>
@@ -488,7 +488,7 @@ function BuilderCardItem({
               {metaEntries.slice(0, 4).map(([k, v]) => (
                 <span
                   key={k}
-                  className="inline-block rounded border border-[#48116D]/20 bg-[#FAF7FD] px-2 py-0.5 text-[11px] font-semibold text-[#48116D]"
+                  className="inline-block rounded border border-[#5E1A93]/20 bg-[#F8EEDA] px-2 py-0.5 text-[11px] font-semibold text-[#5E1A93]"
                 >
                   {k}: {String(v)}
                 </span>
@@ -499,7 +499,7 @@ function BuilderCardItem({
       </div>
 
       {actionEl && (
-        <div className="px-5 sm:px-6 pb-5 pt-3 border-t-2 border-[#14091E]/10 flex items-center justify-between">
+        <div className="px-5 sm:px-6 pb-5 pt-3 border-t-2 border-[#170C2B]/10 flex items-center justify-between">
           {actionEl}
         </div>
       )}
@@ -756,7 +756,7 @@ export function CardCollectionSection({
     <div className="space-y-6">
       <BuilderSectionHeader section={section} />
       {section.content && (
-        <p className="text-sm sm:text-base leading-relaxed text-[#574864] max-w-3xl whitespace-pre-line">
+        <p className="text-sm sm:text-base leading-relaxed text-[#5A4D6B] max-w-3xl whitespace-pre-line">
           {section.content}
         </p>
       )}

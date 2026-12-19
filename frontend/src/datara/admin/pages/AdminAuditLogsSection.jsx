@@ -224,7 +224,7 @@ export default function AdminAuditLogsSection({ role }) {
                       <button
                         type="button"
                         onClick={() => setSelectedLog(row)}
-                        className="da-btn-secondary inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-bold hover:bg-[#F5E11B] hover:text-[#14091E]"
+                        className="da-btn-secondary inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-bold hover:bg-[#FFE02E] hover:text-[#170C2B]"
                       >
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                         Inspect
@@ -267,11 +267,11 @@ export default function AdminAuditLogsSection({ role }) {
               </div>
               <div>
                 <dt className="da-muted font-bold uppercase">Actor User ID</dt>
-                <dd className="mt-0.5 break-all font-mono">{selectedLog.actor_user_id || '—'}</dd>
+                <dd className="mt-0.5 break-all font-mono">{selectedLog.actor_user_id || '-'}</dd>
               </div>
               <div>
                 <dt className="da-muted font-bold uppercase">Record ID</dt>
-                <dd className="mt-0.5 break-all font-mono">{selectedLog.record_id || '—'}</dd>
+                <dd className="mt-0.5 break-all font-mono">{selectedLog.record_id || '-'}</dd>
               </div>
             </dl>
             <div>

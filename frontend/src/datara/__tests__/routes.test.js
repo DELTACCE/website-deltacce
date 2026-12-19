@@ -145,7 +145,7 @@ describe('integrated content on the real pages', () => {
     await visit('/datara/schedule');
     expect(screen.getByText('Saturday, 16 January 2027')).toBeInTheDocument();
     expect(screen.getByText(/10:00 AM/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Pro Show \u2014 Live Musical Performance/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Pro Show - Live Musical Performance/ })).toBeInTheDocument();
     const dates = screen.getAllByRole('region').map((r) => r.getAttribute('aria-label'));
     expect(dates).toEqual([
       'Monday, 14 December 2026',
@@ -173,7 +173,7 @@ describe('integrated content on the real pages', () => {
   test('Gallery: honest empty state, no invented photos', async () => {
     await visit('/datara/gallery');
     expect(screen.getByText('Gallery Coming Soon')).toBeInTheDocument();
-    expect(screen.queryAllByRole('img')).toHaveLength(0);
+    expect(within(screen.getByRole('main')).queryAllByRole('img')).toHaveLength(0);
   });
 
   test('Contact: both forms are present and say the backend is pending only after a valid submit', async () => {
@@ -290,7 +290,7 @@ describe('standalone Registration page removal and navigation checks', () => {
     const main = within(screen.getByRole('main'));
     expect(main.queryByRole('link', { name: /Register & Participate/i })).toBeNull();
     expect(main.queryByRole('link', { name: /Registration Info/i })).toBeNull();
-    expect(main.getByRole('link', { name: /Explore Flagship Events/i })).toHaveAttribute('href', '/datara/events');
+    expect(main.getByRole('link', { name: /Explore events/i })).toHaveAttribute('href', '/datara/events');
     expect(main.getByRole('link', { name: /Visit hacknsky\.in/i })).toHaveAttribute('href', 'https://www.hacknsky.in/');
   });
 });

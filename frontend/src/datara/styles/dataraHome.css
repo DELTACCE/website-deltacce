@@ -1,0 +1,1741 @@
+/* ==========================================================================
+   DATARA '27 - "Expedition" home page
+   Ported from the reference design (datara-v2-expedition.html) and strictly
+   scoped to .datara-home so nothing leaks into admin, builder or Delta CCE.
+   ========================================================================== */
+
+.datara-home {
+  position: relative;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+.datara-home .wrap {
+  width: 100%;
+  max-width: calc(1240px + clamp(20px, 4vw, 48px) * 2);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+.datara-home section[id] {
+  scroll-margin-top: 80px;
+}
+
+.datara-home .mono {
+  font-family: var(--font-mono);
+}
+
+.datara-home .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.datara-home .eyebrow::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 12px solid currentColor;
+}
+
+.datara-home .h2 {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(2rem, 5.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.datara-home .lede {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  max-width: 54ch;
+  color: var(--muted);
+}
+
+.datara-home .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- reveal ---------- */
+.datara-home.is-anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.datara-home.is-anim [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+.datara-home.is-anim .note[data-reveal],
+.datara-home.is-anim .pillar[data-reveal],
+.datara-home.is-anim .person[data-reveal] {
+  transform: translateY(34px) rotate(var(--r, 0deg));
+}
+.datara-home.is-anim .note[data-reveal].in,
+.datara-home.is-anim .pillar[data-reveal].in,
+.datara-home.is-anim .person[data-reveal].in {
+  transform: rotate(var(--r, 0deg));
+}
+
+.datara-home.is-anim [data-hero] {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: datara-home-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes datara-home-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- hero ---------- */
+.datara-home .hero {
+  position: relative;
+  overflow: hidden;
+  min-height: max(100svh, 760px);
+  padding: clamp(100px, 12vw, 150px) 0 clamp(70px, 8vw, 110px);
+  display: flex;
+  align-items: center;
+  background-color: var(--paper);
+}
+.datara-home .cable {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.datara-home .cable svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.datara-home .gond {
+  position: absolute;
+  left: 12%;
+  top: 13%;
+  width: 44px;
+  height: 53px;
+  margin-left: -22px;
+  transform-origin: 50% 0;
+  animation: datara-home-sway 4.4s ease-in-out infinite;
+}
+@keyframes datara-home-sway {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+.datara-home .hero-in {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.datara-home .hero .eyebrow {
+  color: var(--magenta);
+  background: var(--paper);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.datara-home .mega {
+  position: relative;
+  font-family: var(--font-disp);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3.1rem, 15.6vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  margin: clamp(14px, 2vw, 24px) 0 0 -0.04em;
+  white-space: nowrap;
+}
+.datara-home .mega .L {
+  position: relative;
+  display: inline-block;
+  color: var(--c);
+  mix-blend-mode: multiply;
+}
+.datara-home .mega .L::after {
+  content: attr(data-t);
+  position: absolute;
+  left: 0.028em;
+  top: 0.028em;
+  color: var(--a);
+  mix-blend-mode: multiply;
+  z-index: -1;
+  opacity: 0.9;
+}
+.datara-home .badge {
+  position: absolute;
+  right: clamp(-10px, -1vw, 0px);
+  top: clamp(-120px, -8.5vw, -60px);
+  width: clamp(110px, 17vw, 230px);
+  aspect-ratio: 1;
+  animation: datara-home-spin 26s linear infinite;
+}
+.datara-home .badge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.datara-home .badge text {
+  font-family: var(--font-mono);
+  font-size: 12.4px;
+  letter-spacing: 0.2em;
+  fill: var(--ink);
+  font-weight: 500;
+}
+@keyframes datara-home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.datara-home .badge-core {
+  position: absolute;
+  right: calc(clamp(-10px, -1vw, 0px) + clamp(110px, 17vw, 230px) * 0.2);
+  top: calc(clamp(-120px, -8.5vw, -60px) + clamp(110px, 17vw, 230px) * 0.2);
+  width: calc(clamp(110px, 17vw, 230px) * 0.6);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--yellow);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-disp);
+  font-weight: 900;
+  font-size: clamp(1.2rem, 3.4vw, 3rem);
+  letter-spacing: -0.05em;
+  transform: rotate(-8deg);
+}
+.datara-home .hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: end;
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.datara-home .hero .tag3 {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2.3vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.datara-home .hero .tag3 b {
+  display: inline-block;
+  padding: 0 0.3em;
+  border-radius: 0.3em;
+  margin: 0 0.1em 0.1em 0;
+  font-weight: 800;
+}
+.datara-home .hero .tag3 b:nth-child(1) {
+  background: var(--magenta);
+  color: #fff;
+  transform: rotate(-2deg);
+}
+.datara-home .hero .tag3 b:nth-child(2) {
+  background: var(--lime);
+  transform: rotate(1.5deg);
+}
+.datara-home .hero .tag3 b:nth-child(3) {
+  background: var(--teal);
+  color: #fff;
+  transform: rotate(-1deg);
+}
+.datara-home .hero .lede {
+  margin-top: 20px;
+  background: var(--paper);
+  padding: 2px 0;
+  border-radius: 6px;
+}
+.datara-home .hero .actions {
+  margin-top: 26px;
+}
+.datara-home .hero .hero-ghost:hover {
+  background: transparent;
+}
+
+/* boarding pass */
+.datara-home .pass {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 22px;
+  transform: rotate(1.6deg);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow:
+    0 30px 50px -26px rgba(23, 12, 43, 0.55),
+    8px 8px 0 var(--ink);
+}
+.datara-home .pass:hover {
+  transform: rotate(0);
+}
+.datara-home .pass::before,
+.datara-home .pass::after {
+  content: '';
+  position: absolute;
+  right: calc(96px - 15px);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.datara-home .pass::before {
+  top: -15px;
+  clip-path: inset(50% 0 0 0);
+}
+.datara-home .pass::after {
+  bottom: -15px;
+  clip-path: inset(0 0 50% 0);
+}
+.datara-home .pass-main {
+  padding: clamp(18px, 2.2vw, 28px);
+}
+.datara-home .pass-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.datara-home .pass-head b {
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+.datara-home .pass-route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+.datara-home .pass-route small,
+.datara-home .pass-grid small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.datara-home .pass-route b {
+  display: block;
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+.datara-home .pass-route span {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--magenta);
+  font-weight: 500;
+}
+.datara-home .pass-route svg {
+  width: clamp(44px, 7vw, 84px);
+  height: 38px;
+  color: var(--ink);
+}
+.datara-home .pass-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(23, 12, 43, 0.3);
+}
+.datara-home .pass-grid b {
+  display: block;
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  letter-spacing: -0.04em;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.datara-home .pass-cd {
+  margin-top: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.datara-home .pass-cd .t {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.datara-home .pass-cd .v {
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--yellow);
+}
+.datara-home .pass-cd.live .v {
+  color: var(--lime);
+}
+.datara-home .pass-stub {
+  border-left: 2px dashed var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 8px;
+  gap: 12px;
+}
+.datara-home .pass-stub span {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: rotate(180deg);
+}
+.datara-home .pass-stub .barcode {
+  width: 50px;
+  flex: 1;
+  min-height: 60px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 9px,
+    var(--ink) 9px 12px,
+    transparent 12px 14px
+  );
+}
+.datara-home .cal {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- tapes ---------- */
+.datara-home .tapes {
+  position: relative;
+  height: clamp(150px, 18vw, 220px);
+  overflow: hidden;
+  z-index: 3;
+  margin-top: -30px;
+}
+.datara-home .tape {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(1rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.datara-home .tape > div {
+  display: flex;
+  flex: none;
+  gap: 2rem;
+  padding-right: 2rem;
+  animation: datara-home-marq 28s linear infinite;
+}
+.datara-home .tape.t1 {
+  top: 34px;
+  background: var(--yellow);
+  color: var(--ink);
+  transform: rotate(-2.2deg);
+}
+.datara-home .tape.t2 {
+  top: 64px;
+  background: var(--magenta);
+  color: #fff;
+  transform: rotate(1.6deg);
+}
+.datara-home .tape.t2 > div {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+.datara-home .tape i {
+  font-style: normal;
+  opacity: 0.7;
+}
+@keyframes datara-home-marq {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- departures ---------- */
+.datara-home .dep {
+  padding-block: clamp(80px, 10vw, 150px);
+  position: relative;
+  background-color: var(--paper);
+}
+.datara-home .dep-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+.datara-home .dep-head .eyebrow {
+  color: var(--magenta);
+}
+.datara-home .dep-head .h2 {
+  margin-top: 16px;
+}
+
+.datara-home .board {
+  position: relative;
+  background: var(--ink);
+  color: #ffd84a;
+  border-radius: clamp(20px, 3vw, 34px);
+  padding: clamp(18px, 3vw, 40px);
+  box-shadow:
+    0 40px 70px -40px rgba(23, 12, 43, 0.7),
+    10px 10px 0 var(--magenta);
+}
+.datara-home .board-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #3a2858;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b9a8d8;
+}
+.datara-home .board-top b {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+.datara-home .board-top .live {
+  color: var(--lime);
+}
+.datara-home .board-top .live::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  margin-right: 8px;
+  animation: datara-home-pulse 1.4s infinite;
+}
+@keyframes datara-home-pulse {
+  50% {
+    opacity: 0.2;
+  }
+}
+.datara-home .cols {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 240px 160px;
+  gap: 18px;
+  padding: 12px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a78ad;
+}
+.datara-home .row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 240px 160px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid #3a2858;
+  position: relative;
+}
+.datara-home .row.hi::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 10px;
+  bottom: 10px;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--magenta);
+}
+.datara-home .fl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(14px, 1.55vw, 19px);
+  line-height: 1;
+  min-width: 0;
+}
+.datara-home .fl .fl-chars {
+  display: contents;
+}
+.datara-home .fl .w {
+  display: inline-flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.datara-home .fl .c {
+  position: relative;
+  display: inline-block;
+  width: 0.74em;
+  height: 1.35em;
+  line-height: 1.35em;
+  text-align: center;
+  background: var(--ink-2);
+  border-radius: 3px;
+  color: inherit;
+}
+.datara-home .fl .c::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #0a0415;
+}
+.datara-home .fl.date {
+  font-size: clamp(17px, 1.9vw, 24px);
+  color: #ffd84a;
+}
+.datara-home .fl.ev {
+  color: #fff7e6;
+  font-size: clamp(14px, 1.6vw, 20px);
+}
+.datara-home .fl.nt {
+  color: #b9a8d8;
+  font-size: clamp(11px, 1.05vw, 13px);
+}
+.datara-home .fl.st.ok {
+  color: #8a78ad;
+}
+.datara-home .fl.st.go {
+  color: var(--lime);
+}
+.datara-home .fl.st.go .c {
+  animation: datara-home-blink 1.2s steps(2, jump-none) infinite;
+}
+.datara-home .fl.st.next {
+  color: #ffd84a;
+}
+@keyframes datara-home-blink {
+  50% {
+    background: #3a5a10;
+  }
+}
+.datara-home .board-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px solid #3a2858;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a78ad;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- events ---------- */
+.datara-home .events {
+  background: var(--paper-2);
+  padding-block: clamp(80px, 10vw, 150px);
+  position: relative;
+  --tk-notch: var(--paper-2);
+}
+.datara-home .sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(36px, 5vw, 68px);
+}
+.datara-home .sec-head .eyebrow {
+  color: var(--violet);
+}
+.datara-home .sec-head .h2 {
+  margin-top: 16px;
+}
+.datara-home .sec-head .lede {
+  max-width: 38ch;
+}
+.datara-home .datara-events-grid {
+  gap: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 40px);
+}
+
+.datara-home .plan {
+  margin-top: clamp(48px, 7vw, 96px);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: clamp(20px, 3vw, 34px);
+  padding: clamp(24px, 3.4vw, 52px);
+  box-shadow: 10px 10px 0 var(--violet);
+}
+.datara-home .plan-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.datara-home .plan-head h3 {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.datara-home .plan-head p {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.datara-home .gantt {
+  position: relative;
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-bottom: 38px;
+}
+.datara-home .gantt .g {
+  position: relative;
+  height: 62px;
+  margin-bottom: 10px;
+}
+.datara-home .bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 14px;
+  padding: 0 clamp(12px, 1.6vw, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: clamp(0.72rem, 1.2vw, 0.98rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  overflow: hidden;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.28) 1.2px,
+    transparent 1.6px
+  );
+  background-size: 8px 8px;
+}
+.datara-home .bar small {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-transform: none;
+}
+.datara-home .bar.a {
+  left: 0;
+  width: 54.55%;
+  background-color: var(--violet);
+  color: #fff;
+}
+.datara-home .bar.b {
+  left: 0;
+  width: 54.55%;
+  background-color: var(--magenta);
+  color: #fff;
+}
+.datara-home .bar.c {
+  left: 72.73%;
+  width: 27.27%;
+  background-color: var(--orange);
+  color: var(--ink);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(0, 0, 0, 0.2) 1.2px,
+    transparent 1.6px
+  );
+}
+.datara-home .ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  border-top: 2px solid var(--paper);
+}
+.datara-home .ticks i {
+  position: absolute;
+  top: 0;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  transform: translateX(-50%);
+  padding-top: 9px;
+  color: #bdaedb;
+}
+.datara-home .ticks i::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 2px;
+  height: 8px;
+  background: var(--paper);
+}
+.datara-home .ticks i:first-child {
+  transform: none;
+}
+.datara-home .ticks i:first-child::before {
+  left: 0;
+}
+.datara-home .ticks i:last-child {
+  transform: translateX(-100%);
+}
+.datara-home .ticks i:last-child::before {
+  left: calc(100% - 2px);
+}
+.datara-home .glines {
+  position: absolute;
+  inset: 0 0 30px 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.1) 0 2px,
+    transparent 2px calc(100% / 5.5)
+  );
+}
+
+/* ---------- HACKnSKY ---------- */
+.datara-home .hack {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(80px, 10vw, 150px);
+  overflow: hidden;
+}
+.datara-home .hack .wrap {
+  position: relative;
+  z-index: 2;
+}
+.datara-home .hack .eyebrow {
+  color: var(--lime);
+}
+.datara-home .hack h2 {
+  font-family: var(--font-disp);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 12.4vw, 11.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  color: var(--lime);
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+.datara-home .hack h2 .hack-n {
+  font-style: normal;
+  color: var(--magenta);
+  font-size: 0.62em;
+  vertical-align: 0.18em;
+  letter-spacing: -0.05em;
+}
+.datara-home .hack-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 72px);
+  margin-top: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+.datara-home .hack .tagline {
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #fff;
+}
+.datara-home .hack .desc {
+  margin-top: 14px;
+  color: #d9cef0;
+  max-width: 46ch;
+}
+.datara-home .stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+.datara-home .stats div {
+  border: 2px solid #fff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  background: rgba(23, 12, 43, 0.7);
+}
+.datara-home .stats b {
+  display: block;
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--yellow);
+}
+.datara-home .stats span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9cef0;
+}
+.datara-home .hack .actions {
+  margin-top: 26px;
+}
+.datara-home .hack .datara-pill--primary {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--yellow);
+}
+.datara-home .hack .datara-pill--primary:hover {
+  box-shadow: 5px 5px 0 var(--magenta);
+}
+.datara-home .hack .hack-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: none;
+}
+.datara-home .hack .hack-ghost:hover {
+  background: transparent;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.datara-home .reg {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  color: #d9cef0;
+}
+.datara-home .reg b {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-right: 6px;
+  font-weight: 500;
+}
+.datara-home .profile {
+  background: rgba(23, 12, 43, 0.82);
+  border: 2px solid #fff;
+  border-radius: 26px;
+  padding: clamp(16px, 2.4vw, 28px);
+  backdrop-filter: blur(3px);
+}
+.datara-home .profile-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.datara-home .profile svg {
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  overflow: visible;
+}
+.datara-home .pf-line {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.datara-home .profile.in .pf-line,
+.datara-home:not(.is-anim) .pf-line {
+  stroke-dashoffset: 0;
+}
+.datara-home .pf-t {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  fill: #d9cef0;
+  text-transform: uppercase;
+}
+.datara-home .pf-h {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+  fill: #fff;
+  text-transform: uppercase;
+}
+.datara-home .legs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.datara-home .leg {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: #fff;
+  color: var(--ink);
+}
+.datara-home .leg .eyebrow {
+  font-size: 10.5px;
+  color: var(--magenta);
+}
+.datara-home .leg .eyebrow::before {
+  border-width: 0 5px 9px;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.datara-home .leg.l2 .eyebrow {
+  color: var(--violet);
+}
+.datara-home .leg h4 {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+.datara-home .leg p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ---------- notice board ---------- */
+.datara-home .bulletin {
+  padding-block: clamp(80px, 10vw, 150px) 0;
+  background-color: var(--paper);
+}
+.datara-home .notice-eyebrow {
+  color: var(--orange);
+}
+.datara-home .notice-h2 {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+.datara-home .bulletin .sec-head {
+  margin-bottom: 28px;
+}
+.datara-home .notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(26px, 4vw, 56px);
+  padding: clamp(10px, 2vw, 20px) 0;
+}
+.datara-home .note {
+  position: relative;
+  background: var(--nb, var(--yellow));
+  color: var(--ink);
+  padding: clamp(26px, 3vw, 40px) clamp(22px, 2.6vw, 34px) clamp(22px, 2.6vw, 34px);
+  border-radius: 4px;
+  transform: rotate(var(--r, 0deg));
+  box-shadow: 6px 8px 0 rgba(23, 12, 43, 0.18);
+  transition: transform 0.3s;
+}
+.datara-home .note:hover {
+  transform: rotate(0) translateY(-4px);
+}
+.datara-home .note::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 110px;
+  height: 32px;
+  margin-left: -55px;
+  background: rgba(255, 255, 255, 0.55);
+  border-left: 2px dotted rgba(23, 12, 43, 0.25);
+  border-right: 2px dotted rgba(23, 12, 43, 0.25);
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 0 rgba(23, 12, 43, 0.08);
+}
+.datara-home .note .tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.datara-home .tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+}
+.datara-home .tag.p {
+  background: var(--magenta);
+  color: #fff;
+  border-color: var(--magenta);
+}
+.datara-home .note time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 14px;
+  color: var(--muted);
+}
+.datara-home .note h3 {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.datara-home .note p {
+  margin-top: 10px;
+  color: #3c2f52;
+}
+.datara-home .n1 {
+  --nb: var(--yellow);
+  --r: -1.2deg;
+}
+.datara-home .n2 {
+  --nb: #fff8e6;
+  --r: 1.1deg;
+}
+
+/* ---------- about ---------- */
+.datara-home .about {
+  padding-block: clamp(80px, 10vw, 150px);
+  position: relative;
+  background-color: var(--paper);
+}
+.datara-home .about .eyebrow {
+  color: var(--teal);
+}
+.datara-home .about .h2 {
+  margin-top: 18px;
+}
+.datara-home .about-top {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+}
+.datara-home .about-top > p {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  color: var(--muted);
+  max-width: 50ch;
+}
+.datara-home .pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(40px, 6vw, 76px);
+}
+.datara-home .pillar {
+  position: relative;
+  border-radius: 30px;
+  padding: clamp(22px, 2.6vw, 34px);
+  min-height: clamp(260px, 26vw, 360px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.35s;
+  border: 2.5px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.datara-home .pillar:hover {
+  transform: rotate(0) translateY(-6px);
+}
+.datara-home .pillar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -30%;
+  bottom: -30%;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 2px 2px,
+    rgba(0, 0, 0, 0.22) 2px,
+    transparent 2.6px
+  )
+    0 0 / 12px 12px;
+}
+.datara-home .pillar b {
+  font-family: var(--font-disp);
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  display: block;
+}
+.datara-home .pillar .n {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.datara-home .pillar span.s {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 10px;
+  display: block;
+}
+.datara-home .p1 {
+  background: var(--magenta);
+  color: #fff;
+  --r: -1deg;
+}
+.datara-home .p2 {
+  background: var(--lime);
+  color: var(--ink);
+  --r: 0.8deg;
+}
+.datara-home .p3 {
+  background: var(--orange);
+  color: var(--ink);
+  --r: -0.6deg;
+}
+.datara-home .orgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(20px, 2.4vw, 32px);
+}
+.datara-home .org {
+  border: 2.5px solid var(--ink);
+  border-radius: 26px;
+  padding: clamp(22px, 2.6vw, 34px);
+  background: #fff8e6;
+}
+.datara-home .org h3 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--violet);
+}
+.datara-home .org p {
+  margin-top: 12px;
+  color: #3c2f52;
+}
+.datara-home .about-actions {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+/* ---------- team ---------- */
+.datara-home .team {
+  padding-block: 0 clamp(80px, 10vw, 150px);
+  background-color: var(--paper);
+}
+.datara-home .team .sec-head .eyebrow {
+  color: var(--orange);
+}
+.datara-home .team-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.datara-home .people {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+.datara-home .people.fac {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: clamp(34px, 5vw, 56px);
+}
+.datara-home .people.stu {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.datara-home .person {
+  position: relative;
+  display: block;
+  background: #fff8e6;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px 8px 22px 22px;
+  padding: 54px 20px 20px;
+  text-decoration: none;
+  transform: rotate(var(--r, 0deg));
+  transition:
+    transform 0.3s,
+    background 0.3s,
+    color 0.3s;
+  box-shadow: 6px 6px 0 var(--c);
+}
+.datara-home .person::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+}
+.datara-home .person::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 2.5px;
+  height: 16px;
+  background: var(--ink);
+  margin-left: -1px;
+}
+.datara-home .person:hover {
+  transform: rotate(0) translateY(-6px);
+  background: var(--c);
+  color: var(--fg);
+}
+.datara-home .person:hover .role,
+.datara-home .person:hover .ph {
+  color: inherit;
+}
+.datara-home .av {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--fg);
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.04em;
+  border: 2.5px solid var(--ink);
+}
+.datara-home .person b {
+  display: block;
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-top: 14px;
+  text-transform: uppercase;
+}
+.datara-home .person .role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.datara-home .person .ph {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed currentColor;
+  color: var(--ink);
+}
+.datara-home .people.fac .person:nth-child(odd) {
+  --r: -0.7deg;
+}
+.datara-home .people.fac .person:nth-child(even) {
+  --r: 0.7deg;
+}
+.datara-home .people.stu .person:nth-child(odd) {
+  --r: -1deg;
+}
+.datara-home .people.stu .person:nth-child(even) {
+  --r: 1deg;
+}
+
+/* ---------- partner ---------- */
+.datara-home .partner {
+  position: relative;
+  background: var(--magenta);
+  color: #fff;
+  padding-block: clamp(80px, 10vw, 150px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.datara-home .partner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    circle at 2px 2px,
+    rgba(255, 255, 255, 0.2) 1.8px,
+    transparent 2.4px
+  )
+    0 0 / 16px 16px;
+  mask-image: linear-gradient(100deg, transparent 30%, #000);
+  -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000);
+}
+.datara-home .partner .eyebrow {
+  color: var(--yellow);
+}
+.datara-home .partner h2 {
+  font-family: var(--font-disp);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 10.4vw, 9.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+.datara-home .partner h2 span {
+  color: var(--yellow);
+}
+.datara-home .partner .lead {
+  max-width: 50ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  margin-top: 26px;
+}
+.datara-home .partner .tagrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 20px;
+  color: var(--yellow);
+}
+.datara-home .partner .actions {
+  margin-top: 32px;
+  gap: 14px;
+}
+.datara-home .partner .datara-pill--primary {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 var(--ink);
+}
+.datara-home .partner .datara-pill--primary:hover {
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.datara-home .partner .partner-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: none;
+}
+.datara-home .partner .partner-ghost:hover {
+  background: transparent;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.datara-home .partner .stamp {
+  position: absolute;
+  right: clamp(10px, 6vw, 90px);
+  bottom: clamp(20px, 4vw, 60px);
+  width: clamp(120px, 17vw, 230px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--yellow);
+  color: var(--yellow);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--font-disp);
+  font-weight: 900;
+  font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  transform: rotate(-14deg);
+}
+.datara-home .partner .stamp::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--yellow);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1060px) {
+  .datara-home .cols {
+    display: none;
+  }
+  .datara-home .row {
+    grid-template-columns: 150px minmax(0, 1fr) 150px;
+    grid-template-areas:
+      'd e s'
+      'd n n';
+    gap: 10px 16px;
+  }
+  .datara-home .row > :nth-child(1) {
+    grid-area: d;
+  }
+  .datara-home .row > :nth-child(2) {
+    grid-area: e;
+  }
+  .datara-home .row > :nth-child(3) {
+    grid-area: n;
+  }
+  .datara-home .row > :nth-child(4) {
+    grid-area: s;
+  }
+}
+
+@media (max-width: 980px) {
+  .datara-home .hero-row {
+    grid-template-columns: 1fr;
+  }
+  .datara-home .hack-grid {
+    grid-template-columns: 1fr;
+  }
+  .datara-home .about-top {
+    grid-template-columns: 1fr;
+  }
+  .datara-home .pillars {
+    grid-template-columns: 1fr;
+  }
+  .datara-home .pillar {
+    min-height: 200px;
+  }
+  .datara-home .people.stu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .datara-home .notes,
+  .datara-home .orgs,
+  .datara-home .people.fac,
+  .datara-home .legs {
+    grid-template-columns: 1fr;
+  }
+  .datara-home .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'd s'
+      'e e'
+      'n n';
+  }
+  .datara-home .bar small {
+    display: none;
+  }
+  .datara-home .ticks i:nth-child(2),
+  .datara-home .ticks i:nth-child(3) {
+    display: none;
+  }
+  .datara-home .partner .stamp {
+    display: none;
+  }
+  .datara-home .pass-route {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .datara-home .people.stu {
+    grid-template-columns: 1fr;
+  }
+  .datara-home .pass {
+    grid-template-columns: minmax(0, 1fr) 64px;
+  }
+  .datara-home .pass::before,
+  .datara-home .pass::after {
+    right: calc(64px - 15px);
+  }
+  .datara-home .pass-grid b {
+    font-size: 0.85rem;
+  }
+  .datara-home .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datara-home.is-anim [data-reveal],
+  .datara-home.is-anim [data-hero] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .datara-home.is-anim .note[data-reveal],
+  .datara-home.is-anim .pillar[data-reveal],
+  .datara-home.is-anim .person[data-reveal] {
+    transform: rotate(var(--r, 0deg));
+  }
+  .datara-home .tape > div,
+  .datara-home .gond,
+  .datara-home .badge,
+  .datara-home .fl.st.go .c {
+    animation: none !important;
+  }
+  .datara-home .pf-line {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- departures board: rows, links, states ---------- */
+.datara-home .board-rows {
+  display: block;
+}
+.datara-home .row-link {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  gap: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.datara-home .row-link:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.datara-home .board-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 2.4vw, 26px) 0 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9a8d8;
+}
+.datara-home .board-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  box-shadow: 3px 3px 0 var(--magenta);
+  transition: transform 0.2s;
+}
+.datara-home .board-retry:hover {
+  transform: translate(-2px, -2px);
+}
+.datara-home .skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #241638, #3a2858, #241638);
+  background-size: 200% 100%;
+  animation: datara-home-shimmer 1.4s linear infinite;
+}
+.datara-home .skeleton.wide {
+  height: 18px;
+}
+.datara-home .skeleton.short {
+  width: 70%;
+}
+@keyframes datara-home-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- departures countdown ---------- */
+.datara-home .dep-countdown {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.datara-home .dep-cd-title {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}

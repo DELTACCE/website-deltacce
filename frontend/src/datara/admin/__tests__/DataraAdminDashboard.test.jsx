@@ -916,7 +916,7 @@ describe('DATARA Admin Dashboard UI', () => {
 
     const nav = screen.getByRole('navigation', { name: /DATARA admin navigation/i });
     const eventsNavLink = within(nav).getByRole('link', { name: /^Events$/i });
-    expect(eventsNavLink.className).toContain('bg-[#F5E11B]');
+    expect(eventsNavLink.className).toContain('bg-[#FFE02E]');
     builderSpy.mockRestore();
   });
 

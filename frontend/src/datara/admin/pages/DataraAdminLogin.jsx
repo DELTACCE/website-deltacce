@@ -101,7 +101,7 @@ export default function DataraAdminLogin() {
         <div className="mb-5 flex items-center justify-between gap-3">
           <Link
             to="/datara"
-            className="da-accent inline-flex items-center gap-2 text-sm font-bold hover:text-[#E61C7A]"
+            className="da-accent inline-flex items-center gap-2 text-sm font-bold hover:text-[#E6177C]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to DATARA &apos;27
@@ -111,7 +111,7 @@ export default function DataraAdminLogin() {
 
         <div className="da-card rounded-lg p-6 sm:p-8 shadow-[6px_6px_0_var(--da-shadow)]">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-md border-2 border-[var(--da-border)] bg-[#F5E11B] text-[#14091E]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md border-2 border-[var(--da-border)] bg-[#FFE02E] text-[#170C2B]">
               <Lock className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -165,7 +165,7 @@ export default function DataraAdminLogin() {
                   className="datara-admin-input"
                 />
                 {emailInvalid && (
-                  <p className="mt-1 text-xs font-semibold text-[#E61C7A]">
+                  <p className="mt-1 text-xs font-semibold text-[#E6177C]">
                     Enter a valid email address.
                   </p>
                 )}
@@ -195,7 +195,7 @@ export default function DataraAdminLogin() {
                   className="datara-admin-input"
                 />
                 {passwordInvalid && (
-                  <p className="mt-1 text-xs font-semibold text-[#E61C7A]">
+                  <p className="mt-1 text-xs font-semibold text-[#E6177C]">
                     Enter your password.
                   </p>
                 )}

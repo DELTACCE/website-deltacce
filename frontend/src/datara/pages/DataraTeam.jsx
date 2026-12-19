@@ -39,11 +39,11 @@ export default function DataraTeam() {
         <RevealSection className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-12">
           <div className="datara-living-card datara-living-card--magenta p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#FF7EC0]">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#FF6FB0]">
                 <Building2 className="h-4 w-4" />
                 Organising Body
               </div>
-              <h2 className="datara-display text-2xl sm:text-3xl font-extrabold text-[#F5E11B]">
+              <h2 className="datara-display text-2xl sm:text-3xl font-extrabold text-[#FFE02E]">
                 {ORGANISING_BODY.association}
               </h2>
               <p className="text-sm sm:text-base font-semibold text-white">
@@ -62,7 +62,7 @@ export default function DataraTeam() {
           {/* Faculty Coordinators */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E61C7A]/45 bg-[#E61C7A]/20 text-[#FF88C6]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6177C]/45 bg-[#E6177C]/20 text-[#FF6FB0]">
                 <GraduationCap className="h-5 w-5" />
               </span>
               <h2 className="datara-display text-2xl sm:text-3xl font-extrabold text-white">
@@ -75,7 +75,7 @@ export default function DataraTeam() {
                 <StaggerItem key={member.name}>
                   <div className="datara-living-card p-6">
                     <div>
-                      <span className="datara-mono-label inline-block rounded-md border border-[#F5E11B]/35 bg-[#F5E11B]/10 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#F5E11B] mb-2.5">
+                      <span className="datara-mono-label inline-block rounded-md border border-[#FFE02E]/35 bg-[#FFE02E]/10 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFE02E] mb-2.5">
                         {member.role}
                       </span>
                       <h3 className="datara-display text-xl font-extrabold text-white">
@@ -91,7 +91,7 @@ export default function DataraTeam() {
           {/* Student Coordinators */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5E11B]/40 bg-[#F5E11B]/15 text-[#F5E11B]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#FFE02E]/40 bg-[#FFE02E]/15 text-[#FFE02E]">
                 <Users className="h-5 w-5" />
               </span>
               <h2 className="datara-display text-2xl sm:text-3xl font-extrabold text-white">
@@ -104,7 +104,7 @@ export default function DataraTeam() {
                 <StaggerItem key={member.name}>
                   <div className="datara-living-card p-6">
                     <div>
-                      <span className="datara-mono-label inline-block rounded-md border border-[#9AC21E]/40 bg-[#9AC21E]/15 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#C6F248] mb-2.5">
+                      <span className="datara-mono-label inline-block rounded-md border border-[#A4E22B]/40 bg-[#A4E22B]/15 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#C6F248] mb-2.5">
                         {member.role}
                       </span>
                       <h3 className="datara-display text-xl font-extrabold text-white">

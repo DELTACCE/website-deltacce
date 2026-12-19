@@ -213,7 +213,7 @@ export default function AdminEnquiriesSection({ role }) {
         <button
           type="button"
           onClick={loadRows}
-          className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
+          className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold hover:!bg-[#FFE02E] hover:!text-[#170C2B]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Refresh
@@ -344,7 +344,7 @@ export default function AdminEnquiriesSection({ role }) {
                         <button
                           type="button"
                           onClick={() => openDetailModal(row)}
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#F5E11B] px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#E61C7A] hover:text-white"
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#FFE02E] px-2.5 py-1 text-xs font-bold text-[#170C2B] hover:bg-[#E6177C] hover:text-white"
                         >
                           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                           Inspect &amp; Update
@@ -400,7 +400,7 @@ export default function AdminEnquiriesSection({ role }) {
         }
         title={
           detailModal.record
-            ? `${prettifyEnum(detailModal.record.enquiryType)} Enquiry — ${detailModal.record.name}`
+            ? `${prettifyEnum(detailModal.record.enquiryType)} Enquiry - ${detailModal.record.name}`
             : 'Enquiry Details'
         }
         subtitle={
@@ -425,21 +425,21 @@ export default function AdminEnquiriesSection({ role }) {
               </div>
               <div>
                 <dt className="da-muted font-bold uppercase">Phone</dt>
-                <dd className="da-text mt-0.5">{detailModal.record.phone || '—'}</dd>
+                <dd className="da-text mt-0.5">{detailModal.record.phone || '-'}</dd>
               </div>
               <div>
                 <dt className="da-muted font-bold uppercase">Organization</dt>
-                <dd className="da-text mt-0.5">{detailModal.record.organisation || '—'}</dd>
+                <dd className="da-text mt-0.5">{detailModal.record.organisation || '-'}</dd>
               </div>
               <div>
                 <dt className="da-muted font-bold uppercase">Subject / Interest</dt>
                 <dd className="da-text mt-0.5">
-                  {detailModal.record.subject || detailModal.record.sponsorshipInterest || '—'}
+                  {detailModal.record.subject || detailModal.record.sponsorshipInterest || '-'}
                 </dd>
               </div>
               <div>
                 <dt className="da-muted font-bold uppercase">Source Page</dt>
-                <dd className="da-text mt-0.5">{detailModal.record.sourcePage || '—'}</dd>
+                <dd className="da-text mt-0.5">{detailModal.record.sourcePage || '-'}</dd>
               </div>
               <div className="sm:col-span-2">
                 <dt className="da-muted font-bold uppercase">Message</dt>

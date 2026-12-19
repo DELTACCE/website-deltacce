@@ -467,7 +467,7 @@ export default function SectionEditorPanel({
             type="checkbox"
             checked={isVisible}
             onChange={(e) => setIsVisible(e.target.checked)}
-            className="h-4 w-4 accent-[#5B1E84]"
+            className="h-4 w-4 accent-[#5E1A93]"
           />
           Visible on page
         </label>
@@ -579,7 +579,7 @@ export default function SectionEditorPanel({
                   type="checkbox"
                   checked={sourceConfig.filterByEvent !== false}
                   onChange={(e) => updateSource('filterByEvent', e.target.checked)}
-                  className="h-4 w-4 accent-[#5B1E84]"
+                  className="h-4 w-4 accent-[#5E1A93]"
                 />
                 Filter records linked to this event (uncheck to include all published records)
               </label>
@@ -639,7 +639,7 @@ export default function SectionEditorPanel({
               type="checkbox"
               checked={layoutConfig.showBackLink !== false}
               onChange={(e) => updateLayout('showBackLink', e.target.checked)}
-              className="h-4 w-4 accent-[#5B1E84]"
+              className="h-4 w-4 accent-[#5E1A93]"
             />
             Show Back Link
           </label>
@@ -648,7 +648,7 @@ export default function SectionEditorPanel({
               type="checkbox"
               checked={layoutConfig.showStatusBadge !== false}
               onChange={(e) => updateLayout('showStatusBadge', e.target.checked)}
-              className="h-4 w-4 accent-[#5B1E84]"
+              className="h-4 w-4 accent-[#5E1A93]"
             />
             Show Live Event Status Badge
           </label>
@@ -842,7 +842,7 @@ export default function SectionEditorPanel({
               type="checkbox"
               checked={layoutConfig.showCalendarLinks !== false}
               onChange={(e) => updateLayout('showCalendarLinks', e.target.checked)}
-              className="h-4 w-4 accent-[#5B1E84]"
+              className="h-4 w-4 accent-[#5E1A93]"
             />
             Show Google Calendar / .ics buttons (when event time is confirmed)
           </label>

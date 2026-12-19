@@ -58,7 +58,7 @@ export default function AdminMediaSection({ role }) {
           <button
             type="button"
             onClick={loadModuleRecords}
-            className="da-btn-secondary inline-flex min-h-[40px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
+            className="da-btn-secondary inline-flex min-h-[40px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold hover:!bg-[#FFE02E] hover:!text-[#170C2B]"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Refresh

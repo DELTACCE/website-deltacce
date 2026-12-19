@@ -287,7 +287,7 @@ export default function MediaSlotManager({
               href={previewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded border border-[var(--da-border)] bg-[#F5E11B] px-3 py-1.5 text-xs font-bold text-[#14091E]"
+              className="inline-flex items-center gap-2 rounded border border-[var(--da-border)] bg-[#FFE02E] px-3 py-1.5 text-xs font-bold text-[#170C2B]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               Open PDF Preview
@@ -331,7 +331,7 @@ export default function MediaSlotManager({
             />
             <label
               htmlFor={inputId}
-              className={`da-btn-secondary inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded px-3.5 py-1.5 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E] ${
+              className={`da-btn-secondary inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded px-3.5 py-1.5 text-xs font-bold hover:!bg-[#FFE02E] hover:!text-[#170C2B] ${
                 busyAction ? 'pointer-events-none opacity-50' : ''
               }`}
             >
@@ -355,7 +355,7 @@ export default function MediaSlotManager({
                 ? 'Promote staged media to datara-public-media'
                 : 'Only Admin or Super Admin can promote media to public'
             }
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border-2 border-[var(--da-border)] bg-[#9AC21E] px-3.5 py-1.5 text-xs font-bold text-[#14091E] hover:bg-[#F5E11B] disabled:opacity-45 disabled:cursor-not-allowed"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border-2 border-[var(--da-border)] bg-[#A4E22B] px-3.5 py-1.5 text-xs font-bold text-[#170C2B] hover:bg-[#FFE02E] disabled:opacity-45 disabled:cursor-not-allowed"
           >
             {canPromote ? (
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />

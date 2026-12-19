@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import dataraWordmark from '../assets/datara-wordmark.svg';
+import dataraIcon from '../assets/datara-icon.webp';
 
 const DATARA_NAV_LINKS = [
   { label: 'Home', to: '/datara', end: true },
@@ -13,53 +13,59 @@ const DATARA_NAV_LINKS = [
 ];
 
 /**
- * Independent DATARA '27 Navigation Bar.
- * Styled directly from the official DATARA '27 brochure palette.
+ * DATARA '27 "Expedition" navigation: a floating ink pill that rides above the page,
+ * with the wordmark on a paper plate and a yellow call-to-action.
  */
 export default function DataraNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b-[3px] border-[#14091E] bg-[#5B1E84] text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3">
-        {/* Brochure-inspired DATARA '27 Brand Mark */}
+    <header
+      data-datara-nav
+      className="fixed left-1/2 top-3.5 z-[100] w-[min(calc(100%-24px),1000px)] -translate-x-1/2 rounded-[28px] bg-[#170C2B] text-[#F3E8CF] shadow-[0_14px_30px_-14px_rgba(23,12,43,0.6)] lg:rounded-full"
+    >
+      <div className="flex items-center justify-between gap-3 py-2 pl-[18px] pr-2.5">
         <Link
           to="/datara"
           aria-label="DATARA '27 home"
           onClick={() => setMobileOpen(false)}
-          className="group flex min-w-0 items-center rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E11B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#5B1E84]"
+          className="block shrink-0 rounded-full bg-[#F3E8CF] p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE02E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#170C2B]"
         >
-          <span className="min-w-0 flex-1">
-            <img
-              src={dataraWordmark}
-              alt=""
-              width="1600"
-              height="222"
-              loading="eager"
-              decoding="async"
-              className="block h-8 sm:h-[42px] w-auto max-w-[220px] sm:max-w-[300px] lg:max-w-[320px] min-w-0 object-contain object-left"
-            />
-          </span>
+          <img
+            src={dataraIcon}
+            alt=""
+            width="320"
+            height="320"
+            loading="eager"
+            decoding="async"
+            className="block h-7 w-7"
+          />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="DATARA navigation" className="hidden lg:flex shrink-0 items-center gap-1.5">
+        <nav aria-label="DATARA navigation" className="hidden shrink-0 items-center gap-0.5 lg:flex">
           {DATARA_NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `datara-mono-label px-3 py-1.5 text-sm font-bold uppercase tracking-wide transition-colors border-2 ${
+                `datara-mono-label block rounded-full px-3.5 py-2 text-[12.5px] uppercase tracking-[0.08em] transition-colors ${
                   isActive
-                    ? 'border-[#14091E] bg-[#E61C7A] text-white shadow-[3px_3px_0_#14091E]'
-                    : 'border-transparent text-white/90 hover:border-[#F5E11B]/50 hover:text-[#F5E11B]'
+                    ? 'bg-[#E6177C] text-white'
+                    : 'text-[#F3E8CF] hover:bg-white/15'
                 }`
               }
             >
               {item.label}
             </NavLink>
           ))}
+          <Link
+            to="/datara/partners"
+            className="datara-mono-label ml-1 block rounded-full bg-[#FFE02E] px-3.5 py-2 text-[12.5px] uppercase tracking-[0.08em] text-[#170C2B] transition-colors hover:bg-[#E6177C] hover:text-white"
+          >
+            Partner
+          </Link>
         </nav>
 
         {/* Mobile Menu Toggle */}
@@ -69,9 +75,10 @@ export default function DataraNavbar() {
           aria-expanded={mobileOpen}
           aria-controls="datara-mobile-menu"
           aria-label={mobileOpen ? 'Close DATARA menu' : 'Open DATARA menu'}
-          className="inline-flex lg:hidden shrink-0 items-center justify-center border-2 border-[#14091E] bg-[#F5E11B] p-2 text-[#14091E] shadow-[3px_3px_0_#14091E]"
+          className="datara-mono-label inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFE02E] px-4 py-2.5 text-[12.5px] uppercase tracking-[0.08em] text-[#170C2B] lg:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+          <span aria-hidden="true">Menu</span>
         </button>
       </div>
 
@@ -80,7 +87,7 @@ export default function DataraNavbar() {
         <nav
           id="datara-mobile-menu"
           aria-label="DATARA mobile navigation"
-          className="lg:hidden border-t-[3px] border-[#14091E] bg-[#3D105E] px-4 py-4 space-y-2"
+          className="flex flex-col px-3 pb-3 pt-1 lg:hidden"
         >
           {DATARA_NAV_LINKS.map((item) => (
             <NavLink
@@ -89,16 +96,21 @@ export default function DataraNavbar() {
               end={item.end}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `datara-mono-label block px-3.5 py-2.5 text-sm font-bold uppercase tracking-wide border-2 ${
-                  isActive
-                    ? 'border-[#14091E] bg-[#E61C7A] text-white shadow-[3px_3px_0_#14091E]'
-                    : 'border-white/15 bg-white/5 text-white hover:border-[#F5E11B] hover:text-[#F5E11B]'
+                `datara-mono-label block rounded-full px-3.5 py-3 text-sm uppercase tracking-[0.08em] ${
+                  isActive ? 'bg-[#E6177C] text-white' : 'text-[#F3E8CF] hover:bg-white/15'
                 }`
               }
             >
               {item.label}
             </NavLink>
           ))}
+          <Link
+            to="/datara/partners"
+            onClick={() => setMobileOpen(false)}
+            className="datara-mono-label mt-1.5 block rounded-full bg-[#FFE02E] px-3.5 py-3 text-center text-sm uppercase tracking-[0.08em] text-[#170C2B]"
+          >
+            Partner
+          </Link>
         </nav>
       )}
     </header>

@@ -30,13 +30,13 @@ function AdminRouteFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-screen flex-col items-center justify-center bg-[#FAF7FD] px-6 py-12 text-center text-[#14091E]"
+      className="flex min-h-screen flex-col items-center justify-center bg-[#F8EEDA] px-6 py-12 text-center text-[#170C2B]"
     >
       <div
-        className="h-9 w-9 animate-spin rounded-full border-4 border-[#EAE5F0] border-t-[#5B1E84]"
+        className="h-9 w-9 animate-spin rounded-full border-4 border-[#E9DAB4] border-t-[#5E1A93]"
         aria-hidden="true"
       />
-      <p className="mt-4 text-sm font-semibold text-[#574864]">
+      <p className="mt-4 text-sm font-semibold text-[#5A4D6B]">
         Loading DATARA Admin...
       </p>
     </div>

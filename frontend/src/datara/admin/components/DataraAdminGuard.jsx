@@ -89,7 +89,7 @@ export default function DataraAdminGuard({ children }) {
           role="alert"
           className="da-card w-full max-w-md rounded-lg p-6"
         >
-          <div className="mb-3 flex items-center gap-2 text-[#E61C7A]">
+          <div className="mb-3 flex items-center gap-2 text-[#E6177C]">
             <ShieldAlert className="h-5 w-5" aria-hidden="true" />
             <h1 className="datara-heading da-text text-lg font-extrabold">
               Verification Unavailable

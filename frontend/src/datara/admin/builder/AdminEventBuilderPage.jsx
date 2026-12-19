@@ -438,12 +438,12 @@ export default function AdminEventBuilderPage({ role }) {
                 </span>
               )}
               {page && isLegacyMode ? (
-                <span className="rounded border border-[#5B1E84]/40 bg-[#F4EFF8] px-2 py-0.5 text-[11px] font-bold text-[#48116D]">
+                <span className="rounded border border-[#5E1A93]/40 bg-[#F0E3C4] px-2 py-0.5 text-[11px] font-bold text-[#5E1A93]">
                   Legacy Mode Active Live (Builder Revisions Preserved)
                 </span>
               ) : (
                 page?.has_unpublished_changes && (
-                  <span className="rounded border border-[#14091E] bg-[#F5E11B] px-2 py-0.5 text-[11px] font-extrabold text-[#14091E]">
+                  <span className="rounded border border-[#170C2B] bg-[#FFE02E] px-2 py-0.5 text-[11px] font-extrabold text-[#170C2B]">
                     Unsaved Draft Changes Relative to Live
                   </span>
                 )
@@ -587,11 +587,11 @@ export default function AdminEventBuilderPage({ role }) {
                 type="button"
                 disabled={busyAction === 'template'}
                 onClick={() => handleInitializeWithTemplate(tpl.key)}
-                className="da-card flex flex-col justify-between rounded-lg p-4 text-left hover:border-[#E61C7A]"
+                className="da-card flex flex-col justify-between rounded-lg p-4 text-left hover:border-[#E6177C]"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-[#E61C7A]" aria-hidden="true" />
+                    <Sparkles className="h-4 w-4 text-[#E6177C]" aria-hidden="true" />
                     <span className="da-text font-extrabold text-sm">{tpl.label}</span>
                   </div>
                   <p className="da-muted mt-1.5 text-xs">{tpl.description}</p>
@@ -609,7 +609,7 @@ export default function AdminEventBuilderPage({ role }) {
             <div>
               <p className="da-text text-sm font-extrabold">
                 Authorized Draft Preview
-                {previewDetailItem ? ` — Card Detail: ${previewDetailItem.title}` : ''}
+                {previewDetailItem ? ` - Card Detail: ${previewDetailItem.title}` : ''}
               </p>
               <p className="da-muted text-xs">
                 Displays your latest saved draft configuration. Public visitors only see the published revision until you click Publish Changes.
@@ -620,7 +620,7 @@ export default function AdminEventBuilderPage({ role }) {
                 type="checkbox"
                 checked={previewIncludeHidden}
                 onChange={(e) => setPreviewIncludeHidden(e.target.checked)}
-                className="h-4 w-4 accent-[#5B1E84]"
+                className="h-4 w-4 accent-[#5E1A93]"
               />
               Include hidden draft sections
             </label>
@@ -628,7 +628,7 @@ export default function AdminEventBuilderPage({ role }) {
 
           <div
             data-testid="builder-preview-canvas"
-            className="datara-root datara-builder-preview-canvas rounded-xl border-2 border-[#14091E] bg-[#FFFDF7] text-[#14091E] overflow-hidden"
+            className="datara-root datara-builder-preview-canvas rounded-xl border-2 border-[#170C2B] bg-[#F3E8CF] text-[#170C2B] overflow-hidden"
           >
             {hydratedPreviewSnapshot ? (
               <BuilderPageRenderer
@@ -721,7 +721,7 @@ export default function AdminEventBuilderPage({ role }) {
                   <label
                     key={opt.value}
                     className={`da-inset flex items-start gap-2.5 rounded border p-3 text-xs cursor-pointer ${
-                      isSelected ? 'ring-2 ring-[#5B1E84]/40 border-[#5B1E84]' : ''
+                      isSelected ? 'ring-2 ring-[#5E1A93]/40 border-[#5E1A93]' : ''
                     }`}
                   >
                     <input
@@ -731,7 +731,7 @@ export default function AdminEventBuilderPage({ role }) {
                       checked={isSelected}
                       disabled={busyAction === 'mode' || !canPublish}
                       onChange={() => handlePageModeChange(opt.value)}
-                      className="mt-0.5 h-4 w-4 accent-[#5B1E84]"
+                      className="mt-0.5 h-4 w-4 accent-[#5E1A93]"
                     />
                     <span className="space-y-1">
                       <span className="da-text block font-extrabold">{opt.label}</span>
@@ -820,7 +820,7 @@ export default function AdminEventBuilderPage({ role }) {
                       onDrop={() => handleDropSection(idx)}
                       className={`rounded-lg border p-3 transition-colors ${
                         isSelected
-                          ? 'border-[#5B1E84] bg-[#F5E11B]/20 ring-2 ring-[#5B1E84]/30'
+                          ? 'border-[#5E1A93] bg-[#FFE02E]/20 ring-2 ring-[#5E1A93]/30'
                           : 'da-card'
                       } ${sec.is_visible === false ? 'opacity-65' : ''}`}
                     >
@@ -996,7 +996,7 @@ export default function AdminEventBuilderPage({ role }) {
                 type="button"
                 disabled={disabled || busyAction === 'add-section'}
                 onClick={() => handleAddSection(lib)}
-                className="da-card rounded-lg p-3.5 text-left hover:border-[#E61C7A] disabled:opacity-45"
+                className="da-card rounded-lg p-3.5 text-left hover:border-[#E6177C] disabled:opacity-45"
               >
                 <span className="da-accent text-[10px] font-extrabold uppercase tracking-wider">
                   {lib.category}
@@ -1025,7 +1025,7 @@ export default function AdminEventBuilderPage({ role }) {
               type="button"
               disabled={busyAction === 'template'}
               onClick={() => handleInitializeWithTemplate(tpl.key)}
-              className="da-card rounded-lg p-3.5 text-left hover:border-[#E61C7A]"
+              className="da-card rounded-lg p-3.5 text-left hover:border-[#E6177C]"
             >
               <p className="da-text text-sm font-extrabold">{tpl.label}</p>
               <p className="da-muted mt-1 text-xs">{tpl.description}</p>

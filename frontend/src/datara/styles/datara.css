@@ -1,36 +1,80 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=DM+Mono:wght@400;500&display=swap');
 
 /* ==========================================================================
-   DATARA '27 — Scoped Design System (Derived from Official Brochure)
+   DATARA '27 - "Expedition"
+   A cable-car station on a topographic map, printed on a risograph.
+   Live contour map · boarding pass · split-flap departures · admit-one tickets
    Strictly scoped to .datara-root so zero styles leak to the Delta CCE site.
    ========================================================================== */
 
 html.datara-html {
   font-size: 16px !important;
+  scroll-behavior: smooth;
 }
 
 .datara-root {
-  --datara-violet: #5b1e84;
-  --datara-violet-deep: #3d105e;
-  --datara-violet-mid: #4a146d;
-  --datara-magenta: #e61c7a;
-  --datara-magenta-dark: #c41264;
-  --datara-yellow: #f5e11b;
-  --datara-yellow-warm: #f2cf1d;
-  --datara-lime: #9ac21e;
-  --datara-orange: #f26d1f;
-  --datara-ink: #14091e;
-  --datara-paper: #fffdf7;
-  --datara-surface: #ffffff;
-  --datara-muted: #574864;
+  /* Expedition palette */
+  --paper: #F3E8CF;
+  --paper-2: #E9DAB4;
+  --ink: #170C2B;
+  --ink-2: #241638;
+  --muted: #5A4D6B;
+  --magenta: #E6177C;
+  --violet: #5E1A93;
+  --teal: #087A93;
+  --lime: #A4E22B;
+  --orange: #F26D1F;
+  --yellow: #FFE02E;
+  --olive: #8E9A12;
+  --mauve: #B04A86;
+  --brown: #6E3410;
+  --cream: #FFF8E6;
+  --tk-notch: #F3E8CF;
 
-  background-color: var(--datara-paper);
-  color: var(--datara-ink);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  /* Legacy token names (kept so existing components keep resolving) */
+  --datara-violet: var(--violet);
+  --datara-violet-deep: #3A1260;
+  --datara-violet-mid: #4A1578;
+  --datara-magenta: var(--magenta);
+  --datara-magenta-dark: #B30F63;
+  --datara-yellow: var(--yellow);
+  --datara-yellow-warm: var(--yellow);
+  --datara-lime: var(--lime);
+  --datara-orange: var(--orange);
+  --datara-ink: var(--ink);
+  --datara-paper: var(--paper);
+  --datara-surface: var(--cream);
+  --datara-muted: var(--muted);
+
+  --font-disp: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, Menlo, monospace;
+
+  position: relative;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Riso grain printed over everything */
+.datara-root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.datara-root ::selection {
+  background: var(--magenta);
+  color: #fff;
 }
 
 /* Restore native OS/browser cursor semantics inside DATARA without wildcard '*' overrides */
@@ -95,85 +139,126 @@ html.datara-html {
   cursor: row-resize;
 }
 
-/* Override Delta CCE base heading rules inside .datara-root */
+/* Display / mono / body type roles */
 .datara-root h1,
 .datara-root h2,
 .datara-root h3,
 .datara-root h4,
 .datara-root h5,
 .datara-root h6 {
-  font-family: 'Syne', 'Space Grotesk', sans-serif;
+  font-family: var(--font-disp);
   color: inherit;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   font-weight: 800;
 }
 
 .datara-display {
-  font-family: 'Syne', 'Space Grotesk', sans-serif;
+  font-family: var(--font-disp);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
 }
 
 .datara-mono-label,
 .datara-heading {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-mono);
+  font-weight: 500;
 }
 
-/* Brochure-inspired backgrounds: Royal Violet + subtle halftone dots */
+.datara-root .sr-only-ex {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Eyebrow: mono caps with a little summit triangle */
+.datara-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.datara-eyebrow::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 12px solid currentColor;
+}
+
+/* Section scale heading */
+.datara-h2 {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(2rem, 5.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.datara-lede {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  max-width: 54ch;
+  color: var(--muted);
+}
+
+/* Riso colour fields: flat colour + halftone dots */
 .datara-bg-violet {
-  background-color: var(--datara-violet, #5b1e84);
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(230, 28, 122, 0.14) 0%, transparent 48%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
-  background-size: 100% 100%, 18px 18px;
+  background-color: var(--violet);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.6px);
+  background-size: 9px 9px;
 }
 
-/* Brochure-inspired backgrounds: Acid Yellow + halftone dot matrix */
 .datara-bg-yellow {
-  background-color: var(--datara-yellow, #f5e11b);
-  background-image:
-    radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.35) 0%, transparent 50%),
-    radial-gradient(rgba(242, 169, 0, 0.34) 1.75px, transparent 1.75px);
-  background-size: 100% 100%, 16px 16px;
+  background-color: var(--yellow);
+  background-image: radial-gradient(rgba(23, 12, 43, 0.16) 1.2px, transparent 1.6px);
+  background-size: 9px 9px;
 }
 
-/* Pop-art brochure sticker title (inspired by cover "Datara '27") */
+/* Sticker badge */
 .datara-sticker-badge {
   display: inline-block;
-  background-color: var(--datara-magenta);
+  background-color: var(--magenta);
   color: #ffffff;
-  border: 3px solid var(--datara-ink);
-  box-shadow: 6px 6px 0 var(--datara-yellow);
-  transform: rotate(-2.5deg);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-2deg);
 }
 
-/* Pop-art brochure heading with thick ink shadow (inspired by "flagship events" / "about us") */
+/* Misregistered riso title */
 .datara-pop-title {
-  color: var(--datara-magenta);
-  -webkit-text-stroke: 1.5px var(--datara-ink);
-  text-shadow: 4px 4px 0 var(--datara-ink);
+  color: var(--magenta);
+  text-shadow: 0.03em 0.03em 0 var(--yellow);
 }
-
 .datara-pop-title-yellow {
-  color: var(--datara-magenta);
-  -webkit-text-stroke: 1.5px var(--datara-ink);
-  text-shadow: 4px 4px 0 var(--datara-yellow);
+  color: var(--ink);
+  text-shadow: 0.03em 0.03em 0 var(--yellow);
 }
 
-/* Neo-brutalist brochure card with crisp border & hard offset shadow */
+/* Admit-one card: rounded, hard offset shadow */
 .datara-card {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  background-color: var(--datara-surface, #ffffff);
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  background-color: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
 }
-
 .datara-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--datara-ink, #14091e);
+  transform: translate(-4px, -6px);
+  box-shadow: 12px 12px 0 var(--ink);
 }
 
 .datara-card.datara-bg-violet,
@@ -181,22 +266,24 @@ html.datara-html {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  background-color: var(--datara-violet, #5b1e84);
+  background-color: var(--violet);
   color: #ffffff;
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
 }
 
 .datara-card-magenta {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  background-color: var(--datara-magenta, #e61c7a);
+  background-color: var(--magenta);
   color: #ffffff;
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
 }
 
 .datara-card.datara-bg-yellow,
@@ -204,11 +291,41 @@ html.datara-html {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  background-color: var(--datara-yellow, #f5e11b);
-  color: var(--datara-ink, #14091e);
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  background-color: var(--yellow);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+}
+
+/* Barcode strip used on stubs / passes */
+.datara-barcode {
+  width: 44px;
+  flex: 1;
+  min-height: 60px;
+  background: repeating-linear-gradient(
+    to bottom,
+    currentColor 0 2px,
+    transparent 2px 4px,
+    currentColor 4px 5px,
+    transparent 5px 9px,
+    currentColor 9px 12px,
+    transparent 12px 14px
+  );
+}
+
+/* Dotted halftone corner used on tickets / pillars */
+.datara-dots::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.16;
+  pointer-events: none;
+  background: radial-gradient(circle at 1px 1px, currentColor 1.2px, transparent 1.6px) 0 0 / 9px 9px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 40%, #000);
+  mask-image: linear-gradient(115deg, transparent 40%, #000);
 }
 
 /* Mobile-safe containers & wrapping for Event Builder sections while preserving max-w-5xl centering */
@@ -268,13 +385,13 @@ html.datara-html {
   word-break: break-word;
 }
 
-/* Reusable centered-row Flexbox card layout for Events & Home Featured Events */
+/* Admit-one ticket grid: two across on desktop so the stub never crushes the copy */
 .datara-events-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: 1.5rem;
+  gap: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 40px);
 }
 
 .datara-events-grid > article {
@@ -283,17 +400,10 @@ html.datara-html {
   max-width: 100%;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1000px) {
   .datara-events-grid > article {
-    flex: 0 0 calc((100% - 1.5rem) / 2);
-    max-width: calc((100% - 1.5rem) / 2);
-  }
-}
-
-@media (min-width: 1024px) {
-  .datara-events-grid > article {
-    flex: 0 0 calc((100% - 4.5rem) / 4);
-    max-width: calc((100% - 4.5rem) / 4);
+    flex: 0 0 calc((100% - clamp(20px, 3vw, 40px)) / 2);
+    max-width: calc((100% - clamp(20px, 3vw, 40px)) / 2);
   }
 }
 
@@ -303,11 +413,23 @@ html.datara-html {
 .datara-root input:focus-visible,
 .datara-root textarea:focus-visible,
 .datara-root select:focus-visible {
-  outline: 3px solid var(--datara-yellow);
-  outline-offset: 2px;
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.datara-fluid-page a:focus-visible,
+.datara-fluid-page button:focus-visible,
+.datara-root footer a:focus-visible,
+.datara-root header a:focus-visible,
+.datara-root header button:focus-visible {
+  outline-color: var(--yellow);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.datara-html {
+    scroll-behavior: auto;
+  }
   .datara-root *,
   .datara-root *::before,
   .datara-root *::after {
@@ -318,7 +440,7 @@ html.datara-html {
   }
 }
 
-/* Home Hero Logo: crop transparent 2000x2000 canvas padding cleanly without modifying datara.png */
+/* Legacy hero logo crop helpers (kept for pages that still embed the full-canvas PNG) */
 .datara-root .datara-hero-logo-wrap {
   width: 100%;
   max-width: 640px;
@@ -334,4 +456,28 @@ html.datara-html {
   margin-left: -2%;
   margin-top: -34.8%;
   object-fit: contain;
+}
+
+/* ==========================================================================
+   Event Builder renderer - Expedition ticket chrome (palette was already
+   migrated; these add the paper surface, halftone print and perforation).
+   ========================================================================== */
+
+.datara-root .datara-builder-page > .datara-builder-section + .datara-builder-section {
+  border-top: 2px dashed rgba(23, 12, 43, 0.28);
+  padding-top: clamp(24px, 4vw, 40px);
+}
+
+.datara-root .datara-builder-preview-canvas {
+  background-image: radial-gradient(circle at 1px 1px, rgba(23, 12, 43, 0.08) 1.1px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.datara-root .datara-builder-page h2,
+.datara-root .datara-builder-page h3 {
+  text-transform: uppercase;
+}
+
+.datara-root .datara-builder-page [data-testid='builder-page-container'] {
+  position: relative;
 }

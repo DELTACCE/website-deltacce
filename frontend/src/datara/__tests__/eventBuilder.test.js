@@ -1551,7 +1551,7 @@ describe('Event Builder Renderer & Draft Staging Preview Coverage', () => {
 
     // 1. Draft Preview canvas isolates public tokens from admin dark theme overrides
     const previewCanvas = await screen.findByTestId('builder-preview-canvas');
-    expect(previewCanvas).toHaveClass('datara-root', 'datara-builder-preview-canvas', 'bg-[#FFFDF7]', 'text-[#14091E]');
+    expect(previewCanvas).toHaveClass('datara-root', 'datara-builder-preview-canvas', 'bg-[#F3E8CF]', 'text-[#170C2B]');
 
     // 2. Section 08 EventDetails cards preserve light surface + dark/purple contrast and are NOT tagged datara-status-card
     const detailsSectionEl = screen.getByRole('region', { name: 'Venue, Timing & Participation Facts' });
@@ -1559,7 +1559,7 @@ describe('Event Builder Renderer & Draft Staging Preview Coverage', () => {
     const detailCards = within(detailsSectionEl).getAllByTestId('event-detail-card');
     expect(detailCards[0]).toHaveClass('rounded-2xl', 'bg-white');
     expect(detailCards[0]).not.toHaveClass('datara-status-card');
-    expect(within(detailsSectionEl).getByText('Christ College of Engineering')).toHaveClass('text-[#171717]');
+    expect(within(detailsSectionEl).getByText('Christ College of Engineering')).toHaveClass('text-[#170C2B]');
     expect(within(detailCards[1]).getByText('Venue')).toBeInTheDocument();
     expect(within(detailCards[1])).toBeDefined();
     expect(detailCards[1]).toHaveClass('rounded-2xl', 'bg-white');
@@ -1571,14 +1571,14 @@ describe('Event Builder Renderer & Draft Staging Preview Coverage', () => {
     expect(awardArticle).toHaveClass('rounded-2xl', 'bg-white');
     expect(awardArticle).not.toHaveClass('datara-status-card');
     const honoureeBox = within(awardsSectionEl).getByTestId('award-honouree-box');
-    expect(honoureeBox).toHaveClass('bg-[#FAF7FD]');
-    expect(within(honoureeBox).getByText('Nikhil Thomas')).toHaveClass('text-[#14091E]');
-    expect(within(honoureeBox).getByText('Final Year CSE, Team CircuitCraft')).toHaveClass('text-[#574864]');
+    expect(honoureeBox).toHaveClass('bg-[#F8EEDA]');
+    expect(within(honoureeBox).getByText('Nikhil Thomas')).toHaveClass('text-[#170C2B]');
+    expect(within(honoureeBox).getByText('Final Year CSE, Team CircuitCraft')).toHaveClass('text-[#5A4D6B]');
 
     // 4. BannerSection avoids bare `.datara-card` white-background override behind `text-white`
     const bannerSectionEl = screen.getByRole('region', { name: 'Early Prototype Check-In Opens at 09:00 AM IST' });
     const bannerCard = within(bannerSectionEl).getByTestId('builder-banner-card');
-    expect(bannerCard).toHaveClass('datara-card-violet', 'datara-bg-violet', 'bg-[#5B1E84]', 'text-white');
+    expect(bannerCard).toHaveClass('datara-card-violet', 'datara-bg-violet', 'bg-[#5E1A93]', 'text-white');
     expect(bannerCard).not.toHaveClass('datara-card');
     expect(within(bannerCard).getByRole('link', { name: /View Checklist/i })).toBeInTheDocument();
 

@@ -25,18 +25,18 @@ export default function DataraAbout() {
                 className="datara-fluid-heading-glow pointer-events-none absolute -inset-x-8 -inset-y-4 rounded-full"
               />
               <h1 className="datara-display relative text-5xl sm:text-7xl font-extrabold lowercase tracking-tight text-white">
-                about <span className="text-[#F5E11B]">us</span>
+                about <span className="text-[#FFE02E]">us</span>
               </h1>
             </div>
           </HeroItem>
           <HeroItem>
-            <div className="inline-block rounded-full border border-[#F5E11B]/35 bg-[#F5E11B]/10 px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-[#F5E11B]">
+            <div className="inline-block rounded-full border border-[#FFE02E]/35 bg-[#FFE02E]/10 px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-[#FFE02E]">
               THE PEOPLE. THE PURPOSE. THE VISION.
             </div>
           </HeroItem>
           <HeroItem>
             <p className="max-w-3xl text-base sm:text-lg text-white/85">
-              {DATARA_META.tagline} — {DATARA_META.period}
+              {DATARA_META.tagline} - {DATARA_META.period}
             </p>
           </HeroItem>
         </HeroStagger>
@@ -46,7 +46,7 @@ export default function DataraAbout() {
       <section className="relative datara-fluid-band-open py-16 sm:py-20 text-white">
         <RevealSection className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
           <div className="datara-living-card datara-living-card--magenta p-7 sm:p-9 space-y-3">
-            <h2 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#F5E11B]">
+            <h2 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#FFE02E]">
               Christ College of Engineering (Autonomous), Irinjalakuda
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-white/85">
@@ -58,7 +58,7 @@ export default function DataraAbout() {
 
           <div className="grid gap-6 md:grid-cols-2">
             <div className="datara-living-card p-7 sm:p-8 space-y-3">
-              <h2 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#F5E11B]">
+              <h2 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#FFE02E]">
                 Data Oriented Thinkers’ Association (DELTA)
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-white/85">
@@ -69,7 +69,7 @@ export default function DataraAbout() {
             </div>
 
             <div className="datara-living-card p-7 sm:p-8 space-y-3">
-              <h2 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#FF7EC0]">
+              <h2 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#FF6FB0]">
                 DATARA ’27
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-white/85">
