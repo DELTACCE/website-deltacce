@@ -84,37 +84,10 @@ async function seedLiveDatabase() {
 
   console.log('✓ Target Event:', event ? `${event.name} (${event.id})` : 'Default Event');
 
-  // 2. Create Admin Auth Account
-  const adminEmail = 'admin@deltacce.org';
-  const adminPassword = seedData.adminCredentials.password;
-  if (supabase.auth && supabase.auth.admin) {
-    await supabase.auth.admin.createUser({
-      email: adminEmail,
-      password: adminPassword,
-      email_confirm: true,
-      user_metadata: { role: 'admin' }
-    }).catch(() => {
-      // Admin account already exists
-    });
-  }
-
-  // 3. Process each team from seedData
+  // 2. Process each team from seedData
   for (const t of seedData.teams) {
     const teamCode = t.teamCode;
     const teamName = t.teamName || `Team ${t.teamNumber}`;
-
-    // Create/Find Auth User for Team
-    let authUserId = null;
-    const teamEmail = `${teamCode.toLowerCase()}@deltacce.org`;
-    if (supabase.auth && supabase.auth.admin) {
-      const { data: authUser } = await supabase.auth.admin.createUser({
-        email: teamEmail,
-        password: t.password,
-        email_confirm: true,
-        user_metadata: { role: 'team', team_code: teamCode }
-      }).catch(() => ({ data: null }));
-      authUserId = authUser?.user?.id || null;
-    }
 
     // A. Seed into 'teams' table
     let teamRec = null;
@@ -130,8 +103,7 @@ async function seedLiveDatabase() {
       const { data: newTeam } = await supabase.from('teams').insert([{
         event_id: event?.id,
         team_code: teamCode,
-        team_number: t.teamNumber,
-        auth_user_id: authUserId
+        team_number: t.teamNumber
       }]).select().single();
       teamRec = newTeam;
     }
@@ -255,7 +227,7 @@ async function seedLiveDatabase() {
     }
   }
 
-  // 4. Create Storage bucket if missing
+  // 3. Create Storage bucket if missing
   try {
     await supabase.storage.createBucket('agentic-ai-submissions', { public: true });
     console.log('✓ Storage bucket agentic-ai-submissions created/verified');

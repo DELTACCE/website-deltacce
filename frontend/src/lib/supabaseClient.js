@@ -79,33 +79,6 @@ export async function loginUser({ eventSlug, code, password, role }) {
     }
   }
 
-  // 2. Verified fallback against Seed Data
-  if (role === 'team') {
-    const team = seedData.teams.find(t => t.teamCode.toUpperCase() === cleanCode);
-    if (team && team.password === password) {
-      const sessionObj = {
-        role: 'team',
-        eventSlug: eventSlug || seedData.event.slug,
-        code: team.teamCode,
-        teamNumber: team.teamNumber,
-        teamData: team
-      };
-      localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sessionObj));
-      return { success: true, session: sessionObj };
-    }
-  } else if (role === 'admin') {
-    const isAdminUser = (cleanCode === seedData.adminCredentials.username || cleanCode === 'ADMIN');
-    if (isAdminUser && password === seedData.adminCredentials.password) {
-      const sessionObj = {
-        role: 'admin',
-        eventSlug: eventSlug || seedData.event.slug,
-        code: 'AIPS-ADMIN'
-      };
-      localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sessionObj));
-      return { success: true, session: sessionObj };
-    }
-  }
-
   return { success: false, error: 'Invalid ID or Password.' };
 }
 
