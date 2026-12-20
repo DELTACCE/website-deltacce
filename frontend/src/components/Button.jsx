@@ -13,7 +13,7 @@ export default function Button({ children, to, href, onClick, variant = 'primary
 
   if (to) {
     return (
-      <Link to={to} className={classes} {...props}>
+      <Link to={to} data-snow="20" className={classes} {...props}>
         {children}
       </Link>
     );
@@ -21,14 +21,14 @@ export default function Button({ children, to, href, onClick, variant = 'primary
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} {...props}>
+      <a href={href} target="_blank" rel="noopener noreferrer" data-snow="20" className={classes} {...props}>
         {children}
       </a>
     );
   }
 
   return (
-    <button onClick={onClick} className={classes} {...props}>
+    <button onClick={onClick} data-snow="20" className={classes} {...props}>
       {children}
     </button>
   );

@@ -4,6 +4,7 @@ import ScrollToTop from './components/ScrollToTop';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Snowfall from './components/winter/Snowfall';
 import IntroScreen from './components/IntroScreen';
 import NodeCanvasBackground from './components/NodeCanvasBackground';
 import BlueprintGridOverlay from './components/BlueprintGridOverlay';
@@ -69,6 +70,7 @@ function AppContent({ showIntro, setShowIntro }) {
   return (
     <>
       <ScrollToTop />
+      <Snowfall intro={showIntro} />
       {showIntro && <IntroScreen onComplete={() => setShowIntro(false)} />}
       <div className="flex flex-col min-h-screen bg-paper text-ink selection:bg-signal selection:text-white relative">
         {/* Global animated node background & blueprint grid overlay */}

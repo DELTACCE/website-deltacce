@@ -67,6 +67,7 @@ function getActiveMorePath(pathname) {
 function Surface({ children, className = '', style = {}, role, id, labelledBy }) {
   return (
     <div
+      data-snow="22"
       role={role}
       id={id}
       aria-labelledby={labelledBy}
@@ -91,6 +92,7 @@ function BrandLink() {
     <NavLink
       to="/"
       end
+      data-snow="4"
       aria-label="DELTA home"
       onClick={() => {
         setSpinCount((value) => value + 1);
@@ -373,6 +375,7 @@ export default function Navbar() {
 
         <div className="hidden md:flex md:ml-auto">
           <div
+            data-snow="24"
             className="relative flex items-center gap-1 rounded-full border px-2 py-1.5"
             style={{
               borderColor: COLORS.border,
@@ -442,6 +445,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-expanded={mobileMenuOpen}
+            data-snow="8"
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => {

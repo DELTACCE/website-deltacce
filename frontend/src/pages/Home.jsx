@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Terminal, Cpu, Trophy, Globe, Users, Lightbulb, ArrowRight } from 'lucide-react';
+import DeltaWordmark from '../components/DeltaWordmark';
 import SectionHeading from '../components/SectionHeading';
 import Card from '../components/Card';
 import TeamCard from '../components/TeamCard';
@@ -55,22 +56,14 @@ export default function Home() {
         <div className="relative max-w-4xl mx-auto w-full z-10 flex flex-col items-center justify-center text-center">
           <ScrollReveal className="flex flex-col items-center justify-center text-center" delay={0.1}>
             {/* Tagline Indicator */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-indigo/15 bg-paper/60 backdrop-blur-sm mb-8 font-heading text-xs text-teal font-bold tracking-widest uppercase rounded-full select-none">
+            <div data-snow="14" className="inline-flex items-center gap-2 px-3 py-1.5 border border-indigo/15 bg-paper/60 backdrop-blur-sm mb-8 font-heading text-xs text-teal font-bold tracking-widest uppercase rounded-full select-none">
               <span className="w-1.5 h-1.5 bg-signal animate-ping rounded-full shrink-0"></span>
               <span>CONNECTING THE DOTS. CREATING THE DELTA.</span>
             </div>
 
             {/* Custom DELTA Logo Typography Logo (▶ELT▲) */}
-            <h1 className="flex items-center justify-center gap-[0.16em] sm:gap-[0.2em] text-7xl md:text-[8rem] lg:text-[10rem] font-bold text-indigo leading-none tracking-wider mb-8 w-full select-none">
-              <svg viewBox="0 0 100 100" className="h-[0.82em] w-auto text-indigo shrink-0" fill="currentColor">
-                <path fillRule="evenodd" d="M 20 10 L 80 45 C 85 48, 85 52, 80 55 L 20 90 C 15 93, 10 90, 10 83 L 10 17 C 10 10, 15 7, 20 10 Z M 32 37 L 58 50 L 32 63 Z" />
-              </svg>
-              <span className="font-heading">E</span>
-              <span className="font-heading">L</span>
-              <span className="font-heading">T</span>
-              <svg viewBox="0 0 100 100" className="h-[0.82em] w-auto text-indigo shrink-0" fill="currentColor">
-                <path fillRule="evenodd" d="M 50 12 C 54 12, 57 16, 59 20 L 92 78 C 95 83, 93 90, 87 90 L 13 90 C 7 90, 5 83, 8 78 L 41 20 C 43 16, 46 12, 50 12 Z M 50 45 L 65 72 L 35 72 Z" />
-              </svg>
+            <h1 data-delta-heading aria-label="DELTA" className="flex justify-center text-7xl md:text-[8rem] lg:text-[10rem] text-indigo mb-8 w-full select-none">
+              <DeltaWordmark />
             </h1>
 
             <p className="font-body text-base md:text-lg text-ink/80 max-w-3xl leading-normal mb-10 mx-auto tracking-normal">
@@ -79,6 +72,7 @@ export default function Home() {
 
             <div className="flex justify-center">
               <Link
+                data-snow="7"
                 to="/about"
                 className="group inline-flex items-center bg-indigo border border-indigo/20 pl-8 pr-2 py-2 rounded-lg hover:shadow-[0_15px_30px_rgba(14,48,97,0.22)] transition-all duration-300 select-none active:scale-[0.98]"
               >

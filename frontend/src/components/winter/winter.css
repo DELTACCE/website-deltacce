@@ -1,0 +1,188 @@
+.delta-intro {
+  --title-y: 30svh;
+  --glide: cubic-bezier(.22, .72, .16, 1);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 100;
+  user-select: none;
+}
+.delta-winter {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 45% 94%, #ffbd94, transparent 35%),
+    linear-gradient(175deg, #060e2a 3%, #11234e 38%, #326691 58%, #bc8eb2 76%);
+  animation: delta-thaw .81s 3.19s ease-in-out forwards;
+}
+.delta-aurora {
+  position: absolute;
+  inset: -20% -15% 18%;
+  background:
+    radial-gradient(ellipse 52% 75% at 21% -7%, transparent 60%, #41efd823 76%, #45f3c943 80%, transparent 87%),
+    radial-gradient(ellipse 52% 73% at 1% -8%, transparent 61%, #46ffb257 83%, transparent 91%),
+    radial-gradient(ellipse 53% 78% at 100% -15%, transparent 46%, #7649ce59 77%, #51d0ec2b 81%, transparent 91%);
+  animation: delta-aurora 4s ease-in-out both;
+}
+.delta-stars { position: absolute; width: 100%; height: 72%; }
+.delta-moon {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: min(12vw, 15svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 69% 28%, #ffdf9e78 7%, transparent 8%),
+    radial-gradient(circle at 80% 43%, #ffdfa177 4%, transparent 5%),
+    radial-gradient(circle at 25% 68%, #ffdf9e66 10%, transparent 11%),
+    linear-gradient(140deg,#fffdee,#ffdfa1);
+  box-shadow: 0 0 0 1.5vmin #fff5cb09, 0 0 0 4vmin #fff5cb06, 0 0 10vmin #ffeb9f63;
+}
+.delta-woods {
+  position: absolute;
+  bottom: -1px;
+  width: max(100%, 133svh);
+  height: 34%;
+  overflow: visible;
+  left: 50%;
+  translate: -50% 0;
+  animation: delta-descend .82s 3s ease-in both;
+}
+.delta-ridge { animation: delta-parallax 4s ease-out both; }
+.delta-near-firs { animation: delta-parallax 4s ease-out reverse both; }
+.delta-bulb { animation: delta-twinkle 1.3s ease-in-out infinite alternate; }
+.delta-smoke { animation: delta-smoke 2.6s ease-in-out infinite; }
+@keyframes delta-aurora { from { transform: skewY(-7deg) scale(1.15); } to { transform: skewY(5deg); } }
+@keyframes delta-descend { to { transform: translateY(100%); } }
+@keyframes delta-parallax { from { transform: translateX(32px); } }
+@keyframes delta-twinkle { from { opacity: .26; } to { opacity: 1; } }
+@keyframes delta-smoke {
+  0% { opacity: 0; }
+  45% { opacity: .28; }
+  100% { opacity: 0; transform: translate(13px, -26px); }
+}
+@keyframes delta-thaw { to { opacity: 0; } }
+
+/* Use the same letter spacing and glyphs as the landing page throughout. */
+body:has(.delta-intro) [data-delta-heading] { opacity: 0; }
+.delta-title {
+  position: absolute;
+  left: 50vw;
+  top: var(--title-y);
+  translate: -50% -50%;
+  display: flex;
+  width: max-content;
+  font-size: min(17vw, 17svh, 175px);
+  color: #fff9e9;
+  filter: drop-shadow(0 .04em 0 #456396) drop-shadow(0 .06em .13em #030c36aa);
+  transform: translateX(.45em);
+  animation: delta-land 1s 3.04s var(--glide) forwards;
+}
+.delta-title > span > * {
+  animation: delta-letter .66s var(--glide) backwards;
+  animation-delay: .46s;
+}
+.delta-title > span > :nth-child(2) { animation-delay: .56s; }
+.delta-title > span > :nth-child(3) { animation-delay: .66s; }
+.delta-title > span > :nth-child(4) { animation-delay: .76s; }
+.delta-title > span > :nth-child(5) { animation-delay: .86s; }
+.delta-monogram {
+  position: absolute;
+  right: calc(100% + .16em);
+  width: .85em;
+  text-align: center;
+  line-height: 1;
+  font-weight: 800;
+  color: #ff397e;
+  animation: delta-orbit 1s var(--glide) both, delta-thaw .36s 2.92s forwards;
+}
+.delta-monogram svg {
+  position: absolute;
+  inset: -18% auto auto -30%;
+  width: 160%;
+  max-width: none;
+  animation: delta-ring 1s ease-out both;
+}
+.delta-hat {
+  position: absolute;
+  width: .67em;
+  top: -.12em;
+  right: -.06em;
+  rotate: 15deg;
+  filter: drop-shadow(0 .025em .01em #06193650);
+  animation: delta-hat .45s 1.16s backwards, delta-thaw .28s 2.94s forwards;
+}
+.delta-intro-caption {
+  position: absolute;
+  top: calc(var(--title-y) + min(12vw, 11svh, 115px));
+  width: 100%;
+  text-align: center;
+  font-size: clamp(11px, 1.35vw, 21px);
+  text-transform: uppercase;
+  color: #ffe8ae;
+  letter-spacing: .23em;
+  animation: delta-letter .6s 1.05s backwards, delta-thaw .3s 2.9s forwards;
+}
+@keyframes delta-letter {
+  from { opacity: 0; transform: translateY(.3em) scale(.8); filter: blur(6px); }
+  72% { opacity: 1; transform: translateY(-.03em); }
+}
+@keyframes delta-hat {
+  from { opacity: 0; transform: translateY(-1em) rotate(-40deg); }
+  68% { transform: translateY(.04em) rotate(3deg); }
+}
+@keyframes delta-orbit {
+  0% { transform: translateX(2.05em) rotate(-145deg) scale(.75); }
+  43% { transform: translateX(2.05em) rotate(8deg) scale(1.14); }
+  100% { transform: none; }
+}
+@keyframes delta-ring {
+  from { transform: rotate(-150deg) scale(.78); }
+  45% { opacity: 1; }
+  to { transform: rotate(80deg) scale(1.18); opacity: 0; }
+}
+@keyframes delta-land {
+  100% {
+    transform: translate(calc(var(--destination-x, 50vw) - 50vw), calc(var(--destination-y, 50svh) - var(--title-y))) scale(var(--destination-scale, .92));
+    opacity: var(--landing-opacity, 0);
+    color: #170c2b;
+    filter: none;
+  }
+}
+.delta-flight {
+  position: absolute;
+  top: 58%;
+  width: min(97vw, 85svh, 930px);
+  overflow: visible;
+  filter: drop-shadow(0 5px 7px #151e4350);
+  animation: delta-flight 3.12s linear both;
+}
+.delta-stardust { filter: drop-shadow(0 0 4px #ffd566); }
+@keyframes delta-flight {
+  0% { transform: translate(-98%, -15%) rotate(-4deg) scale(.72); }
+  32% { transform: translate(calc(31vw - 50%), -56%) rotate(2deg); }
+  56% { transform: translate(calc(57vw - 50%), -42%) rotate(5deg) scale(1.04); }
+  72% { transform: translate(calc(78vw - 50%), -60%) rotate(-5deg) scale(.94); }
+  100% { transform: translate(121vw, calc(-50% - 35vh)) rotate(-19deg) scale(.48); }
+}
+.delta-deer, .delta-deer path.hind, .delta-deer path.fore {
+  animation: delta-bound .72s var(--beat) ease-in-out infinite;
+}
+.delta-deer path.hind { transform-origin: 30px 59px; animation-name: delta-gallop; }
+.delta-deer path.fore { transform-origin: 79px 59px; animation-name: delta-gallop; }
+.delta-deer path.far { animation-delay: calc(var(--beat) - .36s); }
+.delta-wave { transform-origin: 90px 60px; animation: delta-wave .54s ease-in-out infinite alternate; }
+@keyframes delta-bound { 50% { transform: translateY(-7px); } }
+@keyframes delta-gallop { 0%,100% { transform: rotate(-15deg); } 50% { transform: rotate(21deg); } }
+@keyframes delta-wave { to { transform: rotate(22deg); } }
+@media (max-aspect-ratio: 3/4) {
+  .delta-intro { --title-y: 34svh; }
+  .delta-moon { width: 18vw; right: 13%; top: 10%; }
+  .delta-flight { top: 56%; }
+  .delta-intro-caption { letter-spacing: .18em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delta-intro { display: none; }
+}
