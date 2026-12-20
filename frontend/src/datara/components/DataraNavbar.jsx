@@ -29,7 +29,7 @@ export default function DataraNavbar() {
           to="/datara"
           aria-label="DATARA '27 home"
           onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-2 rounded-full bg-[#F3E8CF] py-1.5 pl-1.5 pr-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE02E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#170C2B]"
+          className="flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE02E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#170C2B]"
         >
           <img
             src={dataraIcon}
@@ -40,7 +40,7 @@ export default function DataraNavbar() {
             decoding="async"
             className="block h-7 w-7"
           />
-          <span className="datara-display whitespace-nowrap text-[13px] leading-none text-[#170C2B] md:text-[15px]">
+          <span className="datara-display whitespace-nowrap text-[13px] leading-none md:text-[15px]">
             DATARA<span className="text-[#E6177C]">’27</span>
           </span>
         </Link>

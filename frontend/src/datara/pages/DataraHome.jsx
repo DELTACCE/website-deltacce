@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { DawnLandscape, DawnWordmark, useDawnIntro } from '../components/motion/DawnIntro';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { CountdownContainer, EventCardsContainer, RoadmapContainer } from '../integration';
 import PrimaryButton from '../components/PrimaryButton';
@@ -12,15 +13,6 @@ import { ABOUT_PILLARS, HACKNSKY_INFO } from '../data/events';
 import { INITIAL_ANNOUNCEMENTS } from '../data/announcements';
 import { FACULTY_COORDINATORS, STUDENT_COORDINATORS } from '../data/team';
 import '../styles/dataraHome.css';
-
-const MEGA_LETTERS = [
-  { char: 'D', c: '#E6177C', a: '#FFE02E' },
-  { char: 'A', c: '#A4E22B', a: '#E6177C' },
-  { char: 'T', c: '#5E1A93', a: '#087A93' },
-  { char: 'A', c: '#B04A86', a: '#FFE02E' },
-  { char: 'R', c: '#087A93', a: '#E6177C' },
-  { char: 'A', c: '#8E9A12', a: '#087A93' },
-];
 
 const PILLAR_STEPS = ['01 / Base camp', '02 / The climb', '03 / The summit'];
 
@@ -119,6 +111,7 @@ export default function DataraHome() {
   const homeRef = useRef(null);
   const cableRef = useRef(null);
   const gondRef = useRef(null);
+  const { playing, replay, skip } = useDawnIntro();
 
   useRevealScope(homeRef);
 
@@ -154,7 +147,8 @@ export default function DataraHome() {
         <ExpeditionSprites />
 
         {/* ================= HERO ================= */}
-        <section className="hero" id="top" aria-labelledby="hero-title">
+        <section className={playing ? 'hero at-dawn' : 'hero'} id="top" aria-labelledby="hero-title">
+          {playing && <DawnLandscape />}
           <TopoBackground tone="paper" />
 
           <div className="cable" aria-hidden="true" ref={cableRef}>
@@ -176,25 +170,14 @@ export default function DataraHome() {
             </div>
           </div>
 
-          <div className="wrap hero-in">
+          <div className="wrap hero-in" onFocus={playing ? skip : undefined}>
             <p className="eyebrow" data-hero style={{ '--d': '.05s' }}>
               DELTA presents · Data Science Department Fest 2027
             </p>
 
-            <h1 className="mega" id="hero-title" data-hero style={{ '--d': '.12s' }}>
+            <h1 className="mega" id="hero-title">
               <span className="sr-only">DATARA ’27</span>
-              <span aria-hidden="true">
-                {MEGA_LETTERS.map((letter, index) => (
-                  <span
-                    key={`${letter.char}-${index}`}
-                    className="L"
-                    data-t={letter.char}
-                    style={{ '--c': letter.c, '--a': letter.a }}
-                  >
-                    {letter.char}
-                  </span>
-                ))}
-              </span>
+              <DawnWordmark playing={playing} />
               <span className="badge" aria-hidden="true">
                 <svg viewBox="0 0 200 200">
                   <defs>
@@ -300,6 +283,9 @@ export default function DataraHome() {
                 <a className="cal" href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">
                   + Add Main Day to calendar
                 </a>
+                <button type="button" className="cal replay-dawn" onClick={replay}>
+                  ↻ Replay intro
+                </button>
               </div>
             </div>
           </div>
@@ -455,71 +441,43 @@ export default function DataraHome() {
                     aria-label="Route profile: build overnight at RiverEdge Resort on Day 1, then ride the cable car up to Sky Storm on Day 2."
                   >
                     <defs>
-                      <pattern
-                        id="datara-hatch"
-                        width="8"
-                        height="8"
-                        patternUnits="userSpaceOnUse"
-                        patternTransform="rotate(45)"
-                      >
-                        <line
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="8"
-                          stroke="#A4E22B"
-                          strokeOpacity=".35"
-                          strokeWidth="1.5"
-                        />
-                      </pattern>
+                      <clipPath id="route-frame"><rect width="600" height="270" rx="20" /></clipPath>
+                      <path id="route-pine" d="M0 0L-10 18H-5L-15 34H-4V40H4V34H15L5 18H10Z" />
                     </defs>
-                    <path
-                      d="M0 230 C50 226 80 196 130 192 L230 190 C270 186 300 170 340 140 L470 60 C510 40 550 48 600 62 L600 270 L0 270Z"
-                      fill="url(#datara-hatch)"
-                    />
-                    <path
-                      className="pf-line"
-                      d="M0 230 C50 226 80 196 130 192 L230 190 C270 186 300 170 340 140 L470 60 C510 40 550 48 600 62"
-                      fill="none"
-                      stroke="#A4E22B"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="236"
-                      y1="168"
-                      x2="470"
-                      y2="30"
-                      stroke="#fff"
-                      strokeWidth="2"
-                      strokeDasharray="2 7"
-                      strokeLinecap="round"
-                    />
-                    <g transform="translate(353,99)">
-                      <use href="#cabin" x="-12" y="0" width="24" height="29" />
+                    <g clipPath="url(#route-frame)">
+                      <rect width="600" height="270" fill="#31205B" />
+                      <circle cx="48" cy="46" r="23" fill="#FFE02E" />
+                      <circle cx="58" cy="38" r="21" fill="#31205B" />
+                      {[ [24,90], [91,23], [127,86], [183,39], [236,72], [305,22], [365,56] ].map(([x,y]) => (
+                        <path key={x} transform={`translate(${x} ${y})`} fill="#FFF5DE" d="M0-7L2-2 6 0 2 2 0 7-2 2-6 0-2-2Z" />
+                      ))}
+                      <circle cx="533" cy="91" r="58" fill="#FFE02E" />
+                      <path fill="#624398" d="M0 146L50 99 103 151 161 96 225 165 301 115 342 144 412 82 477 136 600 55V270H0Z" />
+                      <path fill="#14667B" d="M0 174L75 139 202 208 307 181 394 147 500 83 550 83 600 104V270H0Z" />
+                      <path fill="#170C2B" d="M0 202L70 188H212Q316 234 437 135L500 106H600V270H0Z" />
+                      {[15,43,178,206,242,375,409,443,567,594].map((x,i) => (
+                        <use key={x} href="#route-pine" fill="#170C2B"
+                          transform={`translate(${x} ${[156,137,153,162,178,140,120,99,67,52][i]}) scale(${i%2 ? 1.55 : 1.1})`} />
+                      ))}
+                      <path d="M0 208L70 190H205Q315 232 440 136L502 106H600" fill="none" stroke="#A4E22B" strokeWidth="4" />
+                      <path d="M84 188V154H148V188Z" fill="#E6177C" />
+                      <path d="M72 156L116 122 160 156Z" fill="#FFE02E" stroke="#170C2B" strokeWidth="5" />
+                      <path d="M95 165H107V177H95ZM122 165H136V188H122Z" fill="#FFF4DC" />
+                      <path d="M165 190V141L500 44V106M154 141H177M488 44H512" stroke="#FFF4DC" strokeWidth="5" fill="none" />
+                      <g transform="translate(321 96)">
+                        <use href="#cabin" x="-32" width="64" height="77" />
+                        <path d="M0 0V17M-14 4L14-4" stroke="#FFF4DC" strokeWidth="5" strokeLinecap="round" />
+                      </g>
+                      <path d="M500 9V39L548 24Z" fill="#FF398F" />
+                      <path d="M500 9V44" stroke="#FFF4DC" strokeWidth="4" />
+                      <g className="route-label">
+                        <text x="94" y="64">DAY 1</text>
+                        <text x="349" y="39">DAY 2</text>
+                        <text x="35" y="248">BUILD OVERNIGHT</text>
+                        <text x="565" y="248" textAnchor="end">SUMMIT FINAL</text>
+                      </g>
+                      <path d="M290 240H357M345 230L357 240 345 250" stroke="#A4E22B" strokeWidth="4" fill="none" />
                     </g>
-                    <circle cx="130" cy="192" r="8" fill="#FFE02E" stroke="#170C2B" strokeWidth="3" />
-                    <circle cx="470" cy="60" r="8" fill="#E6177C" stroke="#170C2B" strokeWidth="3" />
-                    <text className="pf-t" x="14" y="250">
-                      Day 1 · overnight
-                    </text>
-                    <text className="pf-h" x="64" y="168">
-                      Build
-                    </text>
-                    <text
-                      className="pf-t"
-                      x="296"
-                      y="112"
-                      transform="rotate(-30 296 112)"
-                    >
-                      Cable-car final
-                    </text>
-                    <text className="pf-h" x="400" y="26">
-                      Rise
-                    </text>
-                    <text className="pf-t" x="486" y="90">
-                      Day 2 · summit
-                    </text>
                   </svg>
                   <div className="legs">
                     <div className="leg">

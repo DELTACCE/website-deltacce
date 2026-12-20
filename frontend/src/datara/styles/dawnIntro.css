@@ -1,0 +1,136 @@
+.datara-home .dawn-logo {
+  display: block;
+  width: 88%;
+  overflow: visible;
+  transform-origin: top center;
+}
+.datara-home .cal.replay-dawn {
+  margin-left: 8px;
+}
+.datara-home .cal.replay-dawn:hover {
+  text-decoration: underline;
+}
+/* The last logo caption finishes at 2.82s. Bring the nav in as the wordmark lands. */
+@media (prefers-reduced-motion: no-preference) {
+  .datara-root:has(.datara-home .at-dawn) > [data-datara-nav] {
+    animation: dawn-nav-in .76s 3.04s cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+@keyframes dawn-nav-in {
+  from { translate: 0 calc(-100% - 48px); visibility: hidden; }
+  to { translate: 0 0; visibility: visible; }
+}
+
+/* Night gives way to the existing topographic paper, within the hero. */
+.datara-home .dawn {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 100svh;
+  background: linear-gradient(#352043, #ffe6c9 21%, #ffebca 55%, #ff965d 71%, #bd436b);
+  overflow: hidden;
+  pointer-events: none;
+  animation: dawn-clear .75s 3.05s both;
+}
+.datara-home .dawn-night {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 55% at 50% 63%, #ffbc51b3, transparent 75%),
+    linear-gradient(#10091f, #33133d 35%, #a02e62 56%, #ff985e 73%);
+  animation: dawn-clear 1.85s ease-in-out both;
+}
+.datara-home .dawn-night::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 23% 15%, #fff9 1px, transparent 1.5px) 0 0 / 191px 167px,
+    radial-gradient(circle at 63% 74%, #fff8 1px, transparent 1.5px) 0 0 / 127px 243px,
+    radial-gradient(circle at 54% 36%, #fff7 .7px, transparent 1px) 0 0 / 83px 105px;
+}
+.datara-home .dawn-sun {
+  position: absolute;
+  top: 61%;
+  left: 50%;
+  width: min(20vw, 18svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff2ae;
+  box-shadow: 0 0 70px 30px #ffce6c99;
+  animation: dawn-sunrise 3s ease-out both;
+}
+.datara-home .dawn-peaks {
+  position: absolute;
+  bottom: -1px;
+  width: max(100%, 145svh);
+  left: 50%;
+  translate: -50% 0;
+  height: 42%;
+  animation: dawn-descend .72s 3s ease-in both;
+}
+.datara-home .dawn-mid { animation: dawn-drift 3.7s ease-out both; }
+.datara-home .dawn-near { animation: dawn-drift 3.7s ease-out reverse both; }
+@keyframes dawn-clear { to { opacity: 0; } }
+@keyframes dawn-sunrise {
+  from { transform: translate(-50%, 100%); }
+  to { transform: translate(-50%, -32%); }
+}
+@keyframes dawn-descend { to { transform: translateY(100%); } }
+@keyframes dawn-drift { from { transform: translateX(65px); } }
+
+/* A single wordmark, first centered in the sky and then at its real h1 size. */
+.datara-home .at-dawn {
+  --land: cubic-bezier(.2, .8, .2, 1);
+}
+.datara-home .at-dawn .dawn-logo {
+  animation: dawn-land .88s 3.04s var(--land) both;
+}
+.datara-home .at-dawn .dawn-letter {
+  animation: dawn-lift .57s var(--land) backwards;
+}
+.datara-home .dawn-signature { animation: dawn-clear .32s 3.04s both; }
+.datara-home .dawn-mark { animation: dawn-appear .4s 1.75s both; }
+.datara-home .dawn-year {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: dawn-turn .52s 2s var(--land) both;
+}
+.datara-home .dawn-caption { animation: dawn-appear .32s 2.28s both; }
+@keyframes dawn-land {
+  from { transform: translate(var(--start-x), var(--start-y)) scale(var(--start-scale)); }
+}
+@keyframes dawn-lift {
+  from { opacity: 0; transform: translateY(125%); filter: blur(20px); }
+  75% { opacity: 1; transform: translateY(-3%); filter: blur(0); }
+}
+@keyframes dawn-turn { from { opacity: 0; transform: skewY(-7deg) scaleX(.03); } }
+@keyframes dawn-appear { from { opacity: 0; transform: translateY(38px); } }
+
+/* Bring the homepage cable and cabin down together just after the navbar. */
+.datara-home .at-dawn .cable {
+  animation: dawn-cable .82s 3.16s var(--land) backwards;
+}
+@keyframes dawn-cable {
+  from { transform: translateY(-160px); }
+  to { transform: translateY(0); }
+}
+.datara-home .at-dawn [data-hero] {
+  animation: dawn-appear .55s var(--land) backwards;
+  animation-delay: calc(3.14s + var(--d));
+}
+.datara-home .at-dawn .hero-row {
+  animation: dawn-unlock 3.35s step-end;
+}
+@keyframes dawn-unlock { from { pointer-events: none; } }
+.datara-home .at-dawn .badge,
+.datara-home .at-dawn .badge-core {
+  animation: dawn-stamp .56s 3.35s var(--land) backwards;
+}
+@keyframes dawn-stamp {
+  from { opacity: 0; scale: .45; }
+  70% { scale: 1.06; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .datara-home .cal.replay-dawn { display: none; }
+}
