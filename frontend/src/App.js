@@ -77,6 +77,8 @@ function AppContent({ showIntro, setShowIntro }) {
         <NodeCanvasBackground />
         <BlueprintGridOverlay />
         <CustomCursor />
+        {/* Keep scrolling content below the snow and the sticky navigation. */}
+        <div className="delta-header-paper" aria-hidden="true" />
         <Navbar />
         <main className="flex-grow min-h-0 relative z-10">
           <Routes>

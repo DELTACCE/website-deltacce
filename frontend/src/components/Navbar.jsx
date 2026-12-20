@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import ChristmasLights from './winter/ChristmasLights';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -73,7 +74,7 @@ function Surface({ children, className = '', style = {}, role, id, labelledBy })
       aria-labelledby={labelledBy}
       className={`overflow-hidden rounded-[1.75rem] border ${className}`}
       style={{
-        background: 'rgba(255,255,255,0.94)',
+        background: '#fff',
         borderColor: COLORS.border,
         boxShadow: '0 4px 14px -8px rgba(15,23,42,0.22)',
         ...style,
@@ -370,6 +371,7 @@ export default function Navbar() {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-transparent">
+      <ChristmasLights />
       <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 pt-3 sm:px-6 lg:px-8">
         <BrandLink />
 

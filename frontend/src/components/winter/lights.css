@@ -1,0 +1,41 @@
+.delta-header-paper {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: calc(var(--navbar-height, 96px) + 14px);
+  pointer-events: none;
+  background: linear-gradient(var(--color-paper) calc(100% - 14px), transparent);
+}
+.delta-lights {
+  height: 46px;
+}
+.delta-lights svg { overflow: visible; }
+.delta-lamp {
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.delta-glow { opacity: .55; }
+.delta-lights g:hover > .delta-lamp .delta-glow,
+.delta-lamp.lit .delta-glow { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .delta-lamp.lit { animation: delta-swing .98s ease-in-out; }
+  .delta-lamp.lit .delta-glow {
+    transform-origin: 0 19px;
+    animation: delta-flash .8s ease-out;
+  }
+}
+@keyframes delta-swing {
+  0%, 100% { transform: rotate(0); }
+  17% { transform: rotate(33deg); }
+  42% { transform: rotate(-24deg); }
+  64% { transform: rotate(13deg); }
+  84% { transform: rotate(-6deg); }
+}
+@keyframes delta-flash {
+  25% { transform: scale(1.6); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 767px) {
+  .delta-lights { height: 40px; }
+  #mobile-navigation nav { max-height: min(70vh, calc(100dvh - var(--navbar-height, 96px) - 98px)); }
+}

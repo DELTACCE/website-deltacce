@@ -41,10 +41,10 @@ export default function NodeCanvasBackground() {
         this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
       }
 
-      update() {
+      update(step) {
         if (!prefersReducedMotion) {
-          this.x += this.vx;
-          this.y += this.vy;
+          this.x += this.vx * step;
+          this.y += this.vy * step;
 
           if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
           if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
@@ -99,10 +99,9 @@ export default function NodeCanvasBackground() {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * 0.28;
+          const distanceSq = dx * dx + dy * dy;
+          if (distanceSq < maxDistance * maxDistance) {
+            const alpha = (1 - Math.sqrt(distanceSq) / maxDistance) * 0.28;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -114,16 +113,21 @@ export default function NodeCanvasBackground() {
       }
     };
 
-    const animate = () => {
+    // The slow background network can update less frequently than the
+    // foreground snow. Keep its movement independent of the display refresh rate.
+    let lastDraw = 0;
+    const animate = (now) => {
+      animationFrameId = requestAnimationFrame(animate);
+      const elapsed = now - lastDraw;
+      if (elapsed < 1000 / 30 - 1) return;
+      lastDraw = now;
+      const step = Math.min(elapsed, 100) * .06;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
       particles.forEach((p) => {
-        p.update();
+        p.update(step);
         p.draw();
       });
-
       drawLines();
-      animationFrameId = requestAnimationFrame(animate);
     };
 
     // Attach listeners
@@ -133,7 +137,7 @@ export default function NodeCanvasBackground() {
 
     // Initial setup
     handleResize();
-    animate();
+    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
